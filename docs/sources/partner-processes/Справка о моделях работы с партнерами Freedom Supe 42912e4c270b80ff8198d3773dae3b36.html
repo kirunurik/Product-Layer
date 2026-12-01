@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Справка о моделях работы с партнерами Freedom SuperApp</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="42912e4c-270b-80ff-8198-d3773dae3b36" class="page sans"><header><h1 class="page-title" dir="auto">Справка о моделях работы с партнерами Freedom SuperApp</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="42912e4c-270b-80df-bce9-e8e2f98e6f82" class="" dir="auto">1. Две модели взаимодействия</h2><p id="42912e4c-270b-8043-986b-f6a41f20cc33" class="" dir="auto">Для развития партнерских сервисов в Freedom SuperApp предлагаются две модели работы. Выбор зависит от готовности команды партнера самостоятельно управлять продуктом, обеспечивать качество и отвечать за результат.</p><p id="42912e4c-270b-8064-b006-f961fc068154" class="" dir="auto"><strong>Зрелый партнер</strong> самостоятельно организует развитие, релизы и сопровождение сервиса. Соблюдает стандарты SuperApp, отвечает за качество продукта, стабильность и бизнес-результаты. </p><p id="42912e4c-270b-80ff-8f61-de50d01420de" class="" dir="auto"><strong>Партнер под сопровождением</strong> развивает сервис совместно с SuperApp. Для каждой задачи стороны определяют объем поддержки, исполнителей и ответственность. Партнер сохраняет ответственность за бизнес-условия, исходные данные и свою часть реализации.</p><p id="42912e4c-270b-807a-baa3-ddef2f1da257" class="" dir="auto">При этом статус зрелого партнера дает возможность работать самостоятельно, но не исключает сопровождения: партнер может привлекать команду SuperApp, если видит в этом пользу для развития сервиса. Объем такого участия согласуется отдельно.</p><p id="42912e4c-270b-80af-b34e-c9196734afa2" class="" dir="auto"><strong>Product Layer</strong> — команда продуктовой и методической поддержки, с которой работают партнеры обеих моделей. Она предоставляет общую методологию, стандарты, чек-листы и инструменты, включая дизайн-систему, а также помогает организовать подключение сервисов и взаимодействие с подразделениями Банка и Холдинга. Зрелые партнеры используют эти материалы самостоятельно и обращаются за консультациями по необходимости. Для партнеров под сопровождением Product Layer глубже участвует в проработке задач, подготовке запусков и координации работ.</p><p id="42912e4c-270b-8084-8583-e23cc5953997" class="" dir="auto">Требования SuperApp едины для обеих моделей. Изменения нативного приложения, банковских систем и общих компонентов планируются с ответственными командами Банка в рамках общего бэклога независимо от статуса партнера.</p><h2 id="42912e4c-270b-804b-b1a2-ea6e088dc720" class="" dir="auto">2. Комитет зрелости</h2><p id="42912e4c-270b-803c-9935-c7851d10b93c" class="" dir="auto">Каждый партнер проходит комитет зрелости в составе:</p><ul id="42912e4c-270b-8062-abfc-cbdec43f11c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Айдос Жумагулов;</li></ul><ul id="42912e4c-270b-8076-8bb9-d79ef1511378" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ренат Туканов;</li></ul><ul id="42912e4c-270b-802b-b01c-cd883c96c817" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Вячеслав Ким;</li></ul><ul id="42912e4c-270b-806a-83ce-da83a4337536" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Данияр Тажеденов.</li></ul><p id="42912e4c-270b-80b4-a700-d6bef57dbb08" class="" dir="auto">На основании материалов партнера и оценки SuperApp и Product Layer комитет рассматривает готовность команды: зрелость СЕО, управление продуктом, разработку, тестирование, сопровождение и соблюдение требований безопасности.</p><p id="42912e4c-270b-80bd-9b91-f88825432f7f" class="" dir="auto">Комитет присваивает статус <strong>«Зрелый»</strong> или <strong>«Под сопровождением»</strong>. </p><p id="42912e4c-270b-8054-a801-f98674071364" class="" dir="auto">Решение фиксируется в реестре; для сопровождаемого партнера определяются меры поддержки и условия перехода к самостоятельной работе. </p><p id="42912e4c-270b-802c-9164-e9a80b9e42d4" class="" dir="auto">Статус пересматривается при развитии команды или систематических нарушениях требований.</p><h2 id="42912e4c-270b-80d8-a3e0-f78914d8d4cd" class="" dir="auto">3. Направления работы</h2><p id="42912e4c-270b-80d6-a3f7-dbe8edf9c19e" class="" dir="auto"><strong>Техническая инфраструктура</strong> — аудит архитектуры, нагрузки и команды партнера, контроль технической готовности и стабильности сервиса при запуске и в процессе его работы с участием команд Банка и Холдинга.</p><p id="42912e4c-270b-800d-884a-eacb83503168" class="" dir="auto"><strong>Релизы и интеграция</strong> — подключение сервисов и выпуск функций: от требований и согласований до запуска и поддержки.</p><p id="42912e4c-270b-80e2-a45a-fc7ced002505" class="" dir="auto"><strong>Дизайн</strong> — проектирование интерфейсов и сборка экранов на основе общей дизайн-системы в макетах и коде.</p><p id="42912e4c-270b-80cd-99b5-c8680e4dfc94" class="" dir="auto"><strong>Аналитика</strong> — сбор данных, оценка результатов сервиса и подготовка выводов для продуктовых решений.</p><p id="42912e4c-270b-805d-82af-ee500b2a9ec5" class="" dir="auto"><strong>CVM</strong> — планирование, подготовка и запуск клиентских кампаний, оценка их эффективности.</p><p id="42912e4c-270b-800f-8661-d391ccb4d0e6" class="" dir="auto"><strong>Контент</strong> — подготовка, локализация, публикация и обновление материалов миниаппов и коммуникаций.<br/><br/><strong>Контакт-центр (Online Bank</strong>) — обеспечение подготовки Online Bank к консультированию клиентов по партнерским сервисам SuperApp.<br/></p><h2 id="42912e4c-270b-80ec-9cdd-f57d774db0dd" class="" dir="auto">4. Реестр партнеров</h2><table id="42912e4c-270b-8068-b83d-f4da35c4cd2f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42912e4c-270b-809a-9212-f2e68f6e0bde" dir="ltr"><th id="_=@E" class="simple-table-header-color simple-table-header">Партнер</th><th id="MDbG" class="simple-table-header-color simple-table-header">Статус</th><th id="}uKo" class="simple-table-header-color simple-table-header">CEO / владелец</th><th id="jJs@" class="simple-table-header-color simple-table-header">Куратор</th></tr></thead><tbody><tr id="42912e4c-270b-80d2-96d7-de85150ae0ad" dir="ltr"><td id="_=@E" class="">iDoctor</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Айбек Маженов</td><td id="jJs@" class="">Алексей Ли</td></tr><tr id="42912e4c-270b-8074-a246-f54cf04cbd64" dir="ltr"><td id="_=@E" class="">Найми</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Ерлан Есимсеитов</td><td id="jJs@" class="">Алексей Ли</td></tr><tr id="42912e4c-270b-807e-a52d-c398902d7dfc" dir="ltr"><td id="_=@E" class="">Тревел (авиа, ж/д, туры, отели)</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Игорь Бойко</td><td id="jJs@" class="">Алексей Ли</td></tr><tr id="42912e4c-270b-80e0-912e-ec0a3a668ff3" dir="ltr"><td id="_=@E" class="">Freedom Food</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Николай Мазенцев</td><td id="jJs@" class="">Алексей Ли</td></tr><tr id="42912e4c-270b-80a6-9d18-cb8402dd7f84" dir="ltr"><td id="_=@E" class="">Медиа</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Архат Амангельдин</td><td id="jJs@" class="">Дмитрий Дворецкий</td></tr><tr id="42912e4c-270b-8086-af0d-cf712e90d6eb" dir="ltr"><td id="_=@E" class="">Тикетон</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Улан Кайрбеков</td><td id="jJs@" class="">Алексей Ли</td></tr><tr id="42912e4c-270b-8061-a528-f73612856ab1" dir="ltr"><td id="_=@E" class="">URTG</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Сабина Садиева</td><td id="jJs@" class="">Адиль Кожихов</td></tr><tr id="42912e4c-270b-804a-88c7-c4d79caad886" dir="ltr"><td id="_=@E" class="">Мобайл</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Судариков Антон</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-803e-ac19-ef54e53bb64b" dir="ltr"><td id="_=@E" class="">Драйв</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Судариков Антон</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-8099-92b8-e18ee810e59a" dir="ltr"><td id="_=@E" class="">СЖ</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Александр Воротилов</td><td id="jJs@" class=""></td></tr><tr id="42912e4c-270b-801e-943c-c5cfa4cd82aa" dir="ltr"><td id="_=@E" class="">Chessbase</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Rainer Woisin</td><td id="jJs@" class=""></td></tr><tr id="42912e4c-270b-80b5-9646-e74988bcc9e8" dir="ltr"><td id="_=@E" class="">Freedom DNA и лаб анализы</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Камилла Касиманова</td><td id="jJs@" class="">Алексей Ли</td></tr><tr id="42912e4c-270b-8022-9602-daeb05d44f05" dir="ltr"><td id="_=@E" class="">Арбуз</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Али Сарманов</td><td id="jJs@" class="">Вячеслав К., Елена В.</td></tr><tr id="42912e4c-270b-80cd-a383-ea6357ae676c" dir="ltr"><td id="_=@E" class="">Фридом Лента</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Айнур Темирханкызы</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-80ea-8a3f-d43af630f53a" dir="ltr"><td id="_=@E" class="">Привилегии</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Айгерим Абдрахманова</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-8070-8f22-c4d32d5f8d43" dir="ltr"><td id="_=@E" class="">ЕСИМ</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Вячеслав Ким</td><td id="jJs@" class="">Вячеслав Ким</td></tr><tr id="42912e4c-270b-809d-880e-cb5dbb2e5ac8" dir="ltr"><td id="_=@E" class="">Телеком</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Кайрат Ахметов</td><td id="jJs@" class="">Кайрат Ахметов</td></tr><tr id="42912e4c-270b-8017-ba4a-f3ab9dbad302" dir="ltr"><td id="_=@E" class="">Моё здоровье</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Чингиз Кулахметов</td><td id="jJs@" class="">Чингиз Кулахметов</td></tr><tr id="42912e4c-270b-80c6-a648-f770fbd1b6e7" dir="ltr"><td id="_=@E" class="">Мед365</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Чингиз Кулахметов</td><td id="jJs@" class="">Чингиз Кулахметов</td></tr><tr id="42912e4c-270b-80bc-a5d2-f5d9a6085a8c" dir="ltr"><td id="_=@E" class="">EmAI</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Тогжан Кожалы</td><td id="jJs@" class="">Чингиз Кулахметов</td></tr><tr id="42912e4c-270b-8046-8c9b-ff0ad07f12a1" dir="ltr"><td id="_=@E" class="">Моё авто</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Марат Шотбаев</td><td id="jJs@" class="">Марат Шотбаев</td></tr><tr id="42912e4c-270b-80a9-b869-ff068a070707" dir="ltr"><td id="_=@E" class="">Фаетон (Фридом авто)</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Марат Шотбаев</td><td id="jJs@" class="">Марат Шотбаев</td></tr><tr id="42912e4c-270b-80f1-ad6a-ffef8eeb12e8" dir="ltr"><td id="_=@E" class="">Insurance</td><td id="MDbG" class="">Зрелый</td><td id="}uKo" class="">Азамат Керимбаев</td><td id="jJs@" class="">Азамат Керимбаев</td></tr><tr id="42912e4c-270b-80bb-b357-d74cfcc5987a" dir="ltr"><td id="_=@E" class="">Репортикс</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Ануарбек Кудайбергенов</td><td id="jJs@" class="">Александр Дронин</td></tr><tr id="42912e4c-270b-80bf-80c5-f347f253aa99" dir="ltr"><td id="_=@E" class="">Freedom Life</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Азамат Ердесов</td><td id="jJs@" class="">Азамат Ердесов</td></tr><tr id="42912e4c-270b-808c-8060-d6929b188ee8" dir="ltr"><td id="_=@E" class="">Smart Rest</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Елям Абдрахманов</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-8080-9a24-e583b25b879c" dir="ltr"><td id="_=@E" class="">Teez</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Айнур Темирханкызы</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-808a-8aee-d1682a026015" dir="ltr"><td id="_=@E" class="">Управдом</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Асель Дюсембаева</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-8036-b0a9-e9b11c02f20b" dir="ltr"><td id="_=@E" class="">Point (электрозарядки)</td><td id="MDbG" class="">Под вопросом (комитет)</td><td id="}uKo" class="">Маргарита Лазук</td><td id="jJs@" class="">Марат Шотбаев</td></tr><tr id="42912e4c-270b-80b1-a0c8-e8f4c43a481d" dir="ltr"><td id="_=@E" class="">Маркетплейс авто</td><td id="MDbG" class="">Под сопровождением</td><td id="}uKo" class="">Банк</td><td id="jJs@" class="">Айдос Жумагулов</td></tr><tr id="42912e4c-270b-80e8-b4ec-e4252b879396" dir="ltr"><td id="_=@E" class="">Freedom Music</td><td id="MDbG" class="">Под вопросом (комитет)</td><td id="}uKo" class="">Евгений Теремов</td><td id="jJs@" class="">Дмитрий Дворецкий</td></tr><tr id="42912e4c-270b-8086-a2da-c0233d6333cb" dir="ltr"><td id="_=@E" class="">Фандоматы</td><td id="MDbG" class="">Под вопросом (комитет)</td><td id="}uKo" class="">Баглана Мусина</td><td id="jJs@" class=""></td></tr><tr id="42912e4c-270b-803c-84e8-e5d9d747d59e" dir="ltr"><td id="_=@E" class="">CTOGramm</td><td id="MDbG" class="">Под вопросом (комитет)</td><td id="}uKo" class="">Жандос Турсунбаев</td><td id="jJs@" class=""></td></tr><tr id="42912e4c-270b-80e5-888a-caff7bf27a2f" dir="ltr"><td id="_=@E" class="">Мой дом</td><td id="MDbG" class="">Под вопросом (комитет)</td><td id="}uKo" class=""></td><td id="jJs@" class=""></td></tr></tbody></table><h2 id="42912e4c-270b-8047-b4c6-dcaaa79800de" class="" dir="auto">5. Ответственные</h2><p id="42912e4c-270b-80c6-b0f8-db08e9caf646" class="" dir="auto">Ниже указаны ответственные лица, которые координируют работу с партнерами по соответствующим направлениям.</p><table id="42912e4c-270b-8037-82ed-d392b27d9d5b" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42912e4c-270b-8091-8691-f1bf99d98b0f" dir="ltr"><th id="FFQY" class="simple-table-header-color simple-table-header">Направление</th><th id="y`Jv" class="simple-table-header-color simple-table-header">Ответственный</th></tr></thead><tbody><tr id="42912e4c-270b-805c-8f11-ca1474ceeca5" dir="ltr"><td id="FFQY" class="">Freedom SuperApp</td><td id="y`Jv" class="">Вячеслав Ким</td></tr><tr id="42912e4c-270b-8042-b7f5-e94e7d2f4429" dir="ltr"><td id="FFQY" class="">Product Layer</td><td id="y`Jv" class="">Вячеслав Ким</td></tr><tr id="42912e4c-270b-805a-bde6-e8148dcc83f6" dir="ltr"><td id="FFQY" class="">Техническая интеграция с SuperApp</td><td id="y`Jv" class="">Данияр Тажеденов</td></tr><tr id="42912e4c-270b-80ad-9230-e0ea45b13e96" dir="ltr"><td id="FFQY" class="">Техническая инфраструктура</td><td id="y`Jv" class="">Ренат Туканов</td></tr><tr id="42912e4c-270b-801f-81bf-d2cb84e191e4" dir="ltr"><td id="FFQY" class="">Аналитика</td><td id="y`Jv" class="">Валерий Ким</td></tr><tr id="42912e4c-270b-80a4-a544-eeda417623d1" dir="ltr"><td id="FFQY" class="">CVM</td><td id="y`Jv" class="">Вячеслав Ким</td></tr><tr id="42912e4c-270b-8047-8877-e2de0f83d88f" dir="ltr"><td id="FFQY" class="">Контакт-центр</td><td id="y`Jv" class="">Вячеслав Ким</td></tr><tr id="42912e4c-270b-80ce-99b6-e5a393bdd147" dir="ltr"><td id="FFQY" class="">Раздел «Моё здоровье»</td><td id="y`Jv" class="">Чингиз Кулахметов</td></tr><tr id="42912e4c-270b-80d5-b5ab-e3ce5edbe17b" dir="ltr"><td id="FFQY" class="">Раздел «Моё авто»</td><td id="y`Jv" class="">Марат Шотбаев</td></tr></tbody></table><h2 id="42912e4c-270b-80b1-a58d-e0a433ebfec3" class="" dir="auto">6. Техническая инфраструктура</h2><h3 id="42912e4c-270b-80c2-8075-f8e553d8f40c" class="" dir="auto">Описание</h3><p id="42912e4c-270b-8091-9701-ce0a9d4c8931" class="" dir="auto">Технический аудит и проверка соответствия сервиса требованиям Банка и Холдинга при подключении и последующих изменениях. Процесс обязателен для всех партнеров и охватывает архитектуру, инфраструктуру, нагрузку, безопасность и готовность технической команды.</p><h3 id="42912e4c-270b-801e-96c1-d17c32a0233b" class="" dir="auto">Инструменты и материалы</h3><ul id="42912e4c-270b-8002-95e3-fcd7f2492d0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Техническая документация:</strong> архитектура сервиса, интеграции, инфраструктура, ожидаемая нагрузка и меры обеспечения стабильности.</li></ul><ul id="42912e4c-270b-8005-bb8f-d6083c111e78" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Сведения о команде:</strong> ответственные за разработку, эксплуатацию и устранение инцидентов.</li></ul><ul id="42912e4c-270b-803d-885e-c7c698918496" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Требования и чек-листы:</strong> материалы технического аудита и ДИБ.</li></ul><ul id="42912e4c-270b-8095-8699-c1da4cd32ec6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Результаты проверок:</strong> замечания, перечень необходимых доработок и подтверждения прохождения аудита.</li></ul><h3 id="42912e4c-270b-8053-9ca0-c5e59ed324b4" class="" dir="auto">Общий порядок работы</h3><ol type="1" id="42912e4c-270b-8017-9e52-ff93f0114e5f" class="numbered-list" start="1" dir="auto"><li>Партнер готовит описание сервиса или технических изменений, собирает документацию и назначает технического ответственного.</li></ol><ol type="1" id="42912e4c-270b-80b1-b2fb-f261f5d91500" class="numbered-list" start="2" dir="auto"><li>Напрямую с координатором техаудита уточняет требования, объем проверок, необходимость участия ДИБ и сроки прохождения.</li></ol><ol type="1" id="42912e4c-270b-80e4-8b9f-d01e2a1d13b1" class="numbered-list" start="3" dir="auto"><li>Передает материалы профильным специалистам, дает пояснения и проходит проверки.</li></ol><ol type="1" id="42912e4c-270b-8044-be90-da144e3b6d52" class="numbered-list" start="4" dir="auto"><li>Устраняет замечания в своей части решения и при необходимости проходит повторную проверку.</li></ol><ol type="1" id="42912e4c-270b-8041-b640-cf47c18bb23b" class="numbered-list" start="5" dir="auto"><li>Получает письмо Холдинга о прохождении технического аудита и результаты проверки ДИБ, если она требовалась; передает подтверждения в Product Layer. В дальнейшем сообщает координатору техаудита о технических изменениях для определения необходимости повторных проверок.</li></ol><h3 id="42912e4c-270b-809c-a6dc-f0fd6af01513" class="" dir="auto">Участие команд в зависимости от модели</h3><p id="42912e4c-270b-8013-9d7d-d46b5818181e" class="" dir="auto"><strong>Зрелый партнер</strong> самостоятельно организует весь процесс: взаимодействует со специалистами техаудита и ДИБ, готовит документацию, контролирует прохождение проверок и устраняет замечания. При необходимости обращается за консультацией.</p><p id="42912e4c-270b-8008-9ecf-fd661c397cd4" class="" dir="auto"><strong>Партнер под сопровождением</strong> выполняет те же действия самостоятельно, получая дополнительную поддержку SuperApp и Product Layer. Команды разъясняют порядок и требования, помогают определить нужных специалистов, консультируют по составу материалов и отслеживают прохождение согласованных этапов. Подготовка документации, взаимодействие с проверяющими и выполнение доработок остаются за партнером.</p><h3 id="42912e4c-270b-80a7-9ff6-dd4aa9f3c44b" class="" dir="auto">Результат и ответственность</h3><p id="42912e4c-270b-80ce-bde1-f438c865762a" class="" dir="auto"><strong>Результат:</strong> пройден технический аудит, завершены необходимые проверки ДИБ и получены подтверждающие согласования.</p><p id="42912e4c-270b-802e-bf59-f35d64074d8c" class="" dir="auto"><strong>Партнер</strong> отвечает за полноту и достоверность материалов, прохождение проверок, устранение замечаний и своевременное информирование о технических изменениях.</p><p id="42912e4c-270b-808c-b1ab-c87c20d3b2cb" class="" dir="auto"><strong>SuperApp и Product Layer</strong> отвечают за предоставленные разъяснения, помощь в организации взаимодействия и контроль согласованных этапов для партнера под сопровождением.</p><p id="42912e4c-270b-80fc-b9d6-d595e71a69e4" class="" dir="auto"><strong>Профильные IT-подразделения и ДИБ</strong> определяют требования и объем проверок, проводят их и подтверждают результаты в своей зоне ответственности.</p><h2 id="42912e4c-270b-80d7-b726-c0dcf8346228" class="" dir="auto">7. Релизы и интеграция</h2><h3 id="42912e4c-270b-8080-9698-de8abb2cc335" class="" dir="auto">Описание</h3><p id="42912e4c-270b-80f0-8b4d-c86878dd9960" class="" dir="auto">Первое подключение сервиса и выпуск новых функций: подготовка требований, разработка, согласования, проверки, запуск и организация обслуживания.</p><h3 id="42912e4c-270b-8052-800c-f635a0db990a" class="" dir="auto">Инструменты и поддержка</h3><p id="42912e4c-270b-8069-a574-f284ef37f82b" class="" dir="auto">Product Layer предоставляет:</p><ul id="42912e4c-270b-80af-83c1-f5c852bab29b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Продуктовые чек-листы:</strong> требования, клиентские сценарии и условия продукта.</li></ul><ul id="42912e4c-270b-80ef-b5aa-fd6780c2d181" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Технические чек-листы:</strong> интеграция, тестирование, безопасность, мониторинг и откат.</li></ul><ul id="42912e4c-270b-80ac-b63a-f15212497d1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Методические материалы и шаблоны:</strong> этапы запуска, документы и порядок согласований.</li></ul><ul id="42912e4c-270b-80a7-a0a5-f91bee578cc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Чек-лист готовности:</strong> результаты проверок, аналитика, коммуникации, контакт-центр и поддержка.</li></ul><ul id="42912e4c-270b-80c7-8d80-dc0413f8403c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Партнер также получает контакты профильных команд, порядок обращения и перечень необходимых материалов:</li></ul><table id="42912e4c-270b-8097-8225-dd6b072cc217" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42912e4c-270b-8006-ba6e-e49a9b332671" dir="ltr"><th id="IejU" class="simple-table-header-color simple-table-header">Команда</th><th id="R=Xu" class="simple-table-header-color simple-table-header">Вопросы</th></tr></thead><tbody><tr id="42912e4c-270b-80cd-b713-ddd72319edb1" dir="ltr"><td id="IejU" class="">Freedom Loyalty</td><td id="R=Xu" class="">Кешбэк и условия участия в программе лояльности.</td></tr><tr id="42912e4c-270b-80fd-a192-ea746ceffcc7" dir="ltr"><td id="IejU" class="">Юридический департамент</td><td id="R=Xu" class="">Договоры, условия продукта и юридические согласования.</td></tr><tr id="42912e4c-270b-8063-aa05-d7d18859c076" dir="ltr"><td id="IejU" class="">Команды безопасности и технического аудита Банка и Холдинга</td><td id="R=Xu" class="">Требования безопасности, проверки и устранение замечаний.</td></tr><tr id="42912e4c-270b-80ec-a838-f668d0387dc8" dir="ltr"><td id="IejU" class="">Технические команды SuperApp и Банка</td><td id="R=Xu" class="">Архитектура, доступы, интеграция и доработки общих систем.</td></tr><tr id="42912e4c-270b-8078-a765-e1819c804eb2" dir="ltr"><td id="IejU" class="">Аналитика Холдинга</td><td id="R=Xu" class="">Аналитические запросы и получение необходимых данных Банка.</td></tr><tr id="42912e4c-270b-80cd-9517-cfa869ae14f9" dir="ltr"><td id="IejU" class="">CVM SuperApp</td><td id="R=Xu" class="">Кампании, Freedom Profile и маркетинговый календарь.</td></tr><tr id="42912e4c-270b-80f4-ae39-cb02c1441d15" dir="ltr"><td id="IejU" class="">Контакт-центр Банка</td><td id="R=Xu" class="">Обучение, материалы по сервису и обработка обращений.</td></tr></tbody></table><h3 id="42912e4c-270b-80ae-b6de-c3f1327255dc" class="" dir="auto">Зрелый партнер — порядок работы</h3><ol type="1" id="42912e4c-270b-8012-b0e0-e9292ddb10f9" class="numbered-list" start="1" dir="auto"><li>Уведомляет SuperApp и Product Layer о планируемой функции, объеме изменений и предполагаемых сроках запуска.</li></ol><ol type="1" id="42912e4c-270b-802a-91f2-d779c7181c77" class="numbered-list" start="2" dir="auto"><li>Самостоятельно прорабатывает требования и клиентские сценарии, организует разработку и проходит необходимые согласования с профильными командами.</li></ol><ol type="1" id="42912e4c-270b-809b-82d8-e63266f49afd" class="numbered-list" start="3" dir="auto"><li>Выполняет чек-листы, тестирует решение и устраняет замечания; при необходимости обращается за консультацией.</li></ol><ol type="1" id="42912e4c-270b-80dd-a238-e66db3e93fd2" class="numbered-list" start="4" dir="auto"><li>Проверяет готовность аналитики, коммуникаций и обслуживания, определяет порядок мониторинга и отката; сообщает итоговую дату запуска.</li></ol><ol type="1" id="42912e4c-270b-809f-aa8e-f5b671af498b" class="numbered-list" start="5" dir="auto"><li>Выпускает изменения в пределах своих полномочий, контролирует стабильность и исправляет ошибки.</li></ol><p id="42912e4c-270b-8070-9ce9-c376f7433ab4" class="" dir="auto"><strong>Результат:</strong> запущенная функция с выполненными проверками и готовой поддержкой; SuperApp и Product Layer информированы об изменениях.</p><p id="42912e4c-270b-8067-a119-f6f8e6986e7c" class="" dir="auto"><strong>Ответственность:</strong> партнер — за продуктовую проработку, выполнение чек-листов, согласования, качество реализации, стабильность сервиса и своевременное информирование о запуске.</p><h3 id="42912e4c-270b-8097-bdf5-e0cc6ac011e7" class="" dir="auto">Партнер под сопровождением — порядок работы</h3><ol type="1" id="42912e4c-270b-80d0-9d9a-e5af35f8ee87" class="numbered-list" start="1" dir="auto"><li>Уведомляет SuperApp и Product Layer о планируемой функции. Совместно определяет контрольные этапы, сроки и необходимый объем консультаций и проверок.</li></ol><ol type="1" id="42912e4c-270b-80d9-8762-ce2c8d425e92" class="numbered-list" start="2" dir="auto"><li>Прорабатывает требования, клиентские сценарии и организует разработку своими силами; при необходимости получает консультации.</li></ol><ol type="1" id="42912e4c-270b-8053-af61-dc5841a8d8c9" class="numbered-list" start="3" dir="auto"><li>На согласованных этапах передает результаты на ревью SuperApp и Product Layer: клиентский сценарий, дизайн, подготовку CVM и другие элементы запуска. Получает обратную связь и вносит изменения.</li></ol><ol type="1" id="42912e4c-270b-80ae-ac43-f4e0d4f313a0" class="numbered-list" start="4" dir="auto"><li>Выполняет чек-листы и тестирование, при необходимости — совместно с профильными командами. Передает готовый продукт на <strong>обязательное итоговое ревью</strong>, устраняет замечания и согласует дату выпуска.</li></ol><ol type="1" id="42912e4c-270b-808e-a5f1-f549940658fa" class="numbered-list" start="5" dir="auto"><li>Самостоятельно выпускает изменение, контролирует работу сервиса и исправляет ошибки; привлекает SuperApp и Product Layer по согласованным вопросам.</li></ol><p id="42912e4c-270b-80b5-982f-d510f599b0e4" class="" dir="auto"><strong>Результат:</strong> запущенная функция, прошедшая проверки на контрольных этапах и итоговое ревью, с готовым обслуживанием.</p><p id="42912e4c-270b-807e-b7e2-d67993c801d4" class="" dir="auto"><strong>Ответственность:</strong> партнер — за проработку и реализацию продукта, согласования, выполнение чек-листов, устранение замечаний и стабильность после запуска. SuperApp и Product Layer — за консультации, ревью и участие в проверках на согласованных этапах. Организация и выполнение работ по продукту остаются за партнером.</p><h3 id="42912e4c-270b-800d-b8a9-e7e674158a3c" class="" dir="auto">Первая интеграция нового партнера</h3><p id="42912e4c-270b-803b-ba4a-fdb7664be912" class="" dir="auto">Партнер, который впервые подключает свой сервис к Freedom SuperApp, проходит полный процесс интеграции совместно с SuperApp и Product Layer: рассмотрение продукта, проработку требований и клиентских сценариев, договорную и техническую подготовку, разработку, все предусмотренные ревью, совместное тестирование и закрытую бету.</p><p id="42912e4c-270b-8072-99c4-c9b1d2cc1717" class="" dir="auto">На завершающем этапе, перед запуском, партнер проходит комитет зрелости. Комитет определяет модель дальнейшей работы после релиза: самостоятельное развитие или работу под сопровождением.</p><h2 id="42912e4c-270b-809e-8cd8-c67a3a25d99d" class="" dir="auto">8. Дизайн</h2><h3 id="42912e4c-270b-8070-8ebe-c4366c805610" class="" dir="auto">Описание</h3><p id="42912e4c-270b-802f-9173-ee28ff0cffde" class="" dir="auto">Product Layer стандартизирует интерфейсы партнеров через общую дизайн-систему в макетах и коде. Готовые компоненты позволяют собирать новые экраны на фронтенде и сохранять единый клиентский опыт.</p><h3 id="42912e4c-270b-800d-a12a-f9b79ebe6044" class="" dir="auto">Инструменты и материалы</h3><ul id="42912e4c-270b-8076-98e4-f64a7086fa4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Дизайн-система:</strong> библиотека Figma, компоненты в коде, стили и шаблоны экранов.</li></ul><ul id="42912e4c-270b-80f2-9b90-e49a153c28f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Единый репозиторий GitHub:</strong> код, документация и версии компонентов.</li></ul><ul id="42912e4c-270b-8095-9325-f12152286efc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Figma Enterprise:</strong> планируемая единая подписка от Product Layer.</li></ul><ul id="42912e4c-270b-8003-940f-ff4404f6b996" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Гайды, чек-листы и автоматические проверки:</strong> требования к навигации, языкам, темам, доступности и состояниям экранов.</li></ul><h3 id="42912e4c-270b-8083-badc-f3c388d40f2a" class="" dir="auto">Общий порядок работы</h3><ol type="1" id="42912e4c-270b-806e-918d-ec1e85d9c07b" class="numbered-list" start="1" dir="auto"><li>Определить клиентский путь (CJM), сценарии и необходимые экраны.</li></ol><ol type="1" id="42912e4c-270b-8000-8051-d7305ebb0153" class="numbered-list" start="2" dir="auto"><li>Подготовить макеты и реализовать интерфейс на основе дизайн-системы.</li></ol><ol type="1" id="42912e4c-270b-807c-803d-f3b34d1562b3" class="numbered-list" start="3" dir="auto"><li>Проверить сценарии, использование компонентов, языки, темы и состояния экранов.</li></ol><ol type="1" id="42912e4c-270b-8058-9fec-e6619212b62d" class="numbered-list" start="4" dir="auto"><li>Выпустить интерфейс и поддерживать его актуальность.</li></ol><h3 id="42912e4c-270b-809b-89d3-d8d53215b5ac" class="" dir="auto">Участие команд в зависимости от модели</h3><p id="42912e4c-270b-8024-8f92-e91d9a4633a4" class="" dir="auto"><strong>Зрелый партнер</strong> самостоятельно проходит весь процесс: прорабатывает клиентский путь, готовит макеты, выбирает компоненты, реализует и проверяет интерфейс. Обязательное ревью SuperApp и команды дизайн-системы перед выпуском не требуется. При необходимости партнер может запросить консультацию или совместную проработку.</p><p id="42912e4c-270b-80d2-861d-dbe542f1318b" class="" dir="auto"><strong>Партнер под сопровождением</strong> ведет работу с участием SuperApp и команды дизайн-системы на согласованных этапах. Команды помогают продумать клиентский путь, дают правки по CJM, макетам и использованию компонентов, при необходимости совместно разрабатывают отдельные решения. Перед выпуском партнер проходит <strong>обязательное итоговое ревью</strong>, устраняет замечания и получает согласование. Организация работы и реализация интерфейса остаются за партнером.</p><h2 id="42912e4c-270b-804f-8853-fe30e83ab2e4" class="" dir="auto">9. Аналитика</h2><h3 id="42912e4c-270b-8076-b1ce-f56103dbead2" class="" dir="auto">Описание</h3><p id="42912e4c-270b-8038-b7d0-c5ca306d52a3" class="" dir="auto">Партнёр самостоятельно ведёт событийную аналитику своего сервиса: отвечает за внедрение событий, сбор данных, настройку отчётности и анализ продуктовых показателей.</p><p id="42912e4c-270b-8064-b53e-c229e1235144" class="" dir="auto">Product Layer / SuperApp предоставляет доступ к аналитическим инструментам через установленный процесс, документацию и методологические стандарты. Объём поддержки зависит от зрелости партнёра.</p><p id="42912e4c-270b-80c7-ba7d-db02813ad6e2" class="" dir="auto">Запросы, требующие объединения данных партнёра и SuperApp, получения или верификации банковских показателей, координируются Холдингом.</p><h3 id="42912e4c-270b-80bf-b1f0-cdad49e4812f" class="" dir="auto">Инструменты и материалы</h3><ul id="42912e4c-270b-8044-a962-e216fd9a1404" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Аналитические инструменты:</strong> AppsFlyer, Amplitude.</li></ul><ul id="42912e4c-270b-8029-a965-fcc737e233f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Документация:</strong> таксономия событий, правила именования событий и свойств, инструкции по внедрению и тестированию.</li></ul><ul id="42912e4c-270b-80bb-90dd-cd361961cd77" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Данные:</strong> данные сервиса партнёра, разрешённые витрины и агрегаты DWH, описания метрик и источников.</li></ul><ul id="42912e4c-270b-80a4-8325-fab6dc57747c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>FreedomProfile:</strong> предварительная оценка аудитории при подготовке CVM.</li></ul><h3 id="42912e4c-270b-80b8-96bc-c10e3ab2ac3d" class="" dir="auto">Зрелый партнёр — порядок работы</h3><ol type="1" id="42912e4c-270b-80f9-ac72-c337f2b8c12e" class="numbered-list" start="1" dir="auto"><li>Подключается к AppsFlyer, Amplitude и другим необходимым инструментам через установленный процесс Product Layer / SuperApp.</li></ol><ol type="1" id="42912e4c-270b-800b-bfc7-f1f23bcb4b59" class="numbered-list" start="2" dir="auto"><li>Самостоятельно формирует таксономию событий на основании документации Freedom.</li></ol><ol type="1" id="42912e4c-270b-80bb-b476-e286c3c65b0b" class="numbered-list" start="3" dir="auto"><li>Организует внедрение, тестирование событий и проверку корректности сбора данных.</li></ol><ol type="1" id="42912e4c-270b-801a-91d3-f5ce27dfe27e" class="numbered-list" start="4" dir="auto"><li>Самостоятельно поддерживает отчётность и анализирует показатели своего сервиса.</li></ol><ol type="1" id="42912e4c-270b-807d-8609-e938cb65d1ba" class="numbered-list" start="5" dir="auto"><li>При необходимости получения или объединения данных с SuperApp и Банком направляет запрос в Холдинг.</li></ol><p id="42912e4c-270b-805d-887e-c0b3ebfc922b" class="" dir="auto"><strong>Результат:</strong> самостоятельно выстроенная аналитика сервиса и достоверные показатели для принятия продуктовых решений.</p><p id="42912e4c-270b-8051-9094-ea3e721bfc8d" class="" dir="auto"><strong>Ответственность:</strong> партнёр — за подключение и настройку аналитики в рамках установленного процесса, внедрение событий, сбор данных и анализ своего продукта.</p><h3 id="42912e4c-270b-8053-baba-ea3d5ed1741b" class="" dir="auto">Партнёр под сопровождением — порядок работы</h3><ol type="1" id="42912e4c-270b-806f-a6f6-c6c6b579b5ad" class="numbered-list" start="1" dir="auto"><li>Совместно с аналитиками Freedom определяет необходимые инструменты, метрики и события.</li></ol><ol type="1" id="42912e4c-270b-80e3-b6ea-da3eb12dd26b" class="numbered-list" start="2" dir="auto"><li>Формирует таксономию событий при методологической поддержке аналитиков.</li></ol><ol type="1" id="42912e4c-270b-80a2-a3b1-ed768cd9a03b" class="numbered-list" start="3" dir="auto"><li>Организует внедрение и тестирование событий совместно с сопровождающей командой.</li></ol><ol type="1" id="42912e4c-270b-80cf-9547-f49eba5728e8" class="numbered-list" start="4" dir="auto"><li>Проверяет корректность сбора данных и формирует отчётность.</li></ol><ol type="1" id="42912e4c-270b-807d-aa5d-d2871ece4392" class="numbered-list" start="5" dir="auto"><li>При необходимости получения или объединения данных с SuperApp и Банком направляет запрос в Холдинг.</li></ol><ol type="1" id="42912e4c-270b-80ac-98b0-c4a8f43c0f6e" class="numbered-list" start="6" dir="auto"><li>Совместно с сопровождающей командой анализирует результаты и определяет необходимые изменения продукта.</li></ol><p id="42912e4c-270b-80b0-aa06-c9ce75f8bddb" class="" dir="auto"><strong>Результат:</strong> настроенная событийная аналитика, проверенные данные и понятные выводы для развития сервиса.</p><p id="42912e4c-270b-8060-9e14-de0231f26f96" class="" dir="auto"><strong>Ответственность:</strong></p><ul id="42912e4c-270b-80a6-8a22-eccaa58b7ae7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Партнёр:</strong> внедрение событий, сбор и достоверность исходных данных, показатели своего продукта и принятие бизнес-решений.</li></ul><ul id="42912e4c-270b-8002-8667-d9da6bc67c67" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Сопровождающая команда:</strong> документация, методологическая поддержка, консультации по таксономии и аналитическим показателям.</li></ul><h3 id="42912e4c-270b-80a2-8291-cca488995f19" class="" dir="auto">Общий порядок работы с данными</h3><p id="42912e4c-270b-80dd-add0-dffb3d8f52a9" class="" dir="auto">Запросы на получение, объединение и верификацию данных координирует Валерий Ким со стороны Холдинга. Он выступает единым окном взаимодействия между партнёром, Холдингом и Банком, организует сверку показателей и согласование методологии расчётов.</p><ul id="42912e4c-270b-801b-a247-e2667cd1b5f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Холдинг:</strong> координация запросов, консолидация и верификация данных, сверка показателей и итоговая интерпретация.</li></ul><ul id="42912e4c-270b-80e0-9725-cbc7ed400d4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Банк:</strong> корректность банковских данных и расчётов, определение допустимости их передачи.</li></ul><p id="42912e4c-270b-8069-b536-ede9ff40340d" class="" dir="auto">Передача банковских данных осуществляется в согласованном формате с учётом требований информационной безопасности и ограничений по раскрытию банковской тайны. Данные, которые нельзя передавать партнёру, обрабатываются на стороне Банка с предоставлением допустимых агрегатов или результатов расчётов.</p><p id="42912e4c-270b-803c-b6bd-d9d39427226d" class="" dir="auto">Показатели FreedomProfile для внешнего использования требуют подтверждения.</p><h2 id="42912e4c-270b-803c-88e9-d5abfd2d0747" class="" dir="auto">10. CVM</h2><h3 id="42912e4c-270b-804d-b7f3-cfd2ede037b6" class="" dir="auto">Описание</h3><p id="42912e4c-270b-80b6-b3c6-fa35257a6f38" class="" dir="auto">Планирование и запуск клиентских кампаний для роста использования сервисов и повторных покупок, с последующей оценкой эффективности.</p><h3 id="42912e4c-270b-8078-8d4b-c3d542d44714" class="" dir="auto">Инструменты и материалы</h3><p id="42912e4c-270b-806c-a3cf-ebe90086d769" class="" dir="auto">Product Layer, маркетинговый календарь, описание аудитории и исключений, согласованные предложения, чек-лист готовности и отчетность.</p><h3 id="42912e4c-270b-80df-af6e-ddf4b846e9f5" class="" dir="auto">Зрелый партнер — порядок работы</h3><ol type="1" id="42912e4c-270b-8021-b922-faccb87c424e" class="numbered-list" start="1" dir="auto"><li>Определяет цель, аудиторию, предложение и показатели эффективности.</li></ol><ol type="1" id="42912e4c-270b-803f-956f-d765b660c08d" class="numbered-list" start="2" dir="auto"><li>Оформляет заявку и бронирует размещение по общим правилам.</li></ol><ol type="1" id="42912e4c-270b-80c3-b257-d7d9feab15ae" class="numbered-list" start="3" dir="auto"><li>Самостоятельно готовит и согласует материалы, проверяет клиентский путь.</li></ol><ol type="1" id="42912e4c-270b-80b1-b526-c986deaf4f7a" class="numbered-list" start="4" dir="auto"><li>CVM проверяет лимиты и техническую готовность запуска.</li></ol><ol type="1" id="42912e4c-270b-80e7-97ef-f604db3e58a7" class="numbered-list" start="5" dir="auto"><li>Партнер сам анализирует результаты и корректирует последующие кампании.</li></ol><p id="42912e4c-270b-802b-ba1a-ebf4057c6b50" class="" dir="auto"><strong>Результат:</strong> запущенная кампания с корректными материалами и измеренными результатами.</p><p id="42912e4c-270b-805b-8aa4-c55444275143" class="" dir="auto"><strong>Ответственность:</strong> партнер — за предложение, аудиторию, содержание, сроки, свою настройку и эффективность. CVM SuperApp — за календарь, контроль лимитов и технические проверки.</p><h3 id="42912e4c-270b-8077-b5a0-cc3f01bf83a2" class="" dir="auto">Партнер под сопровождением — порядок работы</h3><ol type="1" id="42912e4c-270b-8015-8bf0-d13ef9a41ac0" class="numbered-list" start="1" dir="auto"><li>Передает CVM задачу, условия предложения и ожидаемый результат.</li></ol><ol type="1" id="42912e4c-270b-80c2-a827-f54d75053cb6" class="numbered-list" start="2" dir="auto"><li>Совместно определяет аудиторию, механику и каналы; бронирует размещение.</li></ol><ol type="1" id="42912e4c-270b-8084-8f7e-ed13f11c1605" class="numbered-list" start="3" dir="auto"><li>Готовит материалы при поддержке команд и получает внутренние согласования.</li></ol><ol type="1" id="42912e4c-270b-8028-af8e-dceec681a239" class="numbered-list" start="4" dir="auto"><li>Совместно с CVM тестирует кампанию перед запуском.</li></ol><ol type="1" id="42912e4c-270b-8083-9430-f3c5901d155d" class="numbered-list" start="5" dir="auto"><li>Разбирает результаты с CVM и определяет дальнейшие действия.</li></ol><p id="42912e4c-270b-80c5-8550-e7350a1afa83" class="" dir="auto"><strong>Результат:</strong> подготовленная и проверенная кампания с оценкой эффективности.</p><p id="42912e4c-270b-8040-8788-e8c314d9c2f5" class="" dir="auto"><strong>Ответственность:</strong> партнер — за достоверность предложения, исходные данные, согласования и планирование. CVM и профильные команды — за выполненные ими сегментацию, материалы, настройку и анализ.</p><h2 id="42912e4c-270b-80e5-8e91-eee9e3ddc785" class="" dir="auto">11. Контент</h2><h3 id="42912e4c-270b-80c8-9ebd-e5f9d3383992" class="" dir="auto">Описание</h3><p id="42912e4c-270b-803f-8a47-f20738952870" class="" dir="auto">Направление охватывает тексты, переводы и информационное наполнение миниаппов и коммуникаций. Задача — обеспечить понятность клиентского предложения, точность условий и актуальность опубликованных материалов.</p><h3 id="42912e4c-270b-802f-9c3c-cda6c3cad84e" class="" dir="auto">Инструменты и материалы</h3><ul id="42912e4c-270b-80f9-95e4-cd3e894bc87a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Редполитика и глоссарий:</strong> единый тон коммуникации, названия продуктов и сервисов, терминологию, правила написания заголовков, текстов и кнопок, требования к переводам и типографике.</li></ul><ul id="42912e4c-270b-80e4-abff-caa42284f6b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Стандарты коммуникационных форматов:</strong> как должны быть подготовлены пуши, баннеры, сторис и поп-апы — структура сообщения, объём текста, подача предложения, призыв к действию и соответствие странице перехода.</li></ul><ul id="42912e4c-270b-809d-be42-f1ee3b3ee39b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Требования к лендингам:</strong> структура и последовательность блоков, раскрытие пользы продукта, условий и ограничений, понятность следующего действия и содержание кнопок.</li></ul><ul id="42912e4c-270b-80be-bb2d-c3600ac22ede" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Стандарты контента миниаппов:</strong> единообразие названий, понятность инструкций и действий, отображение условий, оформление текстов ошибок, подсказок и служебных экранов.</li></ul><ul id="42912e4c-270b-803a-ad60-c8d3a3944be4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Требования к визуальному оформлению:</strong> размеры и параметры размещений, читаемость, расположение текста, использование фирменных элементов и шаблоны основных форматов.</li></ul><ul id="42912e4c-270b-80b0-b53f-fc88ac9d3d24" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Чек-листы и примеры:</strong> образцы корректных материалов, типовые ошибки и порядок самостоятельной проверки контента перед публикацией и при обновлении.</li></ul><h3 id="42912e4c-270b-80b8-a48c-c51fa0e148fe" class="" dir="auto">Зрелый партнёр</h3><p id="42912e4c-270b-80dc-a441-ce9200e832cc" class="" dir="auto">Самостоятельно готовит тексты, переводы и визуальные материалы по стандартам SuperApp, проверяет условия, получает внутренние согласования, публикует и обновляет контент. Обязательная вычитка управления коммуникаций не предусмотрена.</p><p id="42912e4c-270b-8022-8131-d61de91fb1c9" class="" dir="auto">Если ошибка обнаружена в ходе работы или по обращению, SuperApp фиксирует её и направляет партнёру скорректировать материал. Регулярный мониторинг и аудит не проводятся.</p><h3 id="42912e4c-270b-80b1-9976-cfa8031dd478" class="" dir="auto">Партнёр под сопровождением</h3><p id="42912e4c-270b-8089-9f8b-c2a4621be7fe" class="" dir="auto">Предоставляет подтверждённые условия и исходные материалы. Готовит контент с необходимой поддержкой SuperApp, направляет на ревью и устраняет замечания. Самостоятельно публикует и обновляет материалы; изменённые тексты и вижуалы повторно направляет на ревью.</p><h3 id="42912e4c-270b-8074-9ed8-e22334344b21" class="" dir="auto">Ответственность</h3><ul id="42912e4c-270b-8019-9c4a-cd8d8a4cdfe7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Партнёр:</strong> достоверность условий и данных, внутренние согласования, корректность публикации, актуальность контента и исправление ошибок.</li></ul><ul id="42912e4c-270b-80fc-a1d2-ebedc3d9a552" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Управление коммуникаций:</strong> стандарты, шаблоны, разъяснение требований, качество подготовленных им материалов и проведённого ревью.</li></ul><p id="42912e4c-270b-80e1-9ae2-e8d73e49ef92" class="" dir="auto">Ревью не заменяет юридическое согласование и техническое тестирование. Согласование действует только для рассмотренной версии материалов.</p><h2 id="42912e4c-270b-80bd-93f4-d41a18cd9dbb" class="" dir="auto">12. Контакт-центр (Online Bank)</h2><h3 id="42912e4c-270b-8062-8c5e-c0e4ba12815f" class="" dir="auto">Описание</h3><p id="42912e4c-270b-80fd-9174-c66d4d121605" class="" dir="auto">Организация работы партнера с единым контакт-центром — первой линией поддержки Банка. Процесс включает настройку тикет-системы и передачи обращений, уведомление о запусках и изменениях, подготовку материалов и обучение сотрудников.</p><p id="42912e4c-270b-800b-a7b6-c3141deae92d" class="" dir="auto">Online Bank консультирует клиентов по согласованным материалам. Вопросы, требующие участия партнера, передаются его специалистам для решения и подготовки ответа клиенту.</p><h3 id="42912e4c-270b-8004-92d0-c70cb1c36a28" class="" dir="auto">Инструменты и материалы</h3><ul id="42912e4c-270b-8074-845d-fecb72d58ee3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Тикет-система:</strong> регистрация и передача обращений, назначение ответственных, отслеживание статусов и сроков решения.</li></ul><ul id="42912e4c-270b-80aa-b5ec-da1e02db6889" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>База знаний и FAQ:</strong> описание сервиса, условия, инструкции и типовые вопросы.</li></ul><ul id="42912e4c-270b-8016-a5b5-d4bbe8fcc4b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Обучающие материалы:</strong> клиентские сценарии, демонстрации продукта и информация об изменениях.</li></ul><ul id="42912e4c-270b-800e-88a4-f6d038029de6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Порядок взаимодействия:</strong> категории обращений, маршруты передачи, сроки реакции и решения, правила эскалации и закрытия.</li></ul><ul id="42912e4c-270b-809f-8eb7-eb9c5da0c28d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Чек-лист готовности:</strong> материалы, обучение и проверка процесса обработки обращений.</li></ul><h3 id="42912e4c-270b-806a-990d-dc7c645b44b1" class="" dir="auto">Общий порядок работы</h3><ol type="1" id="42912e4c-270b-80af-bddf-edb6af29adcf" class="numbered-list" start="1" dir="auto"><li>Партнер совместно с Online Bank настраивает взаимодействие с первой линией: определяет, какие вопросы решает контакт-центр, а какие передаются партнеру; согласует работу через тикет-систему, ответственных, сроки и правила эскалации.</li></ol><ol type="1" id="42912e4c-270b-80cc-bc8c-f23dcaf7ce8c" class="numbered-list" start="2" dir="auto"><li>Заранее уведомляет Online Bank о запуске продукта или новой функции, передает подтвержденные условия, инструкции и FAQ.</li></ol><ol type="1" id="42912e4c-270b-80d2-a330-f8487e8263b1" class="numbered-list" start="3" dir="auto"><li>Проводит продуктовое обучение, совместно с Online Bank проверяет полный путь обращения — от регистрации до закрытия с ответом клиенту — и подтверждает готовность обслуживания до запуска.</li></ol><ol type="1" id="42912e4c-270b-8090-ab51-f39dec6a96ae" class="numbered-list" start="4" dir="auto"><li>Обрабатывает переданные обращения, решает вопросы на своей стороне и своевременно обновляет статусы и информацию для ответа клиенту.</li></ol><ol type="1" id="42912e4c-270b-8029-bbec-d5f668d687b7" class="numbered-list" start="5" dir="auto"><li>Актуализирует материалы, сообщает об изменениях и сбоях, анализирует повторяющиеся обращения и устраняет причины проблем.</li></ol><h3 id="42912e4c-270b-8095-aad0-d5a9a8a6c054" class="" dir="auto">Участие команд в зависимости от модели</h3><p id="42912e4c-270b-801d-ac5f-df22d2d4349c" class="" dir="auto"><strong>Зрелый партнер</strong> самостоятельно организует взаимодействие с Online Bank: настраивает процессы со своей стороны, готовит материалы, проводит обучение и контролирует работу поддержки и сроки решения обращений. При необходимости может запросить консультацию Product Layer или SuperApp.</p><p id="42912e4c-270b-80f5-bda6-dfed6b7a8676" class="" dir="auto"><strong>Партнер под сопровождением</strong> выполняет те же задачи при поддержке Product Layer и SuperApp. Команды помогают настроить работу с первой линией и тикет-системой, определить маршруты обращений, подготовить материалы и организовать обучение. На согласованных этапах проверяют готовность и выполнение договоренностей, дают рекомендации. Обработка обращений и решение вопросов по продукту остаются за партнером.</p><h3 id="42912e4c-270b-8027-b889-d4f4601d3c8c" class="" dir="auto">Результат и ответственность</h3><p id="42912e4c-270b-8015-b2f0-ded7c9fdf471" class="" dir="auto"><strong>Результат:</strong> первая линия Банка готова консультировать клиентов; настроена передача обращений через тикет-систему, назначены ответственные, согласованы сроки и порядок решения вопросов.</p><p id="42912e4c-270b-80fd-a82a-cbe758b61d4d" class="" dir="auto"><strong>Партнер</strong> отвечает за достоверность и актуальность материалов, продуктовое обучение, работу своей поддержки, обновление статусов и своевременное решение переданных обращений.</p><p id="42912e4c-270b-809b-a90a-ed687f3544d2" class="" dir="auto"><strong>Online Bank</strong> отвечает за подготовку сотрудников первой линии, корректность консультаций, регистрацию, маршрутизацию обращений и передачу ответа клиенту.</p><p id="42912e4c-270b-80f2-a3a3-d9cf4955a49b" class="" dir="auto">
+</p><p id="42912e4c-270b-802e-ba5a-ce476ae073aa" class="" dir="auto">
+</p><p id="42912e4c-270b-80cf-bd5c-cf57cbda647b" class="" dir="auto"><strong>Приложение 1. Чек-листы требований к партнёрам</strong></p><figure id="42912e4c-270b-8018-ac65-e811db6c3d4f" dir="ltr"><div class="source"><a href="%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%87%D0%B5%D0%BA_%D0%BB%D0%B8%D1%81%D1%82_%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE_%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D0%B0.docx" data-notion-file="%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%87%D0%B5%D0%BA_%D0%BB%D0%B8%D1%81%D1%82_%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE_%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D0%B0.docx" data-notion-file-alias="Технический_чек_лист_нового_партнёра.docx">Технический_чек_лист_нового_партнёра.docx</a></div></figure><figure id="42912e4c-270b-8001-85d3-e73156b96259" dir="ltr"><div class="source"><a href="%D0%9E%D0%B1%D1%89%D0%B8%D0%B5_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_CVM-%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%B8.docx" data-notion-file="%D0%9E%D0%B1%D1%89%D0%B8%D0%B5_%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0_CVM-%D0%BA%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%B8.docx" data-notion-file-alias="Общие правила CVM-коммуникаций.docx">Общие правила CVM-коммуникаций.docx</a></div></figure><figure id="42912e4c-270b-802a-9af3-d678e34c564a" dir="ltr"><div class="source"><a href="%D0%A7%D0%B5%D0%BA_%D0%BB%D0%B8%D1%81%D1%82_%D0%B4%D0%BB%D1%8F_%D0%B4%D0%B5%D0%B8%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B8%D1%85_%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2_.docx" data-notion-file="%D0%A7%D0%B5%D0%BA_%D0%BB%D0%B8%D1%81%D1%82_%D0%B4%D0%BB%D1%8F_%D0%B4%D0%B5%D0%B8%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B8%D1%85_%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%BE%D0%B2_.docx" data-notion-file-alias="Чек лист для действующих клиентов .docx">Чек лист для действующих клиентов .docx</a></div></figure><figure id="42912e4c-270b-80be-a2a4-cb8cd0f28161" dir="ltr"><div class="source"><a href="%D0%A7%D0%B5%D0%BA-%D0%BB%D0%B8%D1%81%D1%82%D1%8B_%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D0%B5%D1%80%D0%B0_%D0%BF%D0%BE_%D1%8D%D1%82%D0%B0%D0%BF%D0%B0%D0%BC_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8-2.docx" data-notion-file="%D0%A7%D0%B5%D0%BA-%D0%BB%D0%B8%D1%81%D1%82%D1%8B_%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D0%B5%D1%80%D0%B0_%D0%BF%D0%BE_%D1%8D%D1%82%D0%B0%D0%BF%D0%B0%D0%BC_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8-2.docx" data-notion-file-alias="Чек-листы партнёра по этапам интеграции-2.docx">Чек-листы партнёра по этапам интеграции-2.docx</a></div></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

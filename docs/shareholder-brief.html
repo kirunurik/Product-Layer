@@ -819,21 +819,62 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
  .cv7 .cvm-proto-title {margin:1.3mm 0 .8mm;font-size:11pt}
  .cvm-prototypes>div {padding:1mm 1.5mm}
 }
+/* Системы и участники интеграции партнёра */
+#product .partner-systems h3 {font-size:clamp(21px,2.5vw,30px);margin:0 0 14px;line-height:1.15}
+#product .pl7-engine .eb {color:var(--mint)}
+#product .pl7-capabilities {gap:16px}
+.sdk-methods {margin:16px 0 0}
+.sdk-methods>div {display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:5px 0;font-size:14px;line-height:1.4}
+.sdk-methods dt {color:var(--mint)}
+.sdk-methods code {font-size:.93em}
+.sdk-methods dd,.partner-handoffs dd {margin:0;color:var(--muted)}
+.partner-handoffs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;gap:clamp(14px,3vw,38px)}
+.partner-handoffs>div {padding-top:9px;border-top:1px solid var(--line2)}
+.partner-handoffs dt {font-weight:700;margin:0 0 4px}
+.partner-handoffs dd {font-size:15px;line-height:1.45}
+@media (min-width:601px){
+  #product .service-test {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (min-width:761px){
+  #product .pl7-connect {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+@media screen and (max-width:760px){
+  #product .pl7-connect {grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (max-width:600px){
+  .partner-handoffs {grid-template-columns:1fr;gap:12px}
+  .sdk-methods>div {grid-template-columns:8em minmax(0,1fr);gap:8px}
+}
+@media print{
+  #product .service-test {grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+  #product .service-test li {padding:1mm 0 0}
+  #product .pl7-connect {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin:2mm 0;padding:2mm;gap:4mm}
+  #product .pl7-engine h3 {font-size:15pt;margin:1mm 0}
+  #product .pl7-engine p {line-height:1.28}
+  #product .partner-systems h3 {font-size:13pt;margin:0 0 2mm}
+  #product .pl7-capabilities {gap:2mm}
+  .sdk-methods {margin-top:2mm}
+  .sdk-methods>div {grid-template-columns:7.5em minmax(0,1fr);font-size:9pt;gap:2mm;padding:.7mm 0;line-height:1.3}
+  .partner-handoffs {gap:4mm;margin-top:1.5mm;break-inside:avoid}
+  .partner-handoffs>div {padding-top:1mm}
+  .partner-handoffs dt {font-size:10pt;margin-bottom:1mm}
+  .partner-handoffs dd {font-size:9pt;line-height:1.3}
+}
 </style></head>
 <body>
 
 <main id="brief">
 <header class="part" id="pl"><div class="wrap">
   <h1><span>Product</span><span class="gt">Layer</span></h1>
-  <p class="psub">Self-service платформа для запуска и развития партнёрских сервисов в Freedom SuperApp</p>
+  <p class="psub">Self-service платформа для запуска и развития партнёрских сервисов по единым стандартам Freedom SuperApp</p>
   <dl class="launch-change">
     <div>
       <dt>Сегодня</dt>
-      <dd>Партнёр готовит продукт, а интеграцию и выпуск согласует с командами банка и SuperApp. Даже для типового обновления нужно учесть требования и график работы каждой команды.</dd>
+      <dd>Команда SuperApp сопровождает партнёра от заявки до релиза и привлекает специалистов банка. Даже для типового обновления партнёру нужно согласовать работу нескольких команд.</dd>
     </div>
     <div>
       <dt>С Product Layer</dt>
-      <dd>В одном кабинете партнёр получит инструменты для интеграции, продвижения и аналитики. Его команда сможет сама запускать и обновлять сервис, привлекая банк и SuperApp на тех этапах, где нужно их решение.</dd>
+      <dd>Партнёр сможет сам собрать интерфейс, подключить банковские функции, запустить кампанию и оценить её результат. В кабинете он увидит, какие проверки нужны до релиза и кто их проводит.</dd>
     </div>
   </dl>
 </div></header>
@@ -877,7 +918,7 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
     <li><a href="#ds"><strong>Дизайн-система</strong><span>Библиотека интерфейсов и компонентов в коде</span></a></li>
     <li><a href="#cvm"><strong>Маркетинг и персонализация (CVM)</strong><span>Аудитории, каналы и результат кампаний</span></a></li>
     <li><a href="#analytics"><strong>Продуктовая аналитика</strong><span>Доступы, события, витрины данных и отчёты</span></a></li>
-    <li><a href="#product"><strong>Продуктовый подход и развитие сервисов</strong><span>Интеграция, эксперименты и обмен опытом</span></a></li>
+    <li><a href="#product"><strong>Продуктовый подход и развитие сервисов</strong><span>Готовность к интеграции, подключения и Product Fest</span></a></li>
     <li><a href="#quality"><strong>Ревью и контроль качества</strong><span>Проверки перед выпуском и разбор после релиза</span></a></li>
   </ol>
 </div></section>
@@ -1065,26 +1106,51 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 <section class="continuation brief-chapter" id="product"><div class="wrap">
 <div class="eb">Направление 4 из 5</div>
 <h2>Продуктовый подход <span class="gt">и развитие сервисов</span></h2>
-<p class="lead">Новый сервис подключает готовые функции SuperApp через шину Boxo. После запуска партнёр может проверять продуктовые гипотезы и разбирать результаты с другими командами экосистемы.</p>
+<p class="lead">Product Layer подготовил отдельные маршруты для нового партнёра, сервиса на сопровождении и зрелой команды. В каждом собраны инструкции, чек-листы и контакты специалистов, которые помогут довести сервис до запуска.</p>
+
+<h3 class="pl7-case">Как проверяют готовность нового сервиса к интеграции</h3>
+<ol class="service-test" aria-label="Подготовка и продуктовое ревью">
+  <li><b>Материалы партнёра</b><span>Команда показывает на макетах, какую задачу решает клиент и как проходит весь путь. Прикладывает требования к интеграции и ключевые метрики.</span></li>
+  <li><b>Экспертное ревью</b><span>Product Layer оценивает концепцию и интерфейс, сверяет требования и метрики, проверяет комплект документов.</span></li>
+  <li><b>Решение по интеграции</b><span>Партнёр получает рекомендации по доработке. Когда вопросы закрыты, Product Layer подтверждает готовность сервиса к подключению.</span></li>
+</ol>
+
 <div class="pl7-connect">
-  <div class="pl7-engine"><span>Интеграция мини-приложения</span><h3>Банковские функции через Boxo</h3><p>Шина уже встроена в SuperApp. Команда подключает один JS SDK и регистрирует мини-приложение в Boxo Dashboard.</p></div>
-  <dl class="pl7-capabilities">
-<div><dt>Сквозной вход <code>login</code></dt><dd>Boxo Connect открывает сервис пользователю с его учётной записью SuperApp.</dd></div>
-<div><dt>Оплата <code>pay</code></dt><dd>Boxo Payments запрашивает оплату в SuperApp и возвращает результат в мини-приложение.</dd></div>
-<div><dt>Обмен событиями <code>send</code> <code>subscribe</code></dt><dd>Мини-приложение отправляет своё событие и получает ответ SuperApp.</dd></div>
-<div><dt>Аналитика заказа <code>track</code></dt><dd>Сервис передаёт сведения о транзакции, включая сумму, валюту и состав заказа.</dd></div>
-</dl></div>
-<div class="boxo-check"><b>Перед выпуском</b><span>В тестовой среде партнёр проверяет вход, оплату, отказ и возврат. Протокол испытаний и заключение техаудита идут на демо. После закрытого запуска комитет принимает решение о выпуске для всех.</span></div><p class="bx-note"><b>Подключение лояльности. </b>Сегодня кешбэк согласуют с Freedom Loyalty и подключают на стороне партнёра. Быстрое подключение через шину находится в разработке.</p>
-<h3 class="pl7-case">Как проверить доработку после запуска</h3>
-<ol class="service-test" aria-label="Пример проверки продуктовой гипотезы">
-<li><b>Сигнал</b><span>Клиенты уходят после неуспешной оплаты.</span></li>
-<li><b>Гипотеза</b><span>Кнопка повторной оплаты поможет завершить заказ.</span></li>
-<li><b>Проверка</b><span>Команда покажет кнопку части клиентов и сравнит долю завершённых покупок с контрольной группой.</span></li>
-</ol><div class="fest-program"><div class="fest-intro"><div class="eb">План для продуктового сообщества</div><h3>Freedom Fest</h3><p>Регулярные встречи помогут командам учиться на запусках друг друга. Авторы покажут сценарии и результаты, а коллеги смогут обсудить с ними свои задачи.</p></div>
-<ol class="fest-topics"><li><strong>Разбор с автором</strong><span>Автор покажет макеты до и после изменения, условия теста и результат. Команды обсудят, что сработало, что пришлось переделать и почему.</span></li><li><strong>Что меняется в SuperApp</strong><span>Команда SuperApp представит новые возможности и планы. Партнёры смогут разобрать, как изменения затронут их сервисы и ближайшие релизы.</span></li></ol><aside class="fest-casefile" aria-label="Пример карточки для библиотеки кейсов">
-<div><b>Из обсуждения — в библиотеку кейсов</b><p>После встречи сохраним разбор в кабинете. Партнёр сможет задать вопрос автору и повторить тест на своей аудитории.</p></div>
-<div class="fest-example"><small>Пример карточки</small><strong>Повтор оплаты после отказа</strong><span>Макеты двух версий · доля завершённых заказов · условия теста · контакт автора</span></div>
-</aside></div>
+  <div class="pl7-engine">
+    <span class="eb">Уже подключено</span>
+    <h3>Банковские функции через Boxo</h3>
+    <p>Шина встроена в SuperApp. Партнёр регистрирует мини-приложение в Boxo Dashboard и подключает единый JS SDK. Обновления внутри мини-приложения можно выпускать независимо от нативных релизов SuperApp.</p>
+    <dl class="sdk-methods" aria-label="Методы Boxo">
+      <div><dt><code>login</code></dt><dd>Вход с учётной записью SuperApp</dd></div>
+      <div><dt><code>pay</code></dt><dd>Оплата и её результат</dd></div>
+      <div><dt><code>send</code> / <code>subscribe</code></dt><dd>Обмен событиями с SuperApp</dd></div>
+      <div><dt><code>track</code></dt><dd>Сумма, валюта и состав заказа</dd></div>
+    </dl>
+  </div>
+  <div class="partner-systems">
+    <h3>Аналитика и кампании</h3>
+    <dl class="pl7-capabilities">
+      <div><dt>Продуктовая аналитика</dt><dd>Партнёр передаёт данные в DWH банка и размечает события в Amplitude по общей таксономии SuperApp. Для мини-приложений AppsFlyer показывает, откуда приходят пользователи.</dd></div>
+      <div><dt>Маркетинг и персонализация</dt><dd>Партнёр планирует рассылки в общем календаре. События из сервиса передаются через Kafka Accelera и могут запускать коммуникацию по действию клиента.</dd></div>
+    </dl>
+  </div>
+</div>
+
+<h3 class="pl7-case">Что партнёр согласует с профильными командами</h3>
+<dl class="partner-handoffs">
+  <div><dt>Лояльность</dt><dd>С Freedom Loyalty согласуют условия и процент кешбэка. Пока партнёр подключает начисления на своей стороне. Быстрое подключение через шину в разработке.</dd></div>
+  <div><dt>Безопасность и сеть</dt><dd>Партнёр проходит проверку информационной безопасности в банке и техаудит холдинга. Сетевые команды настраивают туннель или другой доступ к банковскому контуру для push-уведомлений.</dd></div>
+  <div><dt>Поддержка клиентов</dt><dd>Партнёр готовит инструкции и FAQ для контакт-центра банка. Команды обучают операторов и согласуют, как передавать обращения между CRM-системами.</dd></div>
+</dl>
+
+<div class="fest-program">
+  <div class="fest-intro"><div class="eb">Продуктовое сообщество</div><h3>Product Fest</h3><p>Формат регулярных встреч партнёров и команды SuperApp. Авторы разбирают результаты запусков, а коллеги могут обсудить с ними, как применить решение в своём сервисе.</p></div>
+  <ul class="fest-topics">
+    <li><strong>Ретроспективы запусков</strong><span>Команда показывает, что изменила, как проверяла гипотезу и что увидела в метриках.</span></li>
+    <li><strong>Изменения в SuperApp</strong><span>Специалисты рассказывают о новых возможностях и вместе с партнёрами разбирают вопросы по ближайшим релизам.</span></li>
+    <li><strong>Библиотека практик в Product Layer</strong><span>После встречи в кабинете появится разбор с макетами, результатом и контактом автора. Например, команда сможет повторить тест кнопки повторной оплаты и сравнить долю завершённых заказов.</span></li>
+  </ul>
+</div>
 </div></section>
 
 <section class="continuation brief-chapter" id="quality"><div class="wrap"><div class="eb">Направление 5 из 5</div>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freedom SuperApp — Product Layer, дизайн-система, Freedom Profile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0B1015;--surf:#111A21;--surf2:#16222B;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --ink:#EEF4F2;--muted:#94A4A9;--dim:#6D7C82;
+  --mint:#38FFD4;--green:#02B140;--teal:#14C79A;
+  --grad:linear-gradient(120deg,#38FFD4 0%,#02B140 100%);
+  --tint:rgba(56,255,212,.08);--tint2:rgba(56,255,212,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Onest,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.eb{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
+h1{font-size:44px;line-height:1.02;font-weight:800;letter-spacing:-.025em;margin-top:14px}
+h2{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+h3{font-size:17px;line-height:1.25;font-weight:700}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.5;color:var(--muted);margin-top:14px;max-width:62ch}
+.note{font-size:14px;color:var(--dim);margin-top:12px}
+
+/* Навигация */
+.nav{position:sticky;top:0;z-index:5;background:rgba(11,16,21,.96);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.nav a:hover{color:var(--ink);border-color:var(--line2)}
+
+/* Раздел-разделитель */
+.part{position:relative;overflow:hidden;padding:72px 0 40px;background:radial-gradient(70% 90% at 0% 0%,rgba(2,177,64,.22),rgba(2,177,64,0) 60%),radial-gradient(60% 80% at 100% 100%,rgba(56,255,212,.10),rgba(56,255,212,0) 60%),var(--bg);border-top:1px solid var(--line)}
+.part .no{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--dim)}
+.part h1 span{display:block}
+.part .psub{font-size:20px;font-weight:600;line-height:1.3;margin-top:14px;color:var(--ink);max-width:36ch}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600;background:var(--tint);color:var(--mint);border:1px solid rgba(56,255,212,.25)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+
+/* Карточки */
+.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:20px}
+.grid{display:grid;gap:12px;margin-top:24px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:8px}
+.muted{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--surf2);border:1px solid var(--line);color:var(--ink)}
+.chip.m{background:var(--tint);border-color:rgba(56,255,212,.22);color:#BFFBEB}
+.ticks{display:grid;gap:10px}
+.ticks li{position:relative;padding-left:30px;font-size:15.5px;line-height:1.4}
+.ticks li:before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--grad)}
+.ticks li:after{content:"";position:absolute;left:6px;top:6px;width:8px;height:4px;border-left:2px solid #062A1C;border-bottom:2px solid #062A1C;transform:rotate(-45deg)}
+
+/* Направления */
+.dir{display:flex;gap:14px;align-items:flex-start}
+.dir .n{flex:none;width:34px;height:34px;border-radius:11px;background:var(--tint2);color:var(--mint);font-weight:800;display:flex;align-items:center;justify-content:center}
+.dir p{font-size:14.5px;color:var(--muted);margin-top:3px}
+.dir.hl{border-color:rgba(56,255,212,.35);background:linear-gradient(135deg,rgba(56,255,212,.10),rgba(2,177,64,.05)),var(--surf)}
+
+/* Статус */
+.launch{display:flex;flex-direction:column;gap:6px}
+.launch .big{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.st{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-radius:14px;background:var(--surf2);border:1px solid var(--line);font-size:15.5px}
+.st b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint)}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#fff}
+.shot img{width:100%;height:auto}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi .v{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .c{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.kpi.w{grid-column:1/-1}
+@media (max-width:719px){.kpis{grid-template-columns:1fr}}
+
+/* Дизайн-система */
+.why{display:flex;gap:16px;align-items:center}
+.why .big{flex:none;width:78px;font-size:40px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.why p{font-size:14px;color:var(--muted);margin-top:3px}
+.quote{border-radius:22px;padding:20px;background:var(--grad);color:#04241A;font-size:17px;line-height:1.4;font-weight:700}
+.stack{display:grid;gap:8px;margin-top:24px}
+.layer{display:flex;gap:14px;align-items:center;border-radius:16px;padding:14px 16px;background:var(--surf);border:1px solid var(--line)}
+.layer .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--tint2);color:var(--mint);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.layer p{font-size:14px;color:var(--muted);margin-top:2px}
+.layer.top{background:var(--grad);border:0;color:#04241A}
+.layer.top .n{background:rgba(4,36,26,.15);color:#04241A}
+.layer.top p{color:#0A4632}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:600}
+.flow .ar{color:var(--mint)}
+.rail{display:flex;gap:12px;overflow-x:auto;margin:22px -20px 0;padding:4px 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{margin:0;flex:none}
+.rail figcaption{font-size:13px;font-weight:600;color:var(--muted);margin-top:8px}
+.fshot{height:250px;border-radius:16px;background:#F1F3F5;overflow:hidden;border:1px solid var(--line2)}
+.fshot img{height:100%;width:auto;max-width:none}
+.phone{width:160px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#fff}
+.phone img{width:100%;height:auto}
+.hint{font-size:12.5px;color:var(--dim);margin-top:2px}
+.race{display:grid;gap:16px;margin-top:24px}
+.lane .t{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.lane.fast .t{color:var(--mint)}
+.bar{display:flex;gap:4px}
+.bar span{flex:1;display:flex;align-items:center;justify-content:center;height:42px;border-radius:10px;font-size:12.5px;font-weight:600;line-height:1.15;text-align:center;padding:0 6px;background:var(--surf2);border:1px solid var(--line);color:var(--muted)}
+.lane.fast .bar{width:50%}
+.lane.fast .bar span{background:var(--tint2);border-color:rgba(56,255,212,.35);color:#DFFFF6}
+.gains{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.gain p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .ic{flex:none;width:38px;height:38px;border-radius:11px;background:var(--tint2);display:flex;align-items:center;justify-content:center}
+.guide p{font-size:14px;color:var(--muted);margin-top:2px}
+.creative{border:1px dashed rgba(56,255,212,.45);background:var(--tint)}
+.creative p{font-size:14.5px;color:var(--muted);margin-top:4px}
+.road{position:relative;display:grid;gap:12px;margin-top:24px}
+.road:before{content:"";position:absolute;left:13px;top:16px;bottom:30px;width:2px;background:var(--line2)}
+.step{position:relative;display:flex;gap:14px}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surf2);border:2px solid var(--line2);position:relative}
+.dot i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.step.now .dot,.step.goal .dot{border-color:var(--mint)}.step.now .dot i,.step.goal .dot i{background:var(--mint)}
+.step .card{flex:1;padding:14px 16px;border-radius:16px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.step.now .tag,.step.goal .tag{color:var(--mint)}
+.step ul{margin-top:6px;padding-left:16px;list-style:disc;font-size:14px;color:var(--muted)}
+.step.goal .card{border-color:rgba(56,255,212,.35);background:linear-gradient(135deg,rgba(56,255,212,.12),rgba(2,177,64,.06)),var(--surf)}
+
+/* Freedom Profile */
+.funcs{display:grid;gap:10px;margin-top:16px}
+.func{background:var(--surf2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.func .tag{color:var(--mint);margin-bottom:4px}
+.func p{font-size:14.5px;color:var(--muted);margin-top:3px}
+.srcs{display:grid;gap:8px}
+.src{border-radius:16px;padding:16px;background:var(--surf2);border:1px solid var(--line)}
+.src.bank{border-color:rgba(2,177,64,.6)}
+.src.pt{border-color:rgba(56,255,212,.45)}
+.src ul{margin-top:8px;padding-left:18px;list-style:disc;font-size:14px;color:var(--muted);display:grid;gap:4px}
+.plus{text-align:center;font-size:26px;font-weight:800;color:var(--dim)}
+.join{display:block;width:max-content;max-width:100%;margin:18px auto 4px;padding:9px 16px;border-radius:999px;background:var(--grad);color:#04241A;font-size:14.5px;font-weight:700;text-align:center}
+.mgs{display:grid;gap:10px;margin-top:18px}
+.mg{background:var(--surf2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mg p{font-size:14px;color:var(--muted);margin:2px 0 8px}
+.mg .chip{font-size:13px;padding:5px 10px;background:var(--surf)}
+.subs{display:grid;gap:12px;margin-top:18px}
+.sub{background:var(--surf2);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}
+.sub h3{display:flex;gap:10px;align-items:center}
+.hn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#04241A;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.sub p{font-size:14.5px;color:var(--muted)}
+.steps{display:grid;gap:6px}
+.steps li{padding:9px 12px 9px 30px;position:relative;background:var(--surf);border:1px solid var(--line);border-radius:10px;font-size:14.5px;font-weight:600}
+.steps li:before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--mint)}
+.chain{display:grid}
+.chain .s{padding:9px 12px;background:var(--surf);border:1px solid var(--line);border-radius:10px;font-size:14.5px;font-weight:600}
+.chain .c{margin-left:18px;padding:7px 0 7px 16px;border-left:2px solid var(--mint);font-size:13.5px;color:var(--muted)}
+.ready .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--muted)}
+.ready .row b{color:var(--mint);font-size:18px}
+.prog{height:10px;border-radius:99px;background:var(--surf);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:98%;background:var(--grad);border-radius:99px}
+
+
+.hero2{display:grid;gap:12px;margin-top:28px}
+.hcard{padding:22px;background:rgba(17,26,33,.85)}
+.hh{font-size:20px;font-weight:800;line-height:1.2}
+.hcard>p{font-size:16px;line-height:1.5;color:var(--muted);margin-top:8px}
+.task{border-radius:16px;padding:18px;background:linear-gradient(135deg,rgba(56,255,212,.16),rgba(2,177,64,.10));border:1px solid rgba(56,255,212,.3)}
+.task p{font-size:15.5px;line-height:1.5;color:#DFFFF6;margin-top:8px}
+.allow{display:grid;gap:14px}
+.al{display:flex;gap:12px;align-items:flex-start}
+.al .ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--tint2);display:flex;align-items:center;justify-content:center}
+.al p{font-size:15px;line-height:1.45;color:var(--ink)}
+.part h1.oneline span{display:inline}
+.oneline .ss{font-size:.42em;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;margin-left:.3em}
+.dirs .dir{align-items:center}
+.funcs3{display:grid;gap:10px;margin-top:16px}
+.funcs3 .func h3{font-size:16.5px}
+@media (min-width:720px){.funcs3{grid-template-columns:repeat(3,1fr)}}
+.func.done{border-color:rgba(56,255,212,.35);background:linear-gradient(135deg,rgba(56,255,212,.08),rgba(2,177,64,.04)),var(--surf2)}
+.func.done{position:relative}
+.func.done h3{padding-right:118px}
+.on{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mint);padding:4px 8px 4px 5px;border-radius:999px;background:var(--tint2)}
+.legend{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--dim)}
+/* Как было → как будет */
+.pf{display:grid;gap:14px;margin-top:24px}
+.pfl{border-radius:20px;padding:18px;background:var(--surf);border:1px solid var(--line)}
+.pfl.tobe{border-color:rgba(56,255,212,.35);background:linear-gradient(135deg,rgba(56,255,212,.08),rgba(2,177,64,.04)),var(--surf)}
+.pfl .t{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.pfl.tobe .t{color:var(--mint)}
+.nodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.node{padding:9px 12px;border-radius:12px;background:var(--surf2);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+.node.pl{background:var(--grad);color:#04241A;border:0}
+.node.prod{background:var(--tint2);border-color:rgba(56,255,212,.35);color:#DFFFF6}
+.nodes .ar{color:var(--dim);font-weight:700}
+.pfl.tobe .nodes .ar{color:var(--mint)}
+.pfl .cap{font-size:14px;color:var(--muted);margin-top:12px}
+.pfl .cap b{color:var(--ink)}
+.inpl{display:grid;gap:6px;margin-top:12px}
+.inpl li{padding:9px 12px 9px 30px;position:relative;background:var(--surf2);border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.inpl li:before{content:"";position:absolute;left:12px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.inpl li span{color:var(--muted)}
+
+/* Таблица as is / to be */
+.cmp{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surf)}
+.cmp .r{display:grid;gap:6px;padding:14px 16px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.cmp .r:first-child{border-top:0}
+.cmp .k{font-weight:700}
+.cmp .a{color:var(--muted)}
+.cmp .b{color:#DFFFF6}
+.cmp .a:before,.cmp .b:before{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.cmp .a:before{content:"Без Product Layer";color:var(--dim)}
+.cmp .b:before{content:"С Product Layer";color:var(--mint)}
+.cmp .hd{display:none}
+.cmp .r.big .a,.cmp .r.big .b{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.cmp .r.big .b{color:var(--mint)}
+.cmp .r.big{background:var(--surf2)}
+
+/* Процесс по шагам */
+.proc{display:grid;gap:10px;margin-top:22px}
+.proc .card{display:flex;gap:14px;align-items:flex-start;padding:16px}
+.proc .n{flex:none;width:30px;height:30px;border-radius:9px;background:var(--tint2);color:var(--mint);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.proc p{font-size:14.5px;color:var(--muted);margin-top:3px}
+.goalcard{margin-top:14px;border-radius:22px;padding:20px;background:var(--grad);color:#04241A}
+.goalcard .v{font-size:44px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.goalcard p{font-size:16px;font-weight:700;line-height:1.35;margin-top:8px}
+.goalcard .s{font-size:13.5px;font-weight:600;color:#0A4632;margin-top:6px}
+.problem{border-left:3px solid var(--mint);padding:4px 0 4px 16px;margin-top:18px;font-size:15px;color:var(--muted)}
+.problem b{color:var(--ink)}
+a.dir{text-decoration:none;color:inherit}
+a.dir:hover{border-color:var(--line2)}
+.part.sm{padding:56px 0 8px}
+.part.sm + section{padding-top:32px}
+.wide{grid-column:1/-1}
+
+footer{padding:28px 20px 40px;text-align:center;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+
+@media (min-width:720px){
+  .wrap{padding:0 32px}
+  section{padding:72px 0}
+  h1{font-size:60px}h2{font-size:38px}
+  .part{padding:96px 0 56px}
+  .rail{margin:22px 0 0;padding:4px 0 10px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi.w{grid-column:1/-1}
+  .subs{grid-template-columns:repeat(3,1fr)}
+  .pf{grid-template-columns:1fr 1fr}
+  .hero2{grid-template-columns:5fr 7fr}
+  .allow{grid-template-columns:1fr 1fr;gap:20px}
+  .proc{grid-template-columns:1fr 1fr}
+  .cmp .r{grid-template-columns:.8fr 1.1fr 1.1fr;gap:20px;align-items:start}
+  .cmp .hd{display:grid;background:var(--surf2);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .cmp .hd span:last-child{color:var(--mint)}
+  .cmp .a:before,.cmp .b:before{display:none}
+  .cmp .r.big{background:transparent}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a href="#pl">Product Layer</a><a href="#asis">Было → будет</a><a href="#pr">Продуктовый подход</a><a href="#fest">Product Fest</a>
+</div></nav>
+
+<!-- ============ PRODUCT LAYER ============ -->
+<header class="part" id="pl"><div class="wrap">
+  <div class="no">FREEDOM SUPERAPP</div>
+  <h1 class="oneline">Product <span class="gt">Layer</span> <span class="ss">Self-service платформа</span></h1>
+  <span class="pill"><i></i>Запуск платформы — январь 2027</span>
+  <div class="hero2">
+    <div class="card hcard"><h3 class="hh">Product Layer</h3><p>Аккумулирует лучшие практики, задаёт стандарты, развивает методологию, проводит review и помогает бизнесам Холдинга качественно запускать и развивать свои продукты внутри SuperApp.</p></div>
+    <div class="card hcard">
+      <div class="task"><h3 class="hh">Главная задача</h3><p>Дать готовые шаблоны, фреймворки, компонентную базу, аналитику, CVM-механики и понятный процесс подготовки к интеграции.</p></div>
+      <div class="kicker" style="margin-top:18px">Это позволит</div>
+      <div class="allow">
+        <div class="al"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38FFD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg></div><p>Масштабировать SuperApp системно, без ручного участия банковской команды, сохранив качество продукта, единый пользовательский опыт и коммерческую эффективность каждого сервиса.</p></div>
+        <div class="al"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38FFD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></div><p>Повышать автономность команд и постепенно снижать зависимость от ручной поддержки со стороны банковской команды SuperApp.</p></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<section id="asis"><div class="wrap">
+  <div class="eb">Как было и как будет</div>
+  <h2>Убираем ручной путь через команду SuperApp</h2>
+  <div class="pf">
+    <div class="pfl">
+      <div class="t">Сейчас</div>
+      <div class="nodes"><span class="node">Партнёр</span><span class="ar">→</span><span class="node">Команда SuperApp</span><span class="ar">→</span><span class="node">Комитет</span><span class="ar">→</span><span class="node">Ручные согласования с профильными подразделениями</span><span class="ar">→</span><span class="node">Ожидание релиза</span></div>
+      <p class="cap">Каждый шаг идёт вручную, через контакты и согласования. <b>Интеграция занимает около 2–3 месяцев.</b></p>
+    </div>
+    <div class="pfl tobe">
+      <div class="t">С Product Layer</div>
+      <div class="nodes"><span class="node">Партнёр</span><span class="ar">→</span><span class="node pl">Product Layer</span><span class="ar">→</span><span class="node">Согласование с профильными подразделениями оцифровано</span><span class="ar">→</span><span class="node">Разработка</span><span class="ar">→</span><span class="node prod">Прод SuperApp</span></div>
+      <ul class="inpl">
+        <li>Интеграция через шину Boxo <span>— без ожидания релиза с нативом</span></li>
+        <li>Готовая дизайн-система <span>— экраны не рисуют и не верстают с нуля</span></li>
+        <li>Запуск кампаний во Freedom Profile <span>— без заявок в CVM банка</span></li>
+        <li>Прямые подключения к аналитике <span>— Amplitude, AppsFlyer, DWH, Power BI</span></li>
+        <li>Заявки и прохождение техаудита <span>— через платформу</span></li>
+      </ul>
+      <p class="cap">Все шаги оцифрованы, а прохождение логируется. <b>Цель — интеграция примерно за месяц.</b></p>
+    </div>
+  </div>
+</div></section>
+
+
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="eb">Направления</div>
+  <h2>5 направлений экспертизы</h2>
+  <div class="grid g2 dirs">
+    <a class="card dir" href="#pr"><div class="n">1</div><div><h3>Продуктовый подход и развитие сервиса</h3></div></a>
+    <div class="card dir"><div class="n">2</div><div><h3>Дизайн-система</h3></div></div>
+    <div class="card dir"><div class="n">3</div><div><h3>Маркетинг и персонализация (CVM)</h3></div></div>
+    <div class="card dir"><div class="n">4</div><div><h3>Продуктовая аналитика</h3></div></div>
+    <a class="card dir wide" href="#fest"><div class="n">5</div><div><h3>Продуктовое сообщество</h3></div></a>
+  </div>
+</div></section>
+
+<!-- ============ 1 ПРОДУКТОВЫЙ ПОДХОД ============ -->
+<header class="part sm" id="pr"><div class="wrap">
+  <div class="no">НАПРАВЛЕНИЕ 1</div>
+  <h1><span>Продуктовый подход</span><span class="gt">и развитие сервиса</span></h1>
+  <p class="lead">Проводит экспертное ревью готовых решений: проверяет продуктовую концепцию, UX/UI, требования, ключевые метрики и полноту интеграционного пакета, а также выдаёт рекомендации по доработке. Подтверждает готовность сервиса к интеграции.</p>
+</div></header>
+
+<section><div class="wrap">
+  <div class="grid g2" style="margin-top:0">
+    <div class="card dir"><div class="n">1</div><div><ul class="ticks" style="margin-top:4px">
+      <li>Собрали документацию, методологию и контакты профильных команд по всем направлениям</li>
+      <li>Описали маршруты и бизнес-процессы работы с партнёрами, подготовили пошаговые гайды и чек-листы</li>
+    </ul></div></div>
+    <div class="card dir"><div class="n">2</div><div><ul class="ticks" style="margin-top:4px">
+      <li>Банковские методы собраны в один SDK, SDK подключён к банку, интеграция идёт через шину Boxo. Это позволяет сервисам запускаться быстро и независимо от релизов.</li>
+    </ul></div></div>
+  
+    <div class="card wide"><div class="dir"><div class="n">3</div><div><div class="kicker" style="margin-bottom:4px">Интеграции внутри лейера</div><h3 style="font-size:20px">Системы, к которым подключается партнёр</h3></div></div>
+      <div class="funcs3"><div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h3>Шина SuperApp (Boxo)</h3><p>Авторизация, платежи, Custom Events, JS SDK, push-уведомления</p></div><div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h3>Аналитика</h3><p>DWH Банка, Amplitude по таксономии SuperApp, AppsFlyer для мини-аппов</p></div><div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h3>CVM</h3><p>Freedom Profile, маркетинговый календарь, события через Kafka Accelera</p></div><div class="func"><h3>Лояльность</h3><p>Freedom Loyalty: условия и процент кешбэка</p></div><div class="func"><h3>Безопасность</h3><p>ДИБ Банка и техаудит Холдинга, сетевое подключение (туннель)</p></div><div class="func"><h3>Поддержка</h3><p>Обучение колл-центра Банка, общая тикетная система через CRM</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ PRODUCT FEST ============ -->
+<header class="part sm" id="fest"><div class="wrap">
+  <div class="no">ПРОДУКТОВОЕ СООБЩЕСТВО</div>
+  <h1><span>Product</span><span class="gt">Fest</span></h1>
+  <p class="psub">Развиваем продуктовый подход во всём SuperApp, чтобы компании становились самостоятельнее</p>
+</div></header>
+
+<section><div class="wrap">
+  <div class="grid g3" style="margin-top:0">
+    <div class="card dir"><div class="n">1</div><div><h3>Лучшие практики</h3><p>Собираем лучшие use cases и решения партнёров и публикуем их в платформе для всех</p></div></div>
+    <div class="card dir"><div class="n">2</div><div><h3>Регулярные встречи</h3><p>Проводим ретро, рассказываем об изменениях SuperApp, лучших кейсах и решениях</p></div></div>
+    <div class="card dir"><div class="n">3</div><div><h3>Обмен опытом</h3><p>Консолидируем знания и делимся ими, чтобы команды учились друг у друга</p></div></div>
+  </div>
+</div></section>
+
+<!-- ============ ИТОГ ============ -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="eb">Итог</div>
+  <h2>Задача Product Layer</h2>
+  <div class="quote" style="margin-top:18px">Дать компаниям экспертизу и инструменты, чтобы они сами быстрее развивали свои продукты в SuperApp и не зависели от команды SuperApp.</div>
+  <div class="grid g3">
+    <div class="card"><div class="kicker">Сейчас</div><p class="muted" style="font-size:15px">Все команды партнёров сильно зависят от команды SuperApp</p></div>
+    <div class="card"><div class="kicker">С Product Layer</div><p class="muted" style="font-size:15px">У партнёров есть инструмент, в котором они сами создают и запускают проекты</p></div>
+    <div class="card"><div class="kicker">Эффект</div><p class="muted" style="font-size:15px">Интеграция ≈ за месяц вместо 2–3, меньше ошибок и ручной работы</p></div>
+  </div>
+</div></section>
+
+<footer>Freedom SuperApp · Product Layer</footer>
+</body>
+</html>

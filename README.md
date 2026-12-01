@@ -32,5 +32,6 @@
 | --- | --- | --- | --- |
 | Маркетинг и персонализация (CVM) | Майя | [Планирование кампаний, Freedom Profile и оценка эффекта](docs/cvm.md) | [HTML](docs/sources/cvm.html) |
 | Продуктовая аналитика | Алишер | [Доступы, передача данных, разметка Amplitude и самостоятельная аналитика](docs/analytics.md) | [HTML](docs/sources/analytics.html) |
+| Продуктовый подход и развитие сервисов | Айсауле | [Продуктовое ревью, интеграции и Product Fest](docs/shareholder-brief.html#product) | [HTML от 2 декабря 2026 года](docs/sources/aisaule-product-layer-2026-12-02.html) |
 
 [Правила работы](AGENTS.md) · [История изменений](CHANGELOG.md)

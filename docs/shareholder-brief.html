@@ -437,20 +437,16 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 /* Компоновка отчёта */
 /* Обложка и единый ритм разделов в рабочей версии ALL IN. */
 #pl {padding-block:clamp(38px,5.8vw,76px) clamp(30px,4vw,52px)}
-#pl .wrap {display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);column-gap:clamp(28px,5vw,70px);align-items:center}
-#pl .wrap>.no {grid-column:1/-1;margin-bottom:7px;color:#9aa9a7}
-#pl .wrap>h1,#pl .wrap>.psub,#pl .wrap>.lead {grid-column:1}
-#pl .psub {max-width:35ch;text-wrap:balance}
-#pl .cover-map {grid-area:2 / 2 / 5 / 3;margin:12px 0 0;padding:clamp(16px,2vw,26px);position:relative;border:1px solid rgba(80,213,174,.24);border-radius:21px;background:radial-gradient(140% 100% at 108% -20%,#19443c,transparent 68%),linear-gradient(130deg,#101e21,#101a1f);box-shadow:0 16px 40px #050d101c}
-.cover-map figcaption {font-size:13px;font-weight:650;color:#c7d8d2;margin:0 0 13px}
-.map-line {position:relative;margin-left:5px;border-left:1px solid #416c60;padding:0 0 14px 17px}
-.map-line::before {position:absolute;content:"";width:7px;height:7px;top:7px;left:-4px;border:1px solid #a9c4bc;border-radius:50%;background:#16272a;box-shadow:0 0 0 3px #162629}
-.map-line:last-child {border-color:transparent;padding-bottom:0}
-.map-line span,.map-line em {display:block}
-.map-line span {font-size:16px;font-weight:700}
-.map-line em {font-style:normal;color:#acbeba;line-height:1.38;font-size:14px}
-.map-hub span {color:var(--mint);font-size:22px;line-height:1.24}
-.map-hub::before {background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 3px #153f33}
+#pl .wrap {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 clamp(24px,5vw,64px);align-items:end}
+#pl h1 {margin:0}
+#pl .psub {margin:0 0 .2em;max-width:27ch;font-size:clamp(22px,2.25vw,32px);line-height:1.24;text-wrap:balance}
+.launch-change {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);margin:clamp(24px,3.7vw,44px) 0 0}
+.launch-change>div {position:relative;padding-top:13px;border-top:1px dashed var(--muted)}
+.launch-change>div+div {border-top:0;padding-top:14px}
+.launch-change>div+div::before {content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--grad)}
+.launch-change dt {font-size:15px;font-weight:700;margin-bottom:5px;color:var(--ink)}
+.launch-change>div+div dt {color:var(--mint)}
+.launch-change dd {margin:0;max-width:53ch;color:var(--muted);font-size:16px;line-height:1.5}
 #pl+section {padding-block:clamp(30px,4vw,54px)}
 #pl+section .grid {margin-top:18px}
 @media(min-width:850px){.tasks-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.tasks-grid .dir{grid-column:span 2}.tasks-grid .dir:nth-last-child(-n+2){grid-column:span 3}}
@@ -484,20 +480,22 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 #timing .rr-steps li b {position:absolute;left:0;top:.18em}
 #timing .rr-compare .rr-old {font-size:14px}
 @media(max-width:719px){
-  #pl .wrap{display:block}#pl .cover-map{margin-top:20px;padding:14px 15px}
-  .cover-map figcaption{margin-bottom:9px}
-  .cover-map .map-line{display:grid;grid-template-columns:minmax(85px,.75fr) minmax(0,1.35fr);align-items:baseline;gap:7px;padding-bottom:9px}
-  .cover-map .map-line:last-child{padding-bottom:0}
-  .map-line span,.map-hub span{font-size:15px}.map-line em{font-size:13px}
+  #pl .wrap {display:block}
+  #pl .psub {margin:12px 0 0;font-size:21px}
+  .launch-change {grid-template-columns:1fr;gap:14px;margin-top:22px}
+  .launch-change>div,.launch-change>div+div {padding-top:9px}
+  .launch-change dt {margin-bottom:2px}
+  .launch-change dd {font-size:15px}
   #pl~.part{padding-block:32px 22px}
   #cvm+section .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#cvm+section .kpi.w{grid-column:1/-1}
   .rr-bar-row small::before{content:' · '}
 }
 @media print {
-  #pl .wrap{display:block}#pl .cover-map{margin-top:3mm;padding:3mm;background:#f0f7f3;box-shadow:none;max-width:none;}
-  .cover-map figcaption,.cover-map em,#pl .wrap>.no{color:#395249}.cover-map figcaption{margin-bottom:2mm}
-  .cover-map .map-line{display:grid;grid-template-columns:27mm 1fr;gap:2mm;padding-bottom:1mm}
-  .cover-map .map-line span,.cover-map .map-line em{font-size:9pt}.map-line::before{box-shadow:none}
+  #pl .wrap {display:block}
+  #pl .psub {max-width:none;margin:1mm 0;font-size:12pt}
+  .launch-change {margin:2mm 0 0;grid-template-columns:1fr 1fr;gap:5mm}
+  .launch-change>div,.launch-change>div+div {padding-top:1.5mm}
+  .launch-change dt,.launch-change dd {font-size:9pt;line-height:1.35}
   #pl,#pl+section,#pl~.part,.brief-chapter,#timing,#cvm+section,#ds+.gallery-section{padding:3mm 0!important;background:transparent}
   #analytics,#ds,#cvm,#product,#quality,#timing{break-before:page}
   .continuation,#timing {break-inside:auto}
@@ -649,30 +647,33 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
 </head>
 <body>
 
-<nav class="nav"><div class="wrap"><a href="#pl">Product Layer</a><a href="#analytics">Аналитика</a><a href="#ds">Дизайн-система</a><a href="#cvm">CVM</a><a href="#product">Развитие сервисов</a><a href="#quality">Качество</a><a href="#timing">Сроки</a></div></nav>
+<nav class="nav"><div class="wrap"><a href="#pl">Product Layer</a><a href="#ds">Дизайн-система</a><a href="#cvm">CVM</a><a href="#analytics">Аналитика</a><a href="#product">Развитие сервисов</a><a href="#quality">Качество</a><a href="#timing">Сроки</a></div></nav>
 
 <main id="brief">
 <header class="part" id="pl"><div class="wrap">
-  <div class="no">FREEDOM SUPERAPP · СПРАВКА АКЦИОНЕРУ · 01.12.2026</div>
   <h1><span>Product</span><span class="gt">Layer</span></h1>
-  <p class="psub">Платформа для самостоятельного запуска и развития сервисов в SuperApp</p>
-  <p class="lead">Сегодня запуск зависит от переписки между партнёром, банком и командами SuperApp. Мы собираем банковские функции, компоненты и проверки в одном кабинете, чтобы партнёр мог быстрее выпускать новые функции и находить ошибки до релиза.</p>
-<figure class="cover-map">
-  <figcaption>Как будет устроен запуск</figcaption>
-  <div class="map-line"><span>Партнёр</span><em>Описывает задачу</em></div>
-  <div class="map-line map-hub"><span>Product Layer</span><em>Даёт инструменты и маршрут. Подключает эксперта, когда нужно решение.</em></div>
-  <div class="map-line"><span>SuperApp</span><em>Сервис доступен клиентам</em></div>
-</figure></div></header>
+  <p class="psub">Self-service платформа для запуска и развития партнёрских сервисов в Freedom SuperApp</p>
+  <dl class="launch-change">
+    <div>
+      <dt>Сегодня</dt>
+      <dd>За доступами партнёр обращается в банк, за требованиями к релизу — в SuperApp. Статус согласований приходится уточнять в переписке.</dd>
+    </div>
+    <div>
+      <dt>С Product Layer</dt>
+      <dd>В кабинете партнёр возьмёт готовые компоненты и запросит доступы. В маршруте до релиза он увидит, что уже согласовано и чьё решение нужно дальше.</dd>
+    </div>
+  </dl>
+</div></header>
 
 <section><div class="wrap">
   <div class="eb">Задачи платформы</div>
-  <h2>Что партнёр сможет делать сам</h2>
+  <h2>Партнёр сам ведёт весь цикл в Product Layer</h2>
   <div class="grid g2 tasks-grid">
-    <a class="card dir hl" href="#analytics"><div class="n">1</div><div><h3>Измерить результат</h3><p>Отчёт о продажах, воронка покупки и качество каналов привлечения.</p></div></a>
-    <a class="card dir" href="#ds"><div class="n">2</div><div><h3>Собрать экран</h3><p>Компоненты и шаблоны SuperApp с готовыми состояниями.</p></div></a>
-    <a class="card dir" href="#cvm"><div class="n">3</div><div><h3>Запустить кампанию</h3><p>Аудитория, материалы, календарь и оценка эффекта.</p></div></a>
-    <a class="card dir" href="#product"><div class="n">4</div><div><h3>Подключить сервис</h3><p>Банковские функции через SDK и решения других продуктовых команд.</p></div></a>
-    <a class="card dir" href="#quality"><div class="n">5</div><div><h3>Подготовить релиз</h3><p>Чек-лист для своей функции, ревью и решение о выпуске.</p></div></a>
+    <a class="card dir hl" href="#ds"><div class="n">1</div><div><h3>Собрать экран</h3><p>Компоненты и шаблоны SuperApp с готовыми состояниями.</p></div></a>
+    <a class="card dir" href="#quality"><div class="n">2</div><div><h3>Подготовить релиз</h3><p>Чек-лист для своей функции, ревью и решение о выпуске.</p></div></a>
+    <a class="card dir" href="#product"><div class="n">3</div><div><h3>Подключить сервис</h3><p>Авторизация, оплата и события мини-приложения через Boxo SDK.</p></div></a>
+    <a class="card dir" href="#cvm"><div class="n">4</div><div><h3>Запустить маркетинговую кампанию</h3><p>Выбор аудитории, подготовка материалов и согласование даты в календаре.</p></div></a>
+    <a class="card dir" href="#analytics"><div class="n">5</div><div><h3>Измерить результаты</h3><p>Отчёт о продажах, воронка покупки и качество каналов привлечения.</p></div></a>
   </div>
 </div></section>
 
@@ -694,36 +695,8 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
   </div>
 </div></section>
 
-<section class="continuation brief-chapter" id="analytics"><div class="wrap"><div class="eb">Направление 1 из 5</div>
-<h2>Продуктовая <span class="gt">аналитика</span></h2>
-<p class="lead">На каком шаге покупатель остановился? Какой канал привёл его обратно? Для ответа партнёру нужны три вида данных — действия в приложении, источник привлечения и продажи.</p>
-<div class="measure-story">
-  <div class="measure-copy">
-    <article><h3>Получить доступы</h3>
-      <div class="access-routes" aria-label="Описанные процессы подключения">
- <div><strong>6 шагов</strong><b>Защищённый туннель</b><small>Параметры, заявка в ITSM, проверка соединения</small></div>
- <div><strong>5 шагов</strong><b>AppsFlyer или Freedom Profile</b><small>Список сотрудников, согласование, выдача прав</small></div>
-</div><p>Права сотрудника можно добавить или отозвать без повторного подключения компании.</p><p>Планируем единую форму. Партнёр один раз укажет сотрудников и инструменты, получит готовые заявки в PDF и увидит, у кого они на согласовании.</p></article>
-    <article><h3>Свести данные для отчётности</h3>
-      <p>Банковские витрины построены. С холдингом согласовали маршрут передачи данных и методику оценки клиентов по каналам привлечения. Сейчас готовим витрины базовой отчётности и общий формат таблиц партнёра.</p></article>
-  </div>
-  <figure class="measure-map"><figcaption>Путь данных до публикации отчёта</figcaption>
-    <ol class="measure-route">
-      <li><strong>Сервис партнёра</strong><span>Клиент, дата операции, канал, сумма</span></li>
-      <li><strong>Хранилище холдинга (DWH)</strong><span>Приём данных и проверка формата</span></li>
-      <li><strong>Хранилище банка</strong><span>Витрины с согласованными показателями</span></li>
-      <li><strong>Power BI</strong><span>Публикация отчёта и предоставление доступа</span></li>
-    </ol>
-    <div class="measure-case"><p>Активные клиенты · условный пример</p><div class="pair"><div><b>12 400</b><span>в отчёте партнёра</span></div><div><b>9 870</b><span>в отчёте банка</span></div></div><p>При сверке команды проверяют ключ клиента, период и правило, по которому клиента считают активным.</p></div>
-  </figure>
-</div>
-<div class="measure-next">
-  <article><h3>Проверить события в Amplitude</h3><p>Девять шагов ведут от согласования таксономии до проверки меток в тестовой среде. Разработка и проверка занимают около двух недель.</p><div class="event-path" aria-label="Пример событий покупки"><span>Открытие экрана</span><i aria-hidden="true">→</i><span>Нажатие</span><i aria-hidden="true">→</i><span>Оплата</span></div><p>Планируем формировать события и код для разработчика по макету Figma.</p></article>
-  <article><h3>Самостоятельно собрать выборку</h3><p>Во Freedom Profile уже работают выборки по фильтрам и оценка размера аудитории.</p><blockquote class="query-sample">Покажи активных покупателей за три месяца</blockquote><p>По такому запросу будущий ИИ-аналитик объединит данные банка и сервиса, подготовит отчёт и предложит сохранить сегмент.</p></article>
-</div></div></section>
-
 <header class="part" id="ds"><div class="wrap">
-  <div class="no">Направление 2 из 5</div>
+  <div class="no">Направление 1 из 5</div>
   <h2 class="chaptertitle"><span>Дизайн-</span><span class="gt">система</span></h2>
   <p class="psub">Один компонент в макете и в коде</p>
   <p class="lead">В SuperApp уже больше 40 партнёров. Когда команда получает копию библиотеки, исправления приходится переносить вручную. Общая библиотека даст всем актуальные компоненты и позволит передавать разработчику экран в коде.</p>
@@ -756,7 +729,7 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
   <p class="ds-target"><strong>До 70%</strong><span>Ориентир по сокращению трудозатрат фронтенда на типовые экраны к концу 2027 года. Проверим на сопоставимых задачах после переноса библиотеки в код.</span></p></div></div></section>
 
 <header class="part" id="cvm"><div class="wrap">
-  <div class="no">Направление 3 из 5</div>
+  <div class="no">Направление 2 из 5</div>
   <h2 class="chaptertitle" aria-label="Маркетинг и персонализация (CVM)"><span>Маркетинг</span> <span class="gt">и персонализация</span></h2>
   <p class="psub">CVM · от выбора аудитории до результата кампании</p>
   <p class="lead">Freedom Profile — основная система запуска кампаний в SuperApp. Маркетолог выбирает аудиторию по банковским продуктам, тратам и активности в сервисах. После рассылки команда оценивает, сколько покупок принесло сообщение.</p>
@@ -808,6 +781,34 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
       <p class="cv-diff">Оценка команды. Разница в конверсии +0,12 п. п., относительный прирост +36,93%.</p>
     </figure>
   </div>
+</div></div></section>
+
+<section class="continuation brief-chapter" id="analytics"><div class="wrap"><div class="eb">Направление 3 из 5</div>
+<h2>Продуктовая <span class="gt">аналитика</span></h2>
+<p class="lead">На каком шаге покупатель остановился? Какой канал привёл его обратно? Для ответа партнёру нужны три вида данных — действия в приложении, источник привлечения и продажи.</p>
+<div class="measure-story">
+  <div class="measure-copy">
+    <article><h3>Получить доступы</h3>
+      <div class="access-routes" aria-label="Описанные процессы подключения">
+ <div><strong>6 шагов</strong><b>Защищённый туннель</b><small>Параметры, заявка в ITSM, проверка соединения</small></div>
+ <div><strong>5 шагов</strong><b>AppsFlyer или Freedom Profile</b><small>Список сотрудников, согласование, выдача прав</small></div>
+</div><p>Права сотрудника можно добавить или отозвать без повторного подключения компании.</p><p>Планируем единую форму. Партнёр один раз укажет сотрудников и инструменты, получит готовые заявки в PDF и увидит, у кого они на согласовании.</p></article>
+    <article><h3>Свести данные для отчётности</h3>
+      <p>Банковские витрины построены. С холдингом согласовали маршрут передачи данных и методику оценки клиентов по каналам привлечения. Сейчас готовим витрины базовой отчётности и общий формат таблиц партнёра.</p></article>
+  </div>
+  <figure class="measure-map"><figcaption>Путь данных до публикации отчёта</figcaption>
+    <ol class="measure-route">
+      <li><strong>Сервис партнёра</strong><span>Клиент, дата операции, канал, сумма</span></li>
+      <li><strong>Хранилище холдинга (DWH)</strong><span>Приём данных и проверка формата</span></li>
+      <li><strong>Хранилище банка</strong><span>Витрины с согласованными показателями</span></li>
+      <li><strong>Power BI</strong><span>Публикация отчёта и предоставление доступа</span></li>
+    </ol>
+    <div class="measure-case"><p>Активные клиенты · условный пример</p><div class="pair"><div><b>12 400</b><span>в отчёте партнёра</span></div><div><b>9 870</b><span>в отчёте банка</span></div></div><p>При сверке команды проверяют ключ клиента, период и правило, по которому клиента считают активным.</p></div>
+  </figure>
+</div>
+<div class="measure-next">
+  <article><h3>Проверить события в Amplitude</h3><p>Девять шагов ведут от согласования таксономии до проверки меток в тестовой среде. Разработка и проверка занимают около двух недель.</p><div class="event-path" aria-label="Пример событий покупки"><span>Открытие экрана</span><i aria-hidden="true">→</i><span>Нажатие</span><i aria-hidden="true">→</i><span>Оплата</span></div><p>Планируем формировать события и код для разработчика по макету Figma.</p></article>
+  <article><h3>Самостоятельно собрать выборку</h3><p>Во Freedom Profile уже работают выборки по фильтрам и оценка размера аудитории.</p><blockquote class="query-sample">Покажи активных покупателей за три месяца</blockquote><p>По такому запросу будущий ИИ-аналитик объединит данные банка и сервиса, подготовит отчёт и предложит сохранить сегмент.</p></article>
 </div></div></section>
 
 <section class="continuation brief-chapter" id="product"><div class="wrap"><div class="eb">Направление 4 из 5</div>

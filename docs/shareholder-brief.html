@@ -297,7 +297,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 </style><style>/* Дополнения к исходному ALL IN: навигация, схемы и просмотр иллюстраций. */
-html{scroll-behavior:smooth;scroll-padding-top:66px}a.dir{text-decoration:none;color:inherit}a.dir:hover,a.dir:focus-visible,.nav a[aria-current]{border-color:var(--mint);background:var(--tint)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.chaptertitle{margin-top:14px;font-size:44px;line-height:1.02;letter-spacing:-.025em}.chaptertitle span{display:block}.part{padding-bottom:34px}.gallery-section{padding-top:32px!important}.continuation{padding-block:clamp(24px,4vw,52px)}.continuation+.continuation .wrap:before{content:"";display:block;height:1px;margin-bottom:clamp(24px,4vw,42px);background:linear-gradient(90deg,var(--line2),rgba(56,255,212,.23),transparent)}.continuation+.continuation{padding-top:0}.continuation .lead{max-width:73ch}
+html{scroll-behavior:smooth;scroll-padding-top:12px}a.dir{text-decoration:none;color:inherit}a.dir:hover,a.dir:focus-visible,.nav a[aria-current]{border-color:var(--mint);background:var(--tint)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.chaptertitle{margin-top:14px;font-size:44px;line-height:1.02;letter-spacing:-.025em}.chaptertitle span{display:block}.part{padding-bottom:34px}.gallery-section{padding-top:32px!important}.continuation{padding-block:clamp(24px,4vw,52px)}.continuation+.continuation .wrap:before{content:"";display:block;height:1px;margin-bottom:clamp(24px,4vw,42px);background:linear-gradient(90deg,var(--line2),rgba(56,255,212,.23),transparent)}.continuation+.continuation{padding-top:0}.continuation .lead{max-width:73ch}
 .gallery-section .rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);margin:20px 0 4px;padding:0;overflow:visible}.rail figure{min-width:0}.fshot{display:grid;place-items:center;height:clamp(210px,24vw,280px);padding:5px;background:#fff;overflow:visible;border-radius:12px}.fshot img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;object-fit:contain}.imageopen{display:block;width:100%;background:transparent;border:0;padding:0;cursor:zoom-in;color:inherit;text-align:inherit;font:inherit}.controls{align-items:center;justify-content:space-between;gap:10px;margin:9px 0 0;color:var(--muted);font-size:13px}.controls button,dialog button{border:1px solid var(--line2);background:var(--surf2);border-radius:12px;color:var(--ink);padding:8px 15px;font:inherit;cursor:pointer}.controls button:disabled{opacity:.45}.controls[hidden],figure[hidden]{display:none!important}.controls{display:none}.chooser{font-size:12px;color:var(--muted);margin-top:5px}.ruler{margin:20px 0 4px;display:flex;align-items:center;gap:clamp(20px,6vw,68px);border-block:1px solid var(--line2);padding:18px 0}.ruler div{flex:1}.ruler strong{font-size:clamp(23px,4vw,44px);line-height:1.12;letter-spacing:-.04em}.ruler i{color:var(--mint);font-size:26px}.ruler small,.times small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
 details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}summary{display:list-item;cursor:pointer;font-weight:600;color:#adf3d9;width:fit-content;max-width:100%;padding-block:6px}summary::marker{color:var(--mint)}details>p{margin-top:7px;max-width:78ch;color:var(--muted);font-size:15px}.twolines{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.twolines p{color:var(--muted);font-size:15px;border-left:2px solid #287c61;padding-left:14px}.twolines b{display:block;color:var(--ink);margin-bottom:4px}.datapath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0;gap:8px}.datapath li{position:relative;border-top:2px solid #278564;padding:14px 8px 0 0}.datapath li:before{content:'';width:8px;height:8px;background:var(--mint);position:absolute;top:-5px;left:0;border-radius:50%}.datapath span{display:block;color:var(--muted);font-size:14px;margin-top:4px}.times{border-collapse:collapse;width:100%;margin-top:20px;text-align:left}.times th,.times td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line2)}.times thead{font-size:13px;color:var(--muted)}.times td b{color:var(--mint)}.times tbody th{width:35%}.times tbody td{width:28%}.times small{line-height:1.3}.kpis .v{white-space:nowrap}.note,.hint{color:var(--muted)}dialog{box-sizing:border-box;width:fit-content;max-width:96vw;max-height:95dvh;padding:14px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);border-radius:15px}dialog::backdrop{background:#041012ed}dialog img{display:block;max-width:88vw;max-height:76dvh;width:auto;height:auto;object-fit:contain;margin:auto}dialog form{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:8px}
 @media(min-width:720px){.chaptertitle{font-size:60px}.gallery-section{padding-top:40px!important}}
@@ -508,7 +508,7 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 }
 
 /* Показатели, маршруты и мобильная навигация */
-footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
+footer {color:var(--muted)}main>.part:first-child{border-top:0}
 .access-routes {display:grid;grid-template-columns:1fr 1fr;margin:12px 0;border-block:1px solid var(--line2);padding:11px 0;gap:12px}
 .access-routes>div+div{border-left:1px solid var(--line2);padding-left:12px}
 .access-routes strong,.access-routes b,.access-routes small{display:block}
@@ -627,47 +627,9 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
 .cv7-figures dl>div{display:flex;flex-direction:column-reverse;justify-content:end;align-items:start}
 .cv7-figures dd{margin:0;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:730;letter-spacing:-.045em;font-size:clamp(20px,2.65vw,34px);line-height:1.14}
 .cv7-figures dt{color:var(--muted);font-size:13px}
- .cv7-route{display:grid;grid-template-columns:1fr 1.03fr;gap:clamp(13px,2vw,26px)}
-.cv7-before,.cv7-card{min-width:0;padding:clamp(13px,2.2vw,24px);border:1px solid;border-radius:16px}
-.cv7-before{background:linear-gradient(125deg,rgba(197,143,96,.12),rgba(197,143,96,.035));border-color:rgba(197,143,96,.3)}
-.cv7-route h4{margin:0;font-size:clamp(20px,2vw,25px);font-weight:700;line-height:1.18}
-.cv7-card{background:var(--surf);border-color:var(--line2);border-top:3px solid var(--mint)}
-.cv7-cardhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line2);padding-bottom:10px}
-.cv7-cardhead>span{color:var(--muted);font-size:13px}
-.cv7-map,.cv7-lane{margin:0;padding:0;list-style:none}
-.cv7-map{--cv-hop:clamp(11px,2vw,22px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a b" "d c" "e f" ". g";gap:var(--cv-hop);margin-top:16px;counter-reset:cv-point}
-.cv7-map li:nth-child(1){grid-area:a}.cv7-map li:nth-child(2){grid-area:b}.cv7-map li:nth-child(3){grid-area:c}.cv7-map li:nth-child(4){grid-area:d}.cv7-map li:nth-child(5){grid-area:e}.cv7-map li:nth-child(6){grid-area:f}.cv7-map li:nth-child(7){grid-area:g}
-.cv7-map li{counter-increment:cv-point;position:relative;min-width:0;padding:7px 8px;border:1px solid rgba(197,143,96,.32);border-radius:7px;background:var(--bg);line-height:1.2}
-.cv7-map li::before{content:counter(cv-point);font-size:11px;color:var(--muted);margin-right:5px;font-variant-numeric:tabular-nums}
-.cv7-map b{font-size:clamp(12px,1.1vw,15px);color:var(--ink)}
-.cv7-map span{display:block;font-size:clamp(11px,1.05vw,13px);color:var(--muted);margin-top:3px}
-.cv7-map li:not(:last-child)::after{content:"";position:absolute}
-.cv7-map li:nth-child(1)::after,.cv7-map li:nth-child(5)::after{right:calc(-1 * var(--cv-hop) - 1px);top:50%;width:var(--cv-hop);border-top:2px dashed #a78062}
-.cv7-map li:nth-child(3)::after{left:calc(-1 * var(--cv-hop) - 1px);top:50%;width:var(--cv-hop);border-top:2px dashed #a78062}
-.cv7-map li:nth-child(2)::after,.cv7-map li:nth-child(4)::after,.cv7-map li:nth-child(6)::after{bottom:calc(-1 * var(--cv-hop) - 1px);left:50%;height:var(--cv-hop);border-left:2px dashed #a78062}
-.cv7-lane{margin-top:16px}
-.cv7-lane li{position:relative;padding:0 0 14px 25px;line-height:1.4}
-.cv7-lane b,.cv7-lane span{display:block}
-.cv7-lane b{font-size:16px;color:var(--ink);line-height:1.25}
-.cv7-lane span{font-size:14px;color:var(--muted);margin-top:2px}
-.cv7-lane li::before{content:"";position:absolute;top:3px;left:0;width:11px;height:11px;border-radius:50%;background:var(--mint)}
-.cv7-lane li:not(:last-child)::after{content:"";position:absolute;top:14px;left:5px;bottom:-3px;border-left:2px solid var(--mint)}
-.cv7-lane li:last-child{padding-bottom:0}
-@media(max-width:680px){.cv7-route{grid-template-columns:1fr}.cv7-lane b{font-size:15px}}
-@media print{.cv7-route{grid-template-columns:1fr 1.03fr;gap:4mm;break-inside:avoid}.cv7-before,.cv7-card{padding:3mm}.cv7-map{--cv-hop:2.5mm;margin-top:2mm}.cv7-map li{padding:1.3mm}.cv7-map b{font-size:8.8pt}.cv7-map span{font-size:8pt}.cv7-route h4{font-size:13pt}.cv7-cardhead{padding-bottom:2mm}.cv7-lane{margin-top:2mm}.cv7-lane li{padding-bottom:2mm}.cv7-lane b{font-size:10pt}.cv7-lane span{font-size:8.8pt}}
-.cv7-time{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:16px;width:auto;min-width:0;padding:15px 20px;border:1px solid var(--line2);border-radius:14px;background:var(--surf);margin:18px 0 0}
-.cv7-time figcaption{background:transparent;text-align:left;padding:0;margin:0;color:var(--ink);font-weight:700;font-size:18px}
-.cv7-time small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:4px}
-.cv7-bars{display:grid;gap:9px}
-.cv7-bars>div{display:grid;grid-template-columns:54px minmax(0,1fr) 80px;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
-.cv7-bars span{color:var(--muted);font-size:14px}.cv7-bars strong{color:var(--ink);white-space:nowrap;font-size:16px}
-.cv7-bars i,.cv7-bars em{display:block;height:10px;border-radius:4px}
-.cv7-bars i{background:var(--line)}.cv7-bars em{width:100%;background:#8c9e9b}
-.cv7-bars>div:last-child em{width:30%;background:linear-gradient(to right,var(--mint) 66.65%,transparent 66.65%),repeating-linear-gradient(125deg,var(--mint) 0 2px,var(--surf) 2px 4px)}
-.cv7 .cv7-note{margin:12px 0 0;color:var(--muted);line-height:1.45;font-size:15px;max-width:82ch}
-@media(max-width:750px){.cv7-figures{grid-template-columns:1fr 1.5fr}.cv7-figures>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:13px}.cv7-figures>div:last-child dl{margin:0}.cv7-figures>div:last-child dl>div{flex-direction:row-reverse;align-items:center;gap:8px}.cv7-time{grid-template-columns:1fr}.cv7-flow{gap:20px}}
-@media(max-width:570px){.cv7-figures{grid-template-columns:1fr;gap:10px}.cv7-figures dl{gap:22px}.cv7-flow{grid-template-columns:1fr;gap:16px}.cv7-time{padding:14px}.cv7-bars>div{grid-template-columns:48px minmax(0,1fr) 76px;gap:7px}}
-@media print{.cv7 .cv7-title{font-size:16pt;margin-bottom:2mm;break-after:avoid}.cv7-figures{display:grid;grid-template-columns:2fr 3fr 1.05fr;gap:4mm;margin:0 0 4mm}.cv7-figures>div:last-child{display:block;grid-column:auto}.cv7-figures dl{gap:2.5mm}.cv7-figures dd{font-size:14pt}.cv7-figures dt,.cv7-figures h4,.cv7-time small{font-size:9pt}.cv7-flow{grid-template-columns:.95fr 1.15fr;gap:6mm;break-inside:avoid}.cv7-flow h4{font-size:12pt;margin-bottom:2mm}.cv7-flow li{font-size:9.4pt;line-height:1.26;padding:0 0 2.1mm 6mm}.cv7-flow li::before{width:4.6mm;height:4.6mm;font-size:8pt}.cv7-flow li:not(:last-child)::after{top:4.8mm;left:2.3mm}.cv7-time{grid-template-columns:1fr 2fr;margin-top:3mm;padding:2.5mm 3mm;break-inside:avoid}.cv7-bars{gap:1mm}.cv7 .cv7-note{font-size:9pt}}
+@media(max-width:750px){.cv7-figures{grid-template-columns:1fr 1.5fr}.cv7-figures>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:13px}.cv7-figures>div:last-child dl{margin:0}.cv7-figures>div:last-child dl>div{flex-direction:row-reverse;align-items:center;gap:8px}}
+@media(max-width:570px){.cv7-figures{grid-template-columns:1fr;gap:10px}.cv7-figures dl{gap:22px}}
+@media print{.cv7 .cv7-title{font-size:16pt;margin-bottom:2mm;break-after:avoid}.cv7-figures{display:grid;grid-template-columns:2fr 3fr 1.05fr;gap:4mm;margin:0 0 4mm}.cv7-figures>div:last-child{display:block;grid-column:auto}.cv7-figures dl{gap:2.5mm}.cv7-figures dd{font-size:14pt}.cv7-figures dt,.cv7-figures h4,.cv7-time small{font-size:9pt}}
 
 /* Продуктовая аналитика */
 #analytics .pl7a-spread{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(20px,4vw,52px);margin:clamp(24px,3vw,38px) 0}
@@ -722,7 +684,7 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
 .ds7-stages+ .note{border-top:1px solid var(--line2);display:flex;align-items:center;gap:15px;padding-top:13px}
 .ds7-stages+.note strong{font-size:clamp(23px,3vw,34px);color:var(--mint);flex:none}
 .cv7-figures>div:first-child dd{color:var(--mint)}
-.cv7 .cv7-note{max-width:none}
+
 #analytics .pl7a-report{background:radial-gradient(110% 85% at 105% -7%,rgba(30,126,102,.2),transparent 75%),var(--surf)}
 #analytics .pl7a-bars i,#analytics .pl7a-bars i:before{border-radius:4px}
 #analytics .pl7a-bars i:before{background:linear-gradient(90deg,#18785c,#4cddaa)}
@@ -756,7 +718,7 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
   .ds7-stages li{display:block;border-left:0;border-top:1px solid var(--line2);padding:1.5mm 2mm 1mm 0}.ds7-stages li::before{top:-2px;left:0;width:4px;height:4px}
   .ds7-stages+.note{padding-top:2mm;margin-top:2mm;display:flex}.ds7-stages+.note strong{font-size:15pt}
   #analytics .data-tools{margin:2mm 0;gap:.25mm}#analytics .data-tools li{padding:1.2mm 2mm}#analytics .data-tools b,#analytics .data-tools span,#analytics .pl7a-report .channel-base{font-size:8.5pt}
-  #analytics .pl7a-report{background:#f3f7f4}.cv7-time,#analytics .pl7a-lab{break-inside:avoid}
+  #analytics .pl7a-report{background:#f3f7f4}#analytics .pl7a-lab{break-inside:avoid}
   #product .pl7-connect{margin:3mm 0;padding:3mm;gap:5mm}#product .pl7-engine h3{font-size:18pt}#product .pl7-capabilities dt,#product .pl7-engine p,#product .boxo-check b{font-size:10pt}
   #product .pl7-capabilities dd,#product .pl7-connect span,#product .boxo-check span,#product .service-test span{font-size:9pt;line-height:1.3}
   #product .pl7-capabilities code{font-size:8pt}#product .boxo-check{margin-top:2mm}
@@ -778,10 +740,87 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
   #timing {break-before:auto}
   #timing .rr-chart + h3 {break-before:page; margin-top:0}
 }
+/* Схема Майи. Основной SVG и текст обеих колонок взяты из исходного HTML. */
+.maya-route {--old-fill:#27191a;--old-line:#5a3233;--old-ink:#ff8378;--new-fill:#17271f;--new-line:#2b5947;--new-ink:#75dfac;--route-text:#f2f6f5;--route-sub:#b6c7c3;color:var(--route-text);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.maya-route .side {min-width:0;display:flex;flex-direction:column;gap:16px;padding:clamp(16px,2vw,24px);border-radius:20px;border:1px solid}
+.maya-route .side.was {background:var(--old-fill);border-color:var(--old-line)}
+.maya-route .side.now {background:var(--new-fill);border-color:var(--new-line)}
+.maya-route .side-title {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.maya-route .tag,.maya-time .tag {font-weight:650;font-size:13px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase}
+.maya-route .was .tag {color:var(--old-ink)}
+.maya-route .now .tag,.maya-route .frame-label {color:var(--new-ink)}
+.maya-route .fine,.maya-time .fine {font-size:14px;color:var(--route-sub)}
+.maya-route .tangle,.maya-route .tangle-mini {display:block;width:100%;height:auto}
+.maya-route .tangle text,.maya-route .tangle-mini text {font-family:Onest,Arial,sans-serif}
+.maya-route .tangle-mini {display:none}
+.maya-route .scroll-x {container-type:inline-size}
+@container (max-width:405px){.maya-route .tangle{display:none}.maya-route .tangle-mini{display:block}}
+.maya-route .frame-label {font-size:15px;line-height:1.4;padding:8px 12px;border:1px dashed var(--new-line);border-radius:12px}
+.maya-route .flow {display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;list-style:none;padding:0;margin:0;font-weight:400}
+.maya-route .flow li {position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:14px;padding:0 0 17px}
+.maya-route .flow li:last-child {padding-bottom:0}
+.maya-route .flow li:not(:last-child)::before {content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--new-line)}
+.maya-route .flow .n {display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--new-ink);color:#10251a;font-size:16px;font-weight:700}
+.maya-route .flow .t {font-size:18px;line-height:1.25;font-weight:700}
+.maya-route .flow .d {margin-top:2px;font-size:15px;line-height:1.4;color:var(--route-sub)}
+.maya-time {margin:18px 0 0;padding:16px 20px;display:grid;gap:9px;border-radius:14px;border:1px solid var(--line2);background:var(--surf)}
+.maya-time .bar-row {display:grid;grid-template-columns:minmax(62px,12%) minmax(0,1fr);gap:10px;align-items:center}
+.maya-time .bar-label,.maya-time .fine,.maya-time .tag {color:var(--muted)}
+.maya-time .bar {display:flex;align-items:center;min-height:30px;padding:3px 12px;font-size:16px;line-height:1.35;font-weight:700;border-radius:8px;white-space:nowrap}
+.maya-time .bar.was {background:#2a191a;color:#ff8d81;border:1px solid #5a3233}
+.maya-time .bar.now {width:27%;min-width:6em;background:#75dfac;color:#10251a}
+.cvm-tools {margin-top:clamp(25px,4vw,44px)}
+.cvm-measure {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3.8vw,40px)}
+.cvm-measure article {border-top:1px solid var(--line2);padding-top:10px}
+.cvm-status {font-size:13px;color:var(--mint);font-weight:650}
+.cv7 .cvm-measure h4 {margin:3px 0 5px;font-size:19px}
+.cvm-measure p,.cvm-prototypes dd {color:var(--muted);font-size:15px;line-height:1.45}
+.cv7 .cvm-proto-title {font-size:clamp(18px,2vw,23px);margin:24px 0 12px}
+.cvm-prototypes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin:0}
+.cvm-prototypes>div {background:var(--surf);padding:15px 17px}
+.cvm-prototypes dt {font-size:17px;line-height:1.24;font-weight:700;margin:0 0 7px}
+.cvm-prototypes dd {margin:0}.cvm-prototypes dd b {color:var(--ink)}
+@media screen and (min-width:1100px){.maya-route{width:min(1216px,calc(100vw - 60px));margin-inline:calc(50% - min(608px,50vw - 30px))}}
+@media(max-width:900px){.maya-route{grid-template-columns:1fr;gap:12px}.maya-route .side.was .scroll-x{width:100%;max-width:610px;align-self:center}.maya-route .flow li{padding-bottom:13px}}
+@media(max-width:650px){.cvm-prototypes,.cvm-measure{grid-template-columns:1fr}.cvm-measure{gap:12px}.cvm-prototypes>div{padding:13px}.maya-time{padding:13px}.maya-route .side{padding:14px;gap:12px}}
+@media print{
+ .maya-route{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;break-inside:avoid}
+ .maya-route .side {padding:2mm;gap:1.5mm;border-radius:2.5mm}
+ .maya-route .side-title{gap:0 2mm}
+ .maya-route .tangle{display:block!important}.maya-route .tangle-mini{display:none!important}
+ .maya-route .side-title .tag,.maya-route .fine,.maya-route .frame-label,.maya-time .fine,.maya-time .tag{font-size:8.5pt}
+ .maya-route .frame-label{padding:1mm 2mm}
+ .maya-route .flow li{grid-template-columns:5mm 1fr;gap:1.8mm;padding-bottom:1.4mm}
+ .maya-route .flow .n{width:5mm;height:5mm;font-size:9pt}
+ .maya-route .flow li:not(:last-child)::before{left:2.4mm;top:5mm;width:.4mm}
+ .maya-route .flow .t{font-size:10pt}.maya-route .flow .d{font-size:9pt;line-height:1.2;margin-top:0}
+ .maya-time {margin-top:2mm;padding:1.5mm 2mm;gap:.8mm;break-inside:avoid}
+ .maya-time .bar {min-height:0;padding:.5mm 2mm;font-size:9pt}
+ .cvm-tools{margin-top:3mm}.cvm-measure{grid-template-columns:1fr 1fr;gap:3mm}
+ .cvm-measure article {padding-top:1mm}.cvm-status,.cvm-measure p,.cvm-prototypes dd{font-size:9pt;line-height:1.25}
+ .cv7 .cvm-measure h4,.cvm-prototypes dt{font-size:10pt;margin:1mm 0}
+ .cv7 .cvm-proto-title{font-size:12pt;margin:2.5mm 0 1mm}
+ .cvm-prototypes{grid-template-columns:repeat(3,minmax(0,1fr));break-inside:avoid;border-radius:1.5mm}
+ .cvm-prototypes>div{padding:1.5mm 2mm}
+}
+@media print {
+ #cvm,#cvm+section {padding-block:1.5mm!important}
+ #cvm .chaptertitle {font-size:20pt; margin:1mm 0}
+ #cvm .lead {max-width:none;font-size:10pt;line-height:1.25;margin-top:1mm}
+ .cv7 .cv7-title {font-size:14pt;margin:0 0 1mm}
+ .cv7-figures {margin-bottom:1.7mm}
+ .cv7-figures>div {padding-top:1mm}
+ .cv7-figures dl {margin-top:1mm}
+ .maya-route .side {padding:1.5mm;gap:.8mm}
+ .maya-time {display:grid;grid-template-columns:1fr 1fr;gap:1mm 4mm;margin:1mm 0;padding:1.3mm 2mm}
+ .maya-time>.tag,.maya-time>.fine {grid-column:1/-1}
+ .maya-time .bar-row {margin:0;grid-template-columns:auto minmax(0,1fr);gap:1mm}
+ .cvm-tools {margin-top:1.5mm}
+ .cv7 .cvm-proto-title {margin:1.3mm 0 .8mm;font-size:11pt}
+ .cvm-prototypes>div {padding:1mm 1.5mm}
+}
 </style></head>
 <body>
-
-<nav class="nav"><div class="wrap"><a href="#pl">Product Layer</a><a href="#ds">Дизайн-система</a><a href="#cvm">CVM</a><a href="#analytics">Аналитика</a><a href="#product">Развитие сервисов</a><a href="#quality">Качество</a><a href="#timing">Сроки</a></div></nav>
 
 <main id="brief">
 <header class="part" id="pl"><div class="wrap">
@@ -790,11 +829,11 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
   <dl class="launch-change">
     <div>
       <dt>Сегодня</dt>
-      <dd>Чтобы добавить оплату в сервис, партнёр отдельно согласует экран с дизайнерами, подключение с банком и тестовый запуск с SuperApp.</dd>
+      <dd>Партнёр готовит продукт, а интеграцию и выпуск согласует с командами банка и SuperApp. Даже для типового обновления нужно учесть требования и график работы каждой команды.</dd>
     </div>
     <div>
       <dt>С Product Layer</dt>
-      <dd>Для той же задачи в кабинете будут шаблон экрана, платёжные методы и сценарий проверки. Партнёр сам подключит оплату и передаст результат тестовой покупки на ревью из карточки задачи.</dd>
+      <dd>В одном кабинете партнёр получит инструменты для интеграции, продвижения и аналитики. Его команда сможет сама запускать и обновлять сервис, привлекая банк и SuperApp на тех этапах, где нужно их решение.</dd>
     </div>
   </dl>
 </div></header>
@@ -899,32 +938,86 @@ footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
     <div><h4>Уникальный охват по формату</h4><dl><div><dt>Баннеры</dt><dd>32,2 млн</dd></div><div><dt>Полубаннеры</dt><dd>24,0 млн</dd></div><div><dt>Сторис</dt><dd>2,93 млн</dd></div></dl></div>
     <div><h4>Подбор аудитории</h4><dl><div><dt>Витрины данных</dt><dd>23</dd></div></dl></div>
   </div>
-  <h3 class="cv7-title">Кампания в одной заявке</h3>
-  <div class="cv7-route">
-    <div class="cv7-before"><h4>Раньше</h4>
-      <ol class="cv7-map">
-        <li><b>Notion</b><span>Завести заявку</span></li>
-        <li><b>Почта и чаты</b><span>Повторить запрос</span></li>
-        <li><b>Чат о дате</b><span>Выбрать день</span></li>
-        <li><b>Чат об аудитории</b><span>Уточнить сегмент</span></li>
-        <li><b>Аналитик</b><span>Посчитать охват</span></li>
-        <li><b>Figma</b><span>Подготовить баннеры и сторис</span></li>
-        <li><b>CVM-менеджер</b><span>Собрать всё для запуска</span></li>
-      </ol>
+  <h3 class="cv7-title">Одна заявка: из семи мест в одно</h3>
+  <div class="split maya-route">
+      <div class="side was">
+        <div class="side-title"><p class="tag">Было</p><p class="fine">Notion, почта, чаты, Figma, аналитики</p></div>
+        <div class="scroll-x">
+          <svg class="tangle" viewBox="0 0 600 450" role="img" aria-label="Путь заявки раньше: заявка в Notion, согласование по почте и в чатах, дата в чате, аудитория в чате, размер сегмента у аналитиков, баннеры в Figma и чате с контентом, CVM-менеджер собирает детали по чатам, запуск. Переходы между инструментами пересекаются.">
+            <g fill="none" stroke="#FF7A70" stroke-width="2" stroke-dasharray="6 6" opacity=".75">
+              <path d="M95 55 Q300 -10 485 95"/>
+              <path d="M485 95 Q260 80 115 205"/>
+              <path d="M115 205 Q330 300 495 255"/>
+              <path d="M495 255 Q270 230 100 345"/>
+              <path d="M100 345 Q150 180 335 150"/>
+              <path d="M335 150 Q520 260 440 385"/>
+              <path d="M440 385 Q330 440 215 412"/>
+            </g>
+            <g font-size="13">
+              <g><rect x="15" y="30" width="165" height="50" rx="12" fill="#131B21" stroke="#5A2A2C"/><text x="30" y="52" fill="#F2F6F5" font-weight="600">1 · Notion</text><text x="30" y="69" fill="#A9B8B6">заводим заявку</text></g>
+              <g><rect x="400" y="70" width="185" height="50" rx="12" fill="#131B21" stroke="#5A2A2C"/><text x="415" y="92" fill="#F2F6F5" font-weight="600">2 · Почта и чаты</text><text x="415" y="109" fill="#A9B8B6">пишем ещё раз</text></g>
+              <g><rect x="30" y="180" width="170" height="50" rx="12" fill="#131B21" stroke="#5A2A2C"/><text x="45" y="202" fill="#F2F6F5" font-weight="600">3 · Чат</text><text x="45" y="219" fill="#A9B8B6">согласуем дату</text></g>
+              <g><rect x="410" y="230" width="175" height="50" rx="12" fill="#131B21" stroke="#5A2A2C"/><text x="425" y="252" fill="#F2F6F5" font-weight="600">4 · Ещё чат</text><text x="425" y="269" fill="#A9B8B6">нюансы аудитории</text></g>
+              <g><rect x="15" y="320" width="175" height="50" rx="12" fill="#131B21" stroke="#5A2A2C"/><text x="30" y="342" fill="#F2F6F5" font-weight="600">5 · Аналитики</text><text x="30" y="359" fill="#A9B8B6">размер сегмента</text></g>
+              <g><rect x="245" y="125" width="185" height="50" rx="12" fill="#131B21" stroke="#5A2A2C"/><text x="260" y="147" fill="#F2F6F5" font-weight="600">6 · Figma и контент</text><text x="260" y="164" fill="#A9B8B6">баннеры и сторис</text></g>
+              <g><rect x="345" y="360" width="200" height="50" rx="12" fill="#131B21" stroke="#5A2A2C"/><text x="360" y="382" fill="#F2F6F5" font-weight="600">7 · CVM-менеджер</text><text x="360" y="399" fill="#A9B8B6">собирает детали по чатам</text></g>
+              <g><rect x="120" y="392" width="100" height="40" rx="12" fill="#2A1719" stroke="#FF7A70"/><text x="143" y="417" fill="#FF7A70" font-weight="600">Запуск</text></g>
+            </g>
+          </svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="tangle-mini" viewBox="0 0 288 469" role="img" aria-label="Путь заявки раньше: заявка в Notion, согласование по почте и в чатах, дата в чате, аудитория в чате, размер сегмента у аналитиков, баннеры в Figma и чате с контентом, CVM-менеджер собирает детали по чатам, запуск. Переходы между инструментами пересекаются.">
+  <g fill="none" stroke="#FF7A70" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 4" opacity=".82">
+    <path d="M135 27 Q224 16 239 62"/>
+    <path d="M150 98 Q112 96 92 118"/>
+    <path d="M109 165 Q109 221 164 236"/>
+    <path d="M125 279 Q112 298 88 303"/>
+    <path d="M57 303 C22 230 64 194 116 198"/>
+    <path d="M271 199 C296 230 275 339 253 367"/>
+    <path d="M140 419 Q135 454 113 449"/>
+  </g>
+  <g font-family="Inter,system-ui,Arial,sans-serif" font-size="14" fill="#F2F6F5">
+    <g><rect x="4" y="5" width="134" height="47" rx="10" fill="#131B21" stroke="#5A2A2C"/><text x="14" y="25" font-weight="650">1 · Notion</text><text x="14" y="43" fill="#A9B8B6">заводим заявку</text></g>
+    <g><rect x="144" y="62" width="140" height="47" rx="10" fill="#131B21" stroke="#5A2A2C"/><text x="154" y="82" font-weight="650">2 · Почта и чаты</text><text x="154" y="100" fill="#A9B8B6">пишем ещё раз</text></g>
+    <g><rect x="11" y="118" width="139" height="47" rx="10" fill="#131B21" stroke="#5A2A2C"/><text x="21" y="138" font-weight="650">3 · Чат</text><text x="21" y="156" fill="#A9B8B6">согласуем дату</text></g>
+    <g><rect x="92" y="236" width="149" height="47" rx="10" fill="#131B21" stroke="#5A2A2C"/><text x="102" y="256" font-weight="650">4 · Ещё чат</text><text x="102" y="274" fill="#A9B8B6">нюансы аудитории</text></g>
+    <g><rect x="4" y="303" width="145" height="47" rx="10" fill="#131B21" stroke="#5A2A2C"/><text x="14" y="323" font-weight="650">5 · Аналитики</text><text x="14" y="341" fill="#A9B8B6">размер сегмента</text></g>
+    <g><rect x="116" y="176" width="162" height="47" rx="10" fill="#131B21" stroke="#5A2A2C"/><text x="126" y="196" font-weight="650">6 · Figma и контент</text><text x="126" y="214" fill="#A9B8B6">баннеры и сторис</text></g>
+    <g><rect x="83" y="367" width="200" height="52" rx="10" fill="#131B21" stroke="#5A2A2C"/><text x="93" y="389" font-weight="650">7 · CVM-менеджер</text><text x="93" y="409" fill="#A9B8B6">собирает детали по чатам</text></g>
+    <g><rect x="22" y="432" width="92" height="33" rx="10" fill="#2A1719" stroke="#FF7A70"/><text x="68" y="454" fill="#FF7A70" font-weight="650" text-anchor="middle">Запуск</text></g>
+  </g>
+</svg>
+        </div>
+      </div>
+      <div class="side now">
+        <div class="side-title"><p class="tag">Стало</p><p class="fine">только Freedom Profile</p></div>
+        <p class="frame-label">Одна заявка в Freedom Profile</p>
+        <ol class="flow">
+          <li><span class="n">1</span><div><p class="t">Заявка</p><p class="d">Партнёр создаёт её сразу в Profile</p></div></li>
+          <li><span class="n">2</span><div><p class="t">Аудитория и размер сегмента</p><p class="d">Видны в той же заявке</p></div></li>
+          <li><span class="n">3</span><div><p class="t">Дата</p><p class="d">Встаёт в общий календарь кампаний</p></div></li>
+          <li><span class="n">4</span><div><p class="t">Контент и согласование</p><p class="d">Обсуждение в самой заявке</p></div></li>
+          <li><span class="n">5</span><div><p class="t">Запуск</p><p class="d">CVM-менеджеру не нужно собирать детали по чатам</p></div></li>
+        </ol>
+      </div>
     </div>
-    <div class="cv7-card"><div class="cv7-cardhead"><h4>Сейчас</h4><span>Заявка на кампанию</span></div>
-      <ol class="cv7-lane">
-        <li><b>Аудитория и канал</b><span>Партнёр выбирает сегмент по покупкам или активности, видит охват и указывает канал.</span></li>
-        <li><b>Контент и календарь</b><span>Для push, баннера или сторис есть шаблоны. С визуалом помогает Face Marketing. Дата попадает в общий календарь.</span></li>
-        <li><b>Согласование и отправка</b><span>Команда проверяет пересечения рассылок. После согласования заявка автоматически уходит в Accelera.</span></li>
-        <li><b>Результат</b><span>Команда сравнивает конверсию с контрольной группой и оценивает дополнительные покупки.</span></li>
-      </ol>
+    <div class="time maya-time">
+      <p class="tag muted">Жизненный цикл одной заявки</p>
+      <div class="bar-row"><p class="bar-label">Было</p><div class="bar was">около 10 дней</div></div>
+      <div class="bar-row"><p class="bar-label">Стало</p><div class="bar now">2–3 дня</div></div>
+      <p class="fine">В среднем, по оценке команды CVM.</p>
     </div>
+<div class="cvm-tools">
+  <h3 class="cv7-title">Планирование и результат кампаний</h3>
+  <div class="cvm-measure">
+    <article><span class="cvm-status">Работает</span><h4>Календарь с охватом по дням</h4><p>Маркетолог видит источники запланированных коммуникаций и ожидаемый охват на каждый день. Заявку можно открыть и согласовать прямо из календаря.</p></article>
+    <article><span class="cvm-status">В работе</span><h4>Общий CVM-дашборд</h4><p>Команда собирает результаты по всем партнёрам и кампаниям. Сравнение с контрольной группой покажет, сколько дополнительных покупателей, покупок и выручки принесла рассылка.</p></article>
   </div>
-  <figure class="cv7-time"><figcaption>Средний цикл заявки <small>По оценке команды CVM</small></figcaption>
-    <div class="cv7-bars"><div><span>Раньше</span><i aria-hidden="true"><em></em></i><strong>≈ 10 дней</strong></div><div><span>Сейчас</span><i aria-hidden="true"><em></em></i><strong>2–3 дня</strong></div></div>
-  </figure>
-  <p class="cv7-note">Для триггерной рассылки партнёр указывает событие — например, незавершённую покупку — и передаёт его через Kafka. В планах — превращать согласованный план запуска в черновики кампаний.</p>
+  <h4 class="cvm-proto-title">Что команда проверяет в прототипе</h4>
+  <dl class="cvm-prototypes">
+    <div><dt>Из плана запуска — в готовые заявки</dt><dd>В примере с eSIM один согласованный план превращается в <b>6 черновиков</b>. В каждом уже есть сегмент, текст, кнопка и ссылка на нужный экран. Партнёру остаётся проверить заявки и отправить их в работу.</dd></div>
+    <div><dt>Подсказки при выборе аудитории</dt><dd>Для первой покупки ж/д билета ИИ предлагает выбрать тех, кто уже покупал авиабилеты или билеты на мероприятия. По истории кампаний он подбирает предложение, находит пересечения с другими рассылками и предлагает контрольную группу.</dd></div>
+    <div><dt>Проверка событий до запуска</dt><dd>В примере помощник сверяет четыре сценария с Kafka. <b>Три готовы.</b> Для напоминания о товаре в избранном не хватает событий добавления и удаления. Помощник подставляет их в требование для разработчика.</dd></div>
+  </dl>
+</div>
 </div></section>
 
 <section class="continuation brief-chapter" id="analytics">
@@ -1053,10 +1146,6 @@ items.forEach(f=>{const shot=f.querySelector('.fshot'),button=document.createEle
 button.className='imageopen';button.type='button';button.setAttribute('aria-label','Увеличить: '+caption);f.insertBefore(button,shot);button.append(shot);
 button.onclick=()=>{const target=dialog.querySelector('img');target.src=img.src;target.alt=img.alt;dialog.querySelector('b').textContent=caption;dialog.showModal()};});
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-const links=[...document.querySelectorAll('.nav a')];
-function nav(){let picked=links[0];for(const l of links)if(document.querySelector(l.hash).getBoundingClientRect().top<innerHeight*.35)picked=l;for(const l of links){if(l===picked)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')}
- if(picked!==nav.active){nav.active=picked;const strip=picked.parentElement,link=picked.getBoundingClientRect(),box=strip.getBoundingClientRect();if(link.left<box.left+8||link.right>box.right-8)strip.scrollLeft+=link.left-box.left-(box.width-link.width)/2}}
-addEventListener('scroll',nav,{passive:true});nav();
 addEventListener('afterprint',()=>show(current));
 </script></body>
 </html>

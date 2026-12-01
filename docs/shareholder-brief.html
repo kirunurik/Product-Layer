@@ -340,27 +340,339 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 @media print {
   .gallery-section .lane.fast .bar span {color:#124936;background:#d9f2e9;border-color:#87b9a6}
 }
-</style></head>
+</style><style>
+/* Продуктовая аналитика */
+#analytics .measure-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(20px,4vw,52px);align-items:start;margin:26px 0}
+#analytics .measure-story h3,#analytics .measure-next h3{font-size:clamp(20px,2vw,26px);line-height:1.15;letter-spacing:-.025em}
+#analytics .measure-copy p,#analytics .measure-next p{color:var(--muted);margin-top:9px}
+#analytics .measure-copy h3:not(:first-child){margin-top:24px}
+#analytics .measure-map{margin:0;padding:clamp(17px,2.5vw,26px);border:1px solid var(--line2);border-radius:18px;background:var(--surf)}
+#analytics .measure-map figcaption{font-size:16px;font-weight:700;margin-bottom:14px}
+#analytics .measure-route{border-left:2px solid var(--teal);margin-left:5px;padding-left:20px}
+#analytics .measure-route li{position:relative;padding:0 0 14px}
+#analytics .measure-route li:last-child{padding-bottom:0}
+#analytics .measure-route li::before{content:"";position:absolute;top:7px;left:-26px;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--surf)}
+#analytics .measure-route strong,#analytics .measure-route span{display:block}
+#analytics .measure-route span{font-size:14px;color:var(--muted)}
+#analytics .measure-case{border-top:1px solid var(--line2);margin-top:18px;padding-top:15px}
+#analytics .measure-case p{font-size:14px;color:var(--muted)}
+#analytics .measure-case .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:11px 0}
+#analytics .measure-case .pair b{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+#analytics .measure-case .pair span{font-size:13px;color:var(--muted)}
+#analytics .measure-next{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line2);padding-top:22px;gap:clamp(20px,4vw,52px)}
+@media(max-width:680px){#analytics .measure-story,#analytics .measure-next{grid-template-columns:1fr}}
+
+#analytics .measure-story strong:not(.measure-route strong),#analytics .measure-next p strong{color:var(--ink)}
+#analytics .measure-copy article + article{margin-top:1.4rem}
+
+/* Сроки и маршрут */
+#timing .rr-chart {margin:22px 0 30px;padding:22px 24px;background:var(--surf);border:1px solid var(--line2);border-radius:18px}
+#timing .rr-chart h3,#timing .rr-little h3{margin:0}
+#timing .rr-bar-row{display:grid;grid-template-columns:minmax(9rem,.66fr) minmax(0,2fr) minmax(6rem,.5fr);gap:16px;align-items:center;margin-top:16px}
+#timing .rr-bar-row small{display:block;color:var(--muted);font-size:14px}
+#timing .rr-scale{height:14px;border-radius:3px;position:relative;background:repeating-linear-gradient(to right,transparent 0 calc(33.3333% - 1px),#54716f calc(33.3333% - 1px) 33.3333%),#263036}
+#timing .rr-scale i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#65727e,#9daeb4);border-radius:3px}
+#timing .rr-bar-row.target .rr-scale i{width:33.3333%;background:var(--grad)}
+#timing .rr-bar-row strong{line-height:1.15;font-size:clamp(16px,2.2vw,25px);white-space:nowrap}
+#timing .rr-bar-row.target strong{color:var(--mint)}
+#timing .rr-road{margin:12px 0 27px;border-top:1px solid var(--line2)}
+#timing .rr-phase{display:grid;grid-template-columns:minmax(8rem,1fr) minmax(0,4fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line2);break-inside:avoid}
+#timing .rr-phase h4{font-size:18px;line-height:1.2;margin:2px 0 0}
+#timing .rr-steps{display:flex;list-style:none;gap:6px 15px;flex-wrap:wrap;align-items:baseline;padding:0;margin:0}
+#timing .rr-steps li{line-height:1.42;font-size:16px}
+#timing .rr-steps li b{font-size:.83em;color:var(--mint);font-variant-numeric:tabular-nums;font-weight:600;margin-right:.32em}
+#timing .rr-label{display:block;margin-bottom:4px;font-size:14px;font-weight:650;color:var(--mint)}
+#timing .rr-fork{display:grid;grid-template-columns:1fr 1.7fr;background:var(--tint);margin:10px 0;border-left:3px solid var(--teal);border-radius:0 9px 9px 0}
+#timing .rr-fork>div{padding:10px 14px;min-width:0}
+#timing .rr-fork>div+div{border-left:1px dashed #4e7770}
+#timing .rr-fork:first-child{margin-top:0}#timing .rr-fork:last-child{margin-bottom:0}
+#timing .rr-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}
+#timing .rr-little{border-top:2px solid #425557;padding:12px 0}
+#timing .rr-little:last-child{border-color:var(--mint)}
+#timing .rr-little .rr-old,#timing .rr-little small{color:var(--muted);font-size:15px}
+#timing .rr-little .rr-old{margin-top:8px}
+#timing .rr-little .rr-new{font-size:clamp(22px,2.7vw,32px);font-weight:750;color:var(--mint);letter-spacing:-.035em;line-height:1.2;margin:1px 0 7px}
+#timing .rr-little small{display:block}
+@media(max-width:650px){#timing .rr-chart{padding:16px}#timing .rr-bar-row{grid-template-columns:1fr auto;gap:5px 10px}#timing .rr-bar-row small{display:inline}#timing .rr-bar-row strong{grid-column:2;grid-row:1}#timing .rr-scale{grid-row:2;grid-column:1/-1}
+#timing .rr-phase{grid-template-columns:1fr;gap:8px}#timing .rr-fork{grid-template-columns:1fr}#timing .rr-fork>div+div{border-left:0;border-top:1px dashed #4e7770}#timing .rr-compare{grid-template-columns:1fr;gap:0}#timing .rr-little{padding:11px 0}#timing .rr-little .rr-old,#timing .rr-little .rr-new{display:inline-block;margin-right:5px}}
+@media print{#timing .rr-chart,#timing .rr-compare{break-inside:avoid}}
+
+/* Маркетинг и персонализация */
+.cv-work{margin-block:26px}
+    .cv-work h3{margin:0 0 13px;font-size:clamp(21px,2.5vw,28px);line-height:1.16;letter-spacing:-.025em}
+    .cv-work .cv-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;border-top:1px solid var(--line2);padding:0;margin:0 0 28px}
+    .cv-work .cv-flow li{padding:13px 15px 10px 0;line-height:1.43;color:var(--muted)}
+    .cv-work .cv-flow strong{display:block;margin:0 0 4px;color:var(--mint);font-weight:700}
+    .cv-work .cv-proof{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(18px,4vw,48px);align-items:start}
+    .cv-work .cv-updates{list-style:disc;margin:0 0 19px;padding-left:19px}
+    .cv-work .cv-updates li{margin:0 0 6px;color:var(--ink)}
+    .cv-work .cv-plans{font-size:15px;color:var(--muted);margin:0;line-height:1.45}
+    .cv-work .cv-result{width:auto;min-width:0;margin:0;padding:clamp(16px,3vw,27px);background:var(--surf);border:1px solid var(--line2);border-radius:16px;break-inside:avoid}
+    .cv-work .cv-result figcaption{text-align:left;margin:0;padding:0;color:var(--ink);font-weight:700;font-size:clamp(18px,2vw,22px);line-height:1.21}
+    .cv-work .cv-period,.cv-work .cv-base,.cv-work .cv-diff{font-size:14px;color:var(--muted);margin:5px 0;line-height:1.4}
+    .cv-work .cv-row{margin:14px 0}
+    .cv-work .cv-label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:var(--ink)}
+    .cv-work .cv-label b{font-variant-numeric:tabular-nums}
+    .cv-work .cv-track{height:9px;background:var(--line2);border-radius:4px;overflow:hidden;margin:4px 0}
+    .cv-work .cv-track i{height:100%;display:block;background:var(--mint);border-radius:4px}
+    .cv-work .cv-row.control i{background:#8da19d}
+    .cv-work .cv-lift{display:block;border-top:1px solid var(--line2);margin:15px 0 0;padding-top:13px;font-size:clamp(20px,2.5vw,28px);line-height:1.2;color:var(--mint)}
+    @media(max-width:760px){.cv-work .cv-proof{grid-template-columns:1fr}.cv-work .cv-flow{grid-template-columns:1fr 1fr}}
+    @media(max-width:430px){.cv-work .cv-flow{grid-template-columns:1fr}.cv-work .cv-flow li{padding:8px 0}.cv-work .cv-flow strong{margin-bottom:1px}}
+
+/* Дизайн-система */
+.ds-weave{margin-top:28px}.ds-weave h3{font-size:clamp(23px,3vw,32px);letter-spacing:-.03em}.ds-weave>.lead{margin:9px 0 18px}.ds-thread{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line2);border-radius:16px;list-style:none;padding:0;overflow:hidden;background:var(--surf);margin:0}.ds-thread>li{min-width:0;position:relative;padding:16px 19px}.ds-thread>li+li{border-left:1px solid var(--line2)}.ds-thread b,.ds-thread span{display:block}.ds-thread b{color:var(--mint);font-size:15px}.ds-thread span{color:var(--muted);font-size:14px;margin-top:4px}.ds-milestones{margin:18px 0 0;display:grid;gap:0}.ds-milestones>div{display:grid;grid-template-columns:135px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:12px 0}.ds-milestones dt{font-weight:700;color:var(--mint)}.ds-milestones dd{margin:0;color:var(--ink);max-width:75ch}.ds-weave .note{margin-top:12px}@media(max-width:650px){.ds-thread{grid-template-columns:1fr 1fr}.ds-thread>li{padding:12px 14px}.ds-thread>li:nth-child(3){border-left:0}.ds-thread>li:nth-child(n+3){border-top:1px solid var(--line2)}.ds-milestones>div{grid-template-columns:1fr;gap:3px}}
+
+/* Интеграция и ревью */
+.bx-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,2vw,26px);align-items:center;margin:22px 0 0;padding:clamp(14px,2vw,24px);border:1px solid var(--line2,#34414b);border-radius:16px;background:var(--surf,#111a21)}
+.bx-node{display:flex;flex-direction:column;gap:4px;min-width:0}.bx-node small{color:var(--muted,#94a4a9);font-size:13px}.bx-node b,.bx-flow li{font-size:clamp(15px,1.5vw,19px);overflow-wrap:anywhere}
+.bx-sdk{padding:.7em 1em;border:1px solid #39877d;border-radius:10px;color:var(--ink,#eef4f2)}.bx-flow i{font-style:normal;color:#4cccb3;font-size:24px}.bx-flow ul{list-style:none;padding:0;margin:0;display:grid;gap:3px}.bx-flow li{padding-left:14px;position:relative}.bx-flow li:before{content:"";width:6px;height:2px;background:#4cccb3;position:absolute;left:0;top:.73em}
+.bx-note,.qr-after{font-size:16px;line-height:1.55;color:var(--muted,#94a4a9);margin:14px 0 0}.bx-note b,.qr-after strong{color:var(--ink,#eef4f2)}
+.fest-program{position:relative;display:grid;align-items:start;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:clamp(20px,4vw,54px);padding:clamp(18px,3vw,32px);margin-top:28px;overflow:hidden;border:1px solid #365853;border-radius:18px;background:radial-gradient(ellipse at 2% 5%,rgba(29,115,94,.26),transparent 60%),var(--surf,#111a21)}
+.fest-intro h3{font-size:clamp(29px,4.5vw,49px);line-height:1.04;margin:10px 0 12px}.fest-intro p,.fest-topics span,.qr-routes dd,.qr-branches p{margin:0;color:var(--muted,#94a4a9);font-size:16px;line-height:1.45}.fest-topics{padding:0;margin:0;list-style:none}.fest-topics li{padding:0 0 12px 18px;position:relative;border-left:1px solid #386e64}.fest-topics li:last-child{border-color:transparent;padding-bottom:0}.fest-topics li:before{content:"";position:absolute;left:-4px;top:.45em;width:7px;height:7px;background:#4ed8b7;border-radius:50%}.fest-topics strong,.fest-topics span{display:block}.fest-topics strong{margin:0 0 3px;font-size:17px}
+.qr-title{margin:24px 0 8px}.qr-routes{margin:0}.qr-routes div{display:grid;grid-template-columns:minmax(130px,.6fr) minmax(0,2fr);gap:18px;padding:12px 0;border-top:1px solid var(--line2,#34414b)}.qr-routes dt{font-weight:700}.qr-decision{margin:16px 0;padding:16px 18px;border-left:3px solid #d9b474;background:var(--surf,#111a21)}.qr-decision h3{font-size:19px;margin:0 0 10px}.qr-branches{display:grid;grid-template-columns:1fr 1fr;gap:18px}.qr-branches b{display:block;color:var(--ink,#eef4f2);margin-bottom:3px}
+@media(max-width:560px){.bx-flow{grid-template-columns:minmax(0,1fr);gap:6px}.bx-flow i{line-height:1;font-size:0}.bx-flow i:after{content:"↓";font-size:18px}.bx-sdk{width:fit-content}.fest-program{grid-template-columns:1fr}.qr-routes div,.qr-branches{grid-template-columns:1fr;gap:6px}.qr-branches{gap:12px}.fest-topics span,.fest-intro p,.qr-routes dd,.qr-branches p{font-size:15px}}
+@media print{.bx-flow,.fest-program,.qr-decision{background:transparent!important;color:inherit!important}.bx-flow,.fest-program,.qr-decision,.qr-routes div,.qr-after{break-inside:avoid}.bx-flow,.fest-program{border-color:#999}.bx-node small,.bx-sdk,.bx-note,.bx-note b,.fest-intro p,.fest-topics span,.qr-routes dd,.qr-branches p,.qr-branches b,.qr-after,.qr-after strong{color:#151b1b!important}}
+
+/* Компоновка отчёта */
+/* Обложка и единый ритм разделов в рабочей версии ALL IN. */
+#pl {padding-block:clamp(38px,5.8vw,76px) clamp(30px,4vw,52px)}
+#pl .wrap {display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);column-gap:clamp(28px,5vw,70px);align-items:center}
+#pl .wrap>.no {grid-column:1/-1;margin-bottom:7px;color:#9aa9a7}
+#pl .wrap>h1,#pl .wrap>.psub,#pl .wrap>.lead {grid-column:1}
+#pl .psub {max-width:35ch;text-wrap:balance}
+#pl .cover-map {grid-area:2 / 2 / 5 / 3;margin:12px 0 0;padding:clamp(16px,2vw,26px);position:relative;border:1px solid rgba(80,213,174,.24);border-radius:21px;background:radial-gradient(140% 100% at 108% -20%,#19443c,transparent 68%),linear-gradient(130deg,#101e21,#101a1f);box-shadow:0 16px 40px #050d101c}
+.cover-map figcaption {font-size:13px;font-weight:650;color:#c7d8d2;margin:0 0 13px}
+.map-line {position:relative;margin-left:5px;border-left:1px solid #416c60;padding:0 0 14px 17px}
+.map-line::before {position:absolute;content:"";width:7px;height:7px;top:7px;left:-4px;border:1px solid #a9c4bc;border-radius:50%;background:#16272a;box-shadow:0 0 0 3px #162629}
+.map-line:last-child {border-color:transparent;padding-bottom:0}
+.map-line span,.map-line em {display:block}
+.map-line span {font-size:16px;font-weight:700}
+.map-line em {font-style:normal;color:#acbeba;line-height:1.38;font-size:14px}
+.map-hub span {color:var(--mint);font-size:22px;line-height:1.24}
+.map-hub::before {background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 3px #153f33}
+#pl+section {padding-block:clamp(30px,4vw,54px)}
+#pl+section .grid {margin-top:18px}
+@media(min-width:850px){.tasks-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.tasks-grid .dir{grid-column:span 2}.tasks-grid .dir:nth-last-child(-n+2){grid-column:span 3}}
+@media(min-width:720px) and (max-width:849px){.tasks-grid .dir:last-child{grid-column:1/-1}}
+#pl~.part {padding-block:clamp(30px,4vw,50px) clamp(22px,3vw,36px)}
+.brief-chapter {background:radial-gradient(ellipse 66% 330px at 7% 0,rgba(11,112,77,.14),transparent 72%),var(--bg);border-top:1px solid var(--line);padding-top:clamp(32px,5vw,61px)!important}
+.brief-chapter.continuation+.continuation .wrap:before,#timing.continuation .wrap:before{display:none}
+.brief-chapter .wrap>h2,#timing .wrap>h2 {font-size:clamp(34px,4.5vw,57px);letter-spacing:-.04em;line-height:1.07;text-wrap:balance}
+#ds .chaptertitle,#cvm .chaptertitle{letter-spacing:-.04em}
+#ds .chaptertitle span,#cvm .chaptertitle span{display:inline}
+#cvm .chaptertitle span+span::before{content:' '}
+#ds .part .psub,#cvm .part .psub {max-width:none}
+#timing {padding-top:clamp(30px,5vw,65px)!important;border-top:1px solid var(--line2);background:radial-gradient(ellipse 90% 550px at 100% 0,rgba(26,146,116,.12),transparent 70%),var(--bg)}
+#analytics .measure-map,.cv-work .cv-result {background:radial-gradient(135% 115% at 115% -20%,#193b36,transparent 67%),var(--surf)}
+#analytics .measure-case .pair>div+div{border-left:1px solid var(--line2);padding-left:13px}
+#analytics .measure-route {list-style:none}
+#analytics .measure-next h3,#analytics .measure-story h3{font-size:clamp(19px,2.05vw,24px)}
+#analytics .measure-copy strong,#analytics .measure-next p strong{font-weight:680}
+#ds+.gallery-section {padding-bottom:clamp(30px,4vw,54px)}
+.ds-weave .lead {font-size:16px;max-width:75ch}
+.ds-milestones>div{padding-block:13px}
+.ds-milestones dt{font-size:14px}
+.ds-weave .note {color:var(--muted)}
+#cvm+section {padding-top:clamp(22px,3vw,34px);padding-bottom:clamp(30px,4vw,54px)}
+#cvm+section .cv-work {margin-bottom:0}
+.cv-work .cv-updates li::marker {color:var(--teal)}
+#timing .rr-chart{background:radial-gradient(90% 170% at 95% -20%,rgba(21,136,106,.17),transparent 65%),var(--surf)}
+#timing .rr-chart .rr-bar-row small{margin-top:2px}
+#timing .rr-phase h4{font-size:clamp(18px,2vw,22px)}
+#timing .rr-steps li {padding-left:1.65em;position:relative}
+#timing .rr-steps li b {position:absolute;left:0;top:.18em}
+#timing .rr-compare .rr-old {font-size:14px}
+@media(max-width:719px){
+  #pl .wrap{display:block}#pl .cover-map{margin-top:20px;padding:14px 15px}
+  .cover-map figcaption{margin-bottom:9px}
+  .cover-map .map-line{display:grid;grid-template-columns:minmax(85px,.75fr) minmax(0,1.35fr);align-items:baseline;gap:7px;padding-bottom:9px}
+  .cover-map .map-line:last-child{padding-bottom:0}
+  .map-line span,.map-hub span{font-size:15px}.map-line em{font-size:13px}
+  #pl~.part{padding-block:32px 22px}
+  #cvm+section .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#cvm+section .kpi.w{grid-column:1/-1}
+  .rr-bar-row small::before{content:' · '}
+}
+@media print {
+  #pl .wrap{display:block}#pl .cover-map{margin-top:3mm;padding:3mm;background:#f0f7f3;box-shadow:none;max-width:none;}
+  .cover-map figcaption,.cover-map em,#pl .wrap>.no{color:#395249}.cover-map figcaption{margin-bottom:2mm}
+  .cover-map .map-line{display:grid;grid-template-columns:27mm 1fr;gap:2mm;padding-bottom:1mm}
+  .cover-map .map-line span,.cover-map .map-line em{font-size:9pt}.map-line::before{box-shadow:none}
+  #pl,#pl+section,#pl~.part,.brief-chapter,#timing,#cvm+section,#ds+.gallery-section{padding:3mm 0!important;background:transparent}
+  #analytics,#ds,#cvm,#product,#quality,#timing{break-before:page}
+  .continuation,#timing {break-inside:auto}
+  .brief-chapter .wrap>h2,#timing .wrap>h2,#ds .chaptertitle,#cvm .chaptertitle{font-size:24pt}
+  #analytics .measure-story{grid-template-columns:1.2fr 1fr;gap:4mm;margin:3mm 0}
+  #analytics .measure-story h3,#analytics .measure-next h3,.ds-weave h3,.cv-work h3,.qr-decision h3,#timing .rr-phase h4 {font-size:13pt}
+  #analytics .measure-copy{font-size:10pt}#analytics .measure-copy p,#analytics .measure-next p{margin-top:1mm}
+  #analytics .measure-copy article+article{margin-top:3mm}#analytics .measure-map,.cv-work .cv-result{background:#f1f6f2;padding:3mm}
+  #analytics .measure-route li{padding-bottom:1mm}#analytics .measure-case{margin-top:2mm;padding-top:2mm}
+  #analytics .measure-route span,#analytics .measure-case p,#analytics .measure-case .pair span{font-size:9pt}
+  #analytics .measure-next{gap:4mm;padding-top:3mm}
+  .ds-weave{margin:4mm 0 0}.ds-weave .lead{font-size:10pt}.ds-thread>li,.ds-milestones>div{padding:2mm}
+  .ds-milestones{margin-top:2mm}.ds-milestones dt{font-size:10pt}
+  .cv-work{margin:3mm 0}.cv-work .cv-flow{margin-bottom:3mm;grid-template-columns:repeat(4,1fr)}
+  .cv-work .cv-proof{grid-template-columns:.9fr 1.1fr;gap:4mm}.cv-work h3{margin:1mm 0 1.5mm}
+  .cv-work .cv-flow li{font-size:9pt;padding:2mm}.cv-work .cv-updates li{margin-bottom:1mm}
+  .cv-work .cv-plans,.cv-work .cv-base,.cv-work .cv-period,.cv-work .cv-diff{font-size:9pt}
+  .cv-work .cv-result figcaption{font-size:13pt}.cv-work .cv-row{margin:2mm 0}
+  .cv-work .cv-lift{margin-top:2mm;padding-top:2mm;font-size:15pt}
+  .bx-flow,.fest-program{margin-top:3mm;padding:3mm}.bx-note,.qr-after{font-size:10pt}
+  .fest-intro p,.fest-topics span,.qr-routes dd,.qr-branches p{font-size:10pt}
+  #timing .rr-chart{margin:3mm 0;padding:3mm;background:#f1f6f2}
+  #timing .rr-bar-row{margin-top:2mm}
+  #timing .rr-road{margin:2mm 0 3mm}
+  #timing .rr-phase{grid-template-columns:23mm minmax(0,1fr);padding:2mm 0;gap:2mm}
+  #timing .rr-fork{margin:1mm 0}#timing .rr-fork>div{padding:1.5mm 2mm}
+  #timing .rr-steps{gap:1mm 3mm}#timing .rr-steps li,#timing .rr-label,#timing .rr-little small,#timing .rr-compare .rr-old{font-size:9pt}
+  #timing .rr-compare{margin-top:2mm;gap:3mm}#timing .rr-little{padding:1.5mm 0}
+  #timing .rr-little .rr-new{font-size:16pt}.rr-scale,.cv-track{-webkit-print-color-adjust:exact}
+}
+
+/* Печать */
+@media print {
+ #cvm + section .kpis {grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3mm; margin-top:1.5mm}
+ #cvm + section .kpi.w {grid-column:auto}
+ #cvm + section .kpi {padding:1.7mm 2mm}
+ #cvm + section .kpi .v {font-size:16pt}
+ #cvm + section .kpi .c {font-size:8.5pt}
+ #cvm + section .note {margin-top:1mm}
+ #cvm + section .cv-work {margin:2mm 0 0}
+ #cvm + section .cv-proof {break-inside:avoid}
+ #quality {break-before:auto}
+}
+@media print{
+ #product, #quality {padding:2mm 0!important}
+ #product .lead,#quality .lead {font-size:10pt;line-height:1.28;margin-top:1mm}
+ #product .wrap>h2,#quality .wrap>h2{font-size:20pt}
+ #product .bx-flow,#product .fest-program{padding:2mm;margin-top:2mm}
+ #product .bx-node b,#product .bx-flow li{font-size:10pt}
+ #product .bx-sdk{padding:1mm 2mm}
+ #product .bx-note,.qr-after{margin-top:2mm}
+ #product .fest-intro h3{font-size:17pt;margin:1mm 0}
+ #product .fest-topics li{padding-bottom:1.5mm}
+ #product .fest-topics strong{font-size:10pt;margin:0}
+ #product .fest-intro p,#product .fest-topics span,#quality .qr-routes dd,#quality .qr-branches p,#quality .qr-after {font-size:9pt;line-height:1.3}
+ #quality .qr-title{margin:2mm 0 1mm}
+ #quality .qr-routes div{padding:1.5mm 0}
+ #quality .qr-decision{margin:2mm 0;padding:2mm 3mm}
+ #quality .qr-decision h3{margin-bottom:1mm}
+}
+
+/* Показатели, маршруты и мобильная навигация */
+footer {color:var(--muted)}.nav+main>.part:first-child{border-top:0}
+.access-routes {display:grid;grid-template-columns:1fr 1fr;margin:12px 0;border-block:1px solid var(--line2);padding:11px 0;gap:12px}
+.access-routes>div+div{border-left:1px solid var(--line2);padding-left:12px}
+.access-routes strong,.access-routes b,.access-routes small{display:block}
+#analytics .measure-story .access-routes strong{color:var(--mint);font-size:clamp(21px,2.4vw,27px);letter-spacing:-.045em;line-height:1.22}
+.access-routes b{font-size:14px;font-weight:650;line-height:1.35;margin:2px 0}
+.access-routes small{font-size:13px;line-height:1.34;color:var(--muted)}
+.event-path,.query-sample{margin:12px 0;padding:9px 12px;background:var(--tint);border-radius:8px;color:var(--ink);font-size:14px}
+.event-path{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px}.event-path i{color:var(--mint);font-style:normal}
+.query-sample{border-left:2px solid var(--teal);border-radius:0 8px 8px 0}.query-sample:before{content:'«'}.query-sample:after{content:'»'}
+.ds-thread{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ds-milestones{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,27px);margin-top:25px}
+.ds-milestones>div{display:block;padding:12px 0 0;border:0;border-top:2px solid #356154;position:relative}
+.ds-milestones>div:before{content:'';position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.ds-milestones dt{font-size:13px}.ds-milestones dd{font-size:15px;line-height:1.47;color:var(--muted)}
+.ds-milestones b{display:block;font-size:19px;color:var(--ink);margin:4px 0 7px;line-height:1.2}
+.ds-target{display:flex;align-items:center;gap:clamp(14px,3vw,32px);padding:16px 0;margin-top:22px;border-block:1px solid var(--line2)}
+.ds-target strong{flex:none;font-size:clamp(30px,4.1vw,44px);letter-spacing:-.05em;line-height:1.12;color:var(--mint)}
+.ds-target span{max-width:63ch;color:var(--muted);font-size:15px}
+.volume-groups{display:grid;grid-template-columns:2fr 3fr;gap:20px;margin-top:19px}
+.volume-groups h3{font-size:15px;color:var(--muted);font-weight:650}
+#cvm+section .volume-groups .kpis{margin:7px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#cvm+section .volume-groups .reach .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cvm+section .volume-groups .kpi{padding:clamp(10px,1.35vw,17px);border-radius:14px}
+.volume-groups .sent .kpi{background:linear-gradient(140deg,rgba(12,146,106,.11),transparent),var(--surf);border-color:rgba(115,210,182,.2)}
+.volume-groups .sent .v{color:var(--mint)}.volume-groups .sent .gt{color:transparent}
+#cvm+section .volume-groups .v{font-size:clamp(21px,2.4vw,31px)}
+#timing .rr-road{border:0;position:relative}
+#timing .rr-phase{grid-template-columns:minmax(9.5rem,1fr) minmax(0,4fr);border-left:2px solid #386b5e;border-bottom:1px solid var(--line);padding-left:19px;margin-left:4px;position:relative}
+#timing .rr-phase:before{position:absolute;content:'';top:24px;left:-5px;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--bg)}
+#timing .rr-phase-label>p{color:var(--muted);font-size:13px;line-height:1.4;margin-top:6px}
+#timing .rr-steps{display:grid;grid-template-columns:1fr;gap:5px 13px}
+#timing .rr-fork>div:nth-child(2) .rr-steps {grid-template-columns:1fr 1fr}
+#timing .rr-phase:nth-child(3) .rr-fork>div:nth-child(2) .rr-steps{grid-template-columns:1fr}
+#timing .rr-phase:last-child>.rr-steps{grid-template-columns:1fr 1fr}
+#timing .rr-phase .rr-steps li{font-size:15px}
+@media(max-width:780px){
+ .volume-groups{grid-template-columns:1fr;gap:12px}
+ .ds-thread{grid-template-columns:repeat(2,1fr)}.ds-thread>li+li{border-left:0}.ds-thread>li:nth-child(even){border-left:1px solid var(--line2)}.ds-thread>li:nth-child(n+3){border-top:1px solid var(--line2)}.ds-thread>li:last-child{grid-column:1/-1}
+}
+@media(max-width:650px){
+ .ds-milestones{grid-template-columns:1fr;gap:12px}.ds-milestones>div{border:0;border-left:2px solid #356154;padding:0 0 0 13px}.ds-milestones>div:before{left:-5px;top:5px}
+ .ds-milestones b{margin:3px 0}.ds-target{align-items:flex-start}
+ #timing .rr-phase{grid-template-columns:1fr;padding-left:14px}
+ #timing .rr-fork>div:nth-child(2) .rr-steps,#timing .rr-phase:last-child>.rr-steps{grid-template-columns:1fr}
+ #timing .rr-phase-label>p{margin-top:2px}
+}
+@media(max-width:460px){
+ .ds-target{display:block}.ds-target span{display:block;margin-top:5px}
+ #cvm+section .volume-groups .v{font-size:clamp(17px,4.8vw,22px)}
+ #cvm+section .volume-groups .reach .kpi{padding:10px 7px}
+ .volume-groups .kpi .c{font-size:12px}
+}
+@media(max-width:365px){
+ #cvm+section .volume-groups .reach .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cvm+section .volume-groups .reach .kpi:last-child{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}
+}
+@media print{
+ .access-routes{margin:2mm 0;padding:1mm 0}.access-routes b,.access-routes small{font-size:8pt}
+ #analytics .measure-story .access-routes strong{font-size:14pt}
+ .event-path,.query-sample{margin:2mm 0;padding:1mm 2mm;font-size:9pt}
+ .ds-thread{grid-template-columns:repeat(5,1fr)}.ds-thread>li:last-child{grid-column:auto}
+ .ds-milestones{margin-top:4mm}.ds-milestones dt,.ds-milestones dd,.ds-target span{font-size:9pt}.ds-milestones b{font-size:11pt}
+ .ds-target{padding:2mm 0;margin-top:3mm}.ds-target strong{font-size:18pt}
+ .volume-groups{grid-template-columns:2fr 3fr;margin-top:2mm;gap:2mm}
+ .volume-groups h3{font-size:9pt}#cvm+section .volume-groups .kpis{gap:1mm;margin-top:1mm}
+ #cvm+section .volume-groups .kpi{padding:2mm}#cvm+section .volume-groups .v{font-size:13pt}
+ .volume-groups .sent .gt{color:var(--mint)}
+ #timing .rr-phase{grid-template-columns:24mm minmax(0,1fr);padding-left:3mm;gap:2mm}
+ #timing .rr-fork{grid-template-columns:1fr 1.7fr}
+ #timing .rr-phase:before{top:3mm}#timing .rr-phase-label>p{font-size:8pt;line-height:1.2}
+ #timing .rr-phase .rr-steps li{font-size:8.5pt;line-height:1.28}
+ #timing .rr-steps{gap:1mm 2mm}
+}
+
+@media print {
+  #timing .rr-phase {padding-block:1.1mm}
+  #timing .rr-little {padding-top:1mm}
+  #timing {padding-bottom:0!important}
+  footer {padding-block:1mm!important}
+}
+
+.qr-ai{margin:12px 0 0;padding-left:14px;border-left:2px solid #748f8b;color:var(--muted);font-size:14px;line-height:1.42}.qr-ai strong{color:var(--ink)}
+@media screen and (min-width:651px) and (max-width:900px){#timing .rr-fork>div:nth-child(2) .rr-steps{grid-template-columns:1fr}}
+@media print{.qr-ai{font-size:9pt;margin-top:1mm;line-height:1.25}}
+</style>
+</head>
 <body>
 
-<nav class="nav"><div class="wrap"><a href="#pl">Product Layer</a><a href="#ds">Дизайн-система</a><a href="#cvm">CVM</a><a href="#analytics">Аналитика</a><a href="#product">Развитие сервисов</a><a href="#quality">Качество</a><a href="#timing">Сроки</a></div></nav>
+<nav class="nav"><div class="wrap"><a href="#pl">Product Layer</a><a href="#analytics">Аналитика</a><a href="#ds">Дизайн-система</a><a href="#cvm">CVM</a><a href="#product">Развитие сервисов</a><a href="#quality">Качество</a><a href="#timing">Сроки</a></div></nav>
 
+<main id="brief">
 <header class="part" id="pl"><div class="wrap">
   <div class="no">FREEDOM SUPERAPP · СПРАВКА АКЦИОНЕРУ · 01.12.2026</div>
   <h1><span>Product</span><span class="gt">Layer</span></h1>
-  <p class="psub">Платформа для запуска и развития сервисов в SuperApp</p>
-  <p class="lead">Сегодня партнёр по отдельности обращается в команды банка и SuperApp. Product Layer объединит банковские функции, дизайн, аналитику и маркетинг в одном кабинете. Партнёр ведёт работу сам, а за экспертизой обращается к нужной команде.</p>
-</div></header>
+  <p class="psub">Платформа для самостоятельного запуска и развития сервисов в SuperApp</p>
+  <p class="lead">Сегодня запуск зависит от переписки между партнёром, банком и командами SuperApp. Мы собираем банковские функции, компоненты и проверки в одном кабинете, чтобы партнёр мог быстрее выпускать новые функции и находить ошибки до релиза.</p>
+<figure class="cover-map">
+  <figcaption>Как будет устроен запуск</figcaption>
+  <div class="map-line"><span>Партнёр</span><em>Описывает задачу</em></div>
+  <div class="map-line map-hub"><span>Product Layer</span><em>Даёт инструменты и маршрут. Подключает эксперта, когда нужно решение.</em></div>
+  <div class="map-line"><span>SuperApp</span><em>Сервис доступен клиентам</em></div>
+</figure></div></header>
 
 <section><div class="wrap">
   <div class="eb">Задачи платформы</div>
   <h2>Что партнёр сможет делать сам</h2>
-  <div class="grid g2">
-    <a class="card dir hl" href="#ds"><div class="n">1</div><div><h3>Собрать экран</h3><p>Готовые компоненты и общий код для новых функций.</p></div></a>
-    <a class="card dir" href="#cvm"><div class="n">2</div><div><h3>Запустить кампанию</h3><p>Сегмент, предложение и дата рассылки в одной заявке.</p></div></a>
-    <a class="card dir" href="#analytics"><div class="n">3</div><div><h3>Получить данные</h3><p>Доступ к инструментам и единые показатели продаж.</p></div></a>
-    <a class="card dir" href="#product"><div class="n">4</div><div><h3>Подключить сервис</h3><p>Один SDK для банковских функций. Опыт других команд — для развития продукта.</p></div></a>
-    <a class="card dir" href="#quality"><div class="n">5</div><div><h3>Подготовить релиз</h3><p>Проверки по маршруту и решение эксперта в карточке задачи.</p></div></a>
+  <div class="grid g2 tasks-grid">
+    <a class="card dir hl" href="#analytics"><div class="n">1</div><div><h3>Измерить результат</h3><p>Отчёт о продажах, воронка покупки и качество каналов привлечения.</p></div></a>
+    <a class="card dir" href="#ds"><div class="n">2</div><div><h3>Собрать экран</h3><p>Компоненты и шаблоны SuperApp с готовыми состояниями.</p></div></a>
+    <a class="card dir" href="#cvm"><div class="n">3</div><div><h3>Запустить кампанию</h3><p>Аудитория, материалы, календарь и оценка эффекта.</p></div></a>
+    <a class="card dir" href="#product"><div class="n">4</div><div><h3>Подключить сервис</h3><p>Банковские функции через SDK и решения других продуктовых команд.</p></div></a>
+    <a class="card dir" href="#quality"><div class="n">5</div><div><h3>Подготовить релиз</h3><p>Чек-лист для своей функции, ревью и решение о выпуске.</p></div></a>
   </div>
 </div></section>
 
@@ -377,16 +689,44 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
     </div>
     <div class="card">
       <div class="kicker">Общая основа для пяти направлений</div>
-      <ul class="ticks"><li>Собрали методики, инструкции и чек-листы. Описали маршруты первой интеграции и развития действующих сервисов.</li><li>Команды используют UI kit в Figma и календарь кампаний. Шина для мини-приложений встроена в SuperApp.</li><li>В прототипе кабинета у каждого шага есть материалы, ответственный и условия приёмки.</li></ul>
+      <ul class="ticks"><li>Собрали методики, инструкции и чек-листы. Описали маршруты первой интеграции и развития действующих сервисов.</li><li>Команды используют UI kit в Figma и календарь кампаний. Шина для мини-приложений встроена в SuperApp.</li><li>В прототипе кабинет показывает материалы, ответственного и условия приёмки. В карточке шага сохраняются замечания и решения.</li></ul>
     </div>
   </div>
 </div></section>
 
+<section class="continuation brief-chapter" id="analytics"><div class="wrap"><div class="eb">Направление 1 из 5</div>
+<h2>Продуктовая <span class="gt">аналитика</span></h2>
+<p class="lead">На каком шаге покупатель остановился? Какой канал привёл его обратно? Для ответа партнёру нужны три вида данных — действия в приложении, источник привлечения и продажи.</p>
+<div class="measure-story">
+  <div class="measure-copy">
+    <article><h3>Получить доступы</h3>
+      <div class="access-routes" aria-label="Описанные процессы подключения">
+ <div><strong>6 шагов</strong><b>Защищённый туннель</b><small>Параметры, заявка в ITSM, проверка соединения</small></div>
+ <div><strong>5 шагов</strong><b>AppsFlyer или Freedom Profile</b><small>Список сотрудников, согласование, выдача прав</small></div>
+</div><p>Права сотрудника можно добавить или отозвать без повторного подключения компании.</p><p>Планируем единую форму. Партнёр один раз укажет сотрудников и инструменты, получит готовые заявки в PDF и увидит, у кого они на согласовании.</p></article>
+    <article><h3>Свести данные для отчётности</h3>
+      <p>Банковские витрины построены. С холдингом согласовали маршрут передачи данных и методику оценки клиентов по каналам привлечения. Сейчас готовим витрины базовой отчётности и общий формат таблиц партнёра.</p></article>
+  </div>
+  <figure class="measure-map"><figcaption>Путь данных до публикации отчёта</figcaption>
+    <ol class="measure-route">
+      <li><strong>Сервис партнёра</strong><span>Клиент, дата операции, канал, сумма</span></li>
+      <li><strong>Хранилище холдинга (DWH)</strong><span>Приём данных и проверка формата</span></li>
+      <li><strong>Хранилище банка</strong><span>Витрины с согласованными показателями</span></li>
+      <li><strong>Power BI</strong><span>Публикация отчёта и предоставление доступа</span></li>
+    </ol>
+    <div class="measure-case"><p>Активные клиенты · условный пример</p><div class="pair"><div><b>12 400</b><span>в отчёте партнёра</span></div><div><b>9 870</b><span>в отчёте банка</span></div></div><p>При сверке команды проверяют ключ клиента, период и правило, по которому клиента считают активным.</p></div>
+  </figure>
+</div>
+<div class="measure-next">
+  <article><h3>Проверить события в Amplitude</h3><p>Девять шагов ведут от согласования таксономии до проверки меток в тестовой среде. Разработка и проверка занимают около двух недель.</p><div class="event-path" aria-label="Пример событий покупки"><span>Открытие экрана</span><i aria-hidden="true">→</i><span>Нажатие</span><i aria-hidden="true">→</i><span>Оплата</span></div><p>Планируем формировать события и код для разработчика по макету Figma.</p></article>
+  <article><h3>Самостоятельно собрать выборку</h3><p>Во Freedom Profile уже работают выборки по фильтрам и оценка размера аудитории.</p><blockquote class="query-sample">Покажи активных покупателей за три месяца</blockquote><p>По такому запросу будущий ИИ-аналитик объединит данные банка и сервиса, подготовит отчёт и предложит сохранить сегмент.</p></article>
+</div></div></section>
+
 <header class="part" id="ds"><div class="wrap">
-  <div class="no">НАПРАВЛЕНИЕ 1 ИЗ 5</div>
+  <div class="no">Направление 2 из 5</div>
   <h2 class="chaptertitle"><span>Дизайн-</span><span class="gt">система</span></h2>
   <p class="psub">Один компонент в макете и в коде</p>
-  <p class="lead">Пока команды работают с копиями библиотеки, один и тот же экран приходится сверять и перевёрстывать. Общая версия компонентов позволит дизайнеру передавать в разработку готовый интерфейс.</p>
+  <p class="lead">В SuperApp уже больше 40 партнёров. Когда команда получает копию библиотеки, исправления приходится переносить вручную. Общая библиотека даст всем актуальные компоненты и позволит передавать разработчику экран в коде.</p>
   <span class="pill"><i></i>Библиотека готова, идёт перенос в код</span>
 </div></header>
 
@@ -399,61 +739,142 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
     <figure><div class="fshot"><img src="data:image/webp;base64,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" alt="Карточка товара в Figma"></div><figcaption>Карточка товара</figcaption></figure>
     <figure><div class="fshot"><img src="data:image/webp;base64,UklGRjgxAABXRUJQVlA4ICwxAABQWwGdASpUA7wCPmEwlUgkIqIhoTFpIIAMCWlu/BFZUEhSJtZ5u+V/hukB8Jl7upOh/N//yv1896HmGeOH64vMT+w/7a+8b6M/8h6hX9x88X2Vv3G9hf9o/Tm9mD+6f+j0xOvo6X/s7/qPyA+E3kL99/J70R/Gfpf8L+UXOJiWfLfvN+48vP8j4Q/NP+4+4T5CPyH+ef5ffF9u/4HoC+wf03/lf43/JeTn/Y+gf5//lv+x7gH8c/q/+x/Of5B/z3gtffv9t/zfcB/kv9L/w/9e/wn/d/vH//+1X+k/9f+l/L32v/n/+p/9/+o+Ab+a/2n/pevN7I/3m9ln9q//yGVClmKKmk7sQ7sY92Id2Me7EO7GPdiHdjHuxC6hsK3+rGqc0OkCPId2Ma+cyU7zqGBoLJO7EO7GM+cZQjDyp18lvm9W+92Hw26da3ZfjpzY97AbHvn3fNdXl2dVIsFZqrYHSBHkLk4B4tswfBZ1QWG4iLuwPa6OSqISMsTvgOaG+zfkA4eHMuMe67iuEqTaLsLNPM7EdRFYSH3/tJLEyQflqlpZgNL/NfDbmlZprhPymZSIjyHdjHuxDucM4vrhNuzS4vE6DdSr4h3YzJ9138sZ2rZKSH0gR5Dq+V2Id2Me7EO7GdV9uIfSBHkO7GPdiHdjHuWxcY92Id2Me7EO7GPdiHdjHuxDuxj3Yh3YD0nFijvsNunXuvhT6cZAOaJD0PtQqKdDhih7dOvc732Op9NPTc1gWm48QzQregZb9Yx7sOkks5f6Te9LKFbKWeuD0agT6HXCPGmk7rtsruXdmPS6HRKxuMalXuc+MqnrypVcfT2LY4Q9D0jWbGgIw63Yx6RdzS5wuSai6DCDvcK9on5kh2xC4vlKnYRF49h0EyyNgclKNRDpAd5liC3tiVs1WMLGPdiHdjGhJcLNUcOpndiHdjHw/Jw26de7EOr5XYh3Yx7sQ7sY92Id2Me7EO7GPdiHdjHuWxcY92Id2Me69QBW5GweVqr7rLw6PR2fj9LDW5GwR5REywXxAYmNurPUszGipGU0hljMOak5dp2ha9UGIYdK6nlTr5kyJINYR4wFJ+PIOyKwMfAVdZ2nKlco0ix+fL6KapEeSZZNAjVHsaRtcGsB9Ev47t4Gnp+C7YHTDhZFJoqDlBv4nDfkVRH4CNKxDpAW8Xu7GuDjNtGk7vtrFjeP7qNCy57I7t5WDoXi3b5FBhbANunWjVK8YLVO9kL26y0hWrBLyNotVb0IWvNvsD7rWXAPpAjBAz2GgVUBafO60Thpaz4tZ8WsyhrsQ6HxLUkhd9KULF/vKoqkYuOCfOb9ahzvnBBAv95VFMnSSXtkw7sY92Id2Me7EO7GPdiHdjHuxDuxj3YhekRHkO7GPdiHXAKr7s/H6WGtwqNhvfZ+P0sNbkbB3g/J3kiJ4VhZ721Ci3ioqdDQZiItREWYLLyQq2wW9125IRup78XqhfUlMwZ0cSGPkgKuifpYa3IjN/4QOP/HAr+aYucZVHu0KSBsEGoadW+zjBolix5Wqvs1kw2zexJs+UreTcrNUZYnx2ctge1pSUjYPK1RuvnS/JpyfG7f73jcU95XztqYW01Ip8OS2qHmXTlB2Ahc92Idzoyss3pQUeByZ97zUJZLRsFvFBr7q3xMRsPhFwD6QIwJoCwUZqFby17Yn4mt9ikC3PZEBeR0Qm1JVelrMRAzRyFwhWoXnAV4Jy8E5eCcfYzaNDZh3Yx7sQ7sY92Id2Me7EO7GPdiHdjHuxC9IiPId2Me7EO7GPdiHdjHuxDBRlAfSBHkO57lzPDOqDk24CsWUt2Me6+48JU4+C95QTHK6gSPEvz8dWj3Yh3QjupESyY+qRwAZu9KF7kYQGCQTJPUh9IEYVazeaMUaM9q7m3U2joXRHqgNNJ3YP+6GAgaoo2bpc9EWXE8SaXzFCAIUVLoxC7GPcq0Z2sJaBTCuyE1H+KBeeOFEUcjQGmk6fPXJg7vXd2Me7EO7GPdiHdjHuxDuxj3Yh3Yx6WMU0ndiHdjHuxDuxj3Yh3Yx7sQ7sY92Idz3R5Duxj3Yh3YxuyUk7sQ7sY9zHcZ+mzuxDuxjUyoJxKGDSZ1vpkeG3VKSzuxDuky52Prp8mylJX+QAEcOM3uJwk7a/nj3Yh3UowmEOIUIC5BPwhmOQHkpiMpbsCGDragOtkOOdRrdjHp5cuiF3WeAGaIcEDGPdiH/zkSkrjZyGrvQus4g2ccgJwVsvwoQ7sY9tgtxxcZuEbR3/6kszY60RmoLB5ViHSBHcGTr3Yh3Yx7sQ7sY92Id2MyfiHdjHuxDuxc2Yd2Me7EO7GPdiHdjHuxDuxj3Yh3Yx7sQvR0XtMNFPBmc5rb+7Px+k6TYmq7TNLtOx3XuW6MNbkbB5Wk1B3mcMOQ7ETedZPExB2EyIDPZP7fFuRsHlaRHx9o9gyi/73JkqUCk+VrpQwI2sgVIPRlRC/iHdjGe+aroVJRJfz4rYYB7g6bwRl4Qow5NMmbbr+CWwLwHjffuxDqSNAyUkmWuk5ef1nvYZ5vYkDFWcTUKuhI6NKYDD/ti4x7rySQuSeQCji7Ie0qg+XH3Z+P0sLs36wxaeJ5+sTAW+Hxh1dDVd8C6zQFZ0qUzybcMY92NiOOiSomVVrwhtD8cpVBfsoOPEEIBPr4bdO4XwCY9rgzUJ41t/dn4/SpJWA5EOHhwmVqr7s7ROqXcfdn4/Sw1uIRCPsUKOj3Yh3Yx7sQ62uq+7Px+lhrYy6nTLpITwIdAnuCfTH1I+vGCbuJ4DCZgVLCuZlObSk/+bP4lDX++Ha5m40mCp0ujTmMiPnPlzy7ab5jj9PtbYY5s56H1gWgEpKp3w7XM3GkwVOl0aWBuEHEx8sr2AJogxRvKd/porH6P1+8NfxgTvF4PBD9qGv98O1zNxpMFHYfvbVpY1VfyBD3vxrkBnycFIlPC2nLc4RK5wB00KCLbHbWWCPIdzf077Xq0bEHPO5CK2+rV82WTBJFDxxsvqBdhIn2C3B4mqi/A7gxU0nddjeuNaSV0YAqcLlThcyzR8jkAtgaG1GHUyGb1k0V3FnTU+kFITHWpUHyrtLmENj/cH+x1A9FrU2RiBPk1M0k0diUNf74drmW8E4t0YOhLTnGKrL5db1LhU1w7sXS6n/eUSBA5XZDaY0ujTmaSaOxKGuRQWGyvuVxt6Cw0wuPkyPhMF7gzAXTzNS1PcuF5rrW5cLzXQBk9+o1yZRg7UZV92fj9LDWxg6QFryTZNutBqYaDMRFqIR6J93rPzWpRueNVvWA00qpZ8XFF2BrH+3Tr3Yh3Yx7nQ+tv7s/H6WGtjL1cir7s/G32GrzYxncZUyUHLIRp392fj9LAm6/MBeTAY0mj6B4MF905Sf2RGHwqTL8Q5aTN3IXAGMNem9NSe0Bs0cjzW9lDB4O+7pILsOjcaTQliHqHZ70tIqPdWiI+vveDiq2+cJgkXITak8tW8Tnh2rxw9NI55firsY92HAomvimyhIL9c4uR+dwLG9qapUy1QQ+Uy3lIKkW09sEbUFJKaTuu6MPQ7+iX+YK9GvRWeycEg+wj/v0OwCgRlLQ0koW5+J/mmL92fj84ro6x5hlxqUzbXjhD0tZ8Ws+LWfFrMTf4Xv82ujfZKiwl/JTRlmoX5hIDYa3I2DlseUDcDVoB8mAr++tJuz8fpYAEcaYmTo8h3Yx7sQ7sY97iSO7GPdiHdv73Yh3Yx7logAA/t+l2qfcfYme9IWDgAAAro+thX34N8qx7ZNP972MkDBDw5xraDbZUu5KQwFUDK3OkRaub5xcfLNgz4uZsXmnX4RN/wPd4KfAXQ/93qt6AUdfSsH3Y/bJiw+8WGL3Os7Ba/+Qqbp3rS38tvQ+a82BipEag7aKBW4T6JGfV0/h19FwU/V5MItAGWAzqrvoUg4cLkp6AXEGU+8HTLFlJn+BJxZ7xVPe8tkd0N/Lj4ZddnUnELP45z79N3meX9ay5b3QnavcVnQScQbmy0LaI44Tw1akWvpEiX0Z07xo6G+r7292PBs/fBYKIrG3l9h1vKR2fV02N8VQfxOrVjvkfEgwif0EJ8DDQ7/4D6+YyZRB6J+z95VGZo6GlmsSl2XxzBl8L9E0j//G3+PmhtwP4UpxcOlAMQ8bdzGvh0SCBB7QLwKl02MTYYeiqoTxm98NOVX8SBL7wpymokmFvMcjBKUHUWNibTYkUpcR6HV5+DL365c3zzkRZDU/MSlRYbgFlQD02ao+uE6K2es57JnYcaBBT91HmSnHEKlKc7MwQZWNo//uAacfoDmWeL5Sq0Cq3/uCyVwh8Dl/5duwBypKNrJaM95c3NNZEMOJJtv3FP3Vq8TG0eiDpAWyivRsucbO+SXbAl7rPYcDA8BBguxw7rNK0NUp67doRcPT105wN7EOkRM7sGWSspu4CY1snQGu/iUi4UdP0uaNnaTh+Htgm5mc0RuojwJ1wWq/+CsbK2Ujl9tX2Nayed0EDJO1i+jGqy+op6wxAs/1k2CRYPYgH20ptyJVkIKIeKJSHlUpf85VywB6J1xxb7+ONMP9QhRfWZGqFaA45ej7DuGRCtFi1Lc2yQgOwS7TC2nYIufjlfSf3/ctu9PEc+Pg39SKB7xEgSLQj/e8GMviUarRC+jmEt/SWsxkxptfa4ceK+SMwxFqFAwRgmsiA0yJD5fQYRnnv5nO3PoMIcEVP9xAvZEoasoQLiZePhPtsz2bPBvNeHyloJ0vMaZJMsZ1fOQMeWODYGzLVL9p1wolaMHQcFpDyfha7IXp2+M3rzWi7OQTn4AJtWglY/FRFHI28N6hVpIXw5en1g712sX4Kaby0B03XpecRkHNSJkBSaMPxIRqIED46MMV4i2+dt6mpwSIdfaycml6P8RHF7VIyxWi1Bf6MXhr8d8/ZUaHeIdRRUs7dyBoPt9HGQeIcmdoku+vRAFaynGgO5O6aqcicIGCqD/WY+RJiPYll49aGAZzj3lC8TrYyR3bLuBz+zt9or8CXObpvB1zIC2171IPrU+v6uTAABT8OzWa+YYXWS2eod/U3r0QvaQyhQJUD79teaZILpcHNQqQD/jeb5d7ZMcp804T9d7qL/xk6AloJRAfILoAAAAAAAAAAABzFHZe2t+yasaNP5Po+43141cg8FRr0KXHi6ZQn4H5BoW9HZHCLwiWrUe/NFC89gixcyiJ1I1fdK1bXvIMmwNIOtaAAX6t2uzONGdKMCxUUpIYaXsiBP9zr8F9x1MxSUTLWvAXUuaTMvb/JBL1AUTPhDjh4Gf2o9ISBHk4oi1zoNlmuGDgdXOQbmofWDOnSAu/DeNanuyeAX/qG3CrKuD7K6kuqH03AJxRS9osNapPIYbv2bbxLg3+Rg1/ghtYC/HZgyMAJgKf1uYB1pBr34dF1DPw3zKVLo3b/jSfUkDJvWdOtPmiOytElymvPkcRtGDGgHU5uPYDB7k7Olj2w5iJLRDOBCbXFItdJX3UNT3bS1SK8tasDcH8EjBiPw9J/Q/eBYRkmtOnePIHOocpp4WPfhdhqaZbi6Pfj+b4B2jJq18YljHuLb++rusJu9GSOTvuONw108Ri9XdIY0Jkua2Jr0NbzQWbAVV6LHA/ycvS4pBTLCySkdAmTH18H7J9KaFUWZKX35iVgrVRFtqz06iFnTV+6IAwD4jyMvm2KyXswwNr2AW6t+nmM/+ng4Hzz2OUAsKmxNeHOt1Fi6jUTGJa72Pu1G7mJx09hXRjflLsW1QIcLbY+uZ2euyCHaJn4Y8KbYchEh+Rc8GLtpS1TeHAejDKdflEjFKVRCDMjSJvTApxdztLMypUFLULhHxq36RMA0yKdcpyV3NH79FCp7Dy0iC5cHjcxuVIWJ0PUOhyxHxhXNGBV/pm2oJJs1uNrZeAE10W/aquxFLv/flTFE2EyDlh2eMht1hc2XQah9VrMc6rI9WbSzUnGT7NPwPQdd/Xwfkj/NCs679KTsaa/hrDgXRiY4z6v1TQlW365jPRDS9yk++nXNw5K1cvU/byrjFEG3aZyZ5kxHCRgIx26yGMUIqQFl3OmqG0Ny/Ya1JZrwjF8vnwQ7d12pUSibOIIQk0r2YPIzSZpnpAdCgX+tsxXhGvJriyiD1tNM3EKn0tt91MS+Fz8rnBk0tjxVCYllO2a5cOvPmW+Mob7roGVhTY3+HvCbKTJ0oUNEQLWwg3djxmo23P1wK4wDxWYeNE1qvLYj9PecUUiLOp5aikbf9MJNcMEZ/nJ7X9G/gCjXYkpWUDvWMHZnc71lBnOjsEqtXLkcJPEp66lmvmU4xGzeoVFU5x+4mGV+9Ag5D2ZfZtZkfR1nWSeQoJlCX8HQCja6r0l5kCz+iJnS9nXl2khGhbcx6CIcsqRm8WkKZPoCCBipfVa8tKIu2O6jY3c7W8FI8IAA/+/SDwlIiAAAAAAAAAAJNfR+5MysrKysrKIImxT9yZlZWVlZWUa+iwK/vrTq1eRRTuXt92/71KdPy6R1oPAYkzjEygb73fMSZO5B9pZSmZGBwmnWxjBDBkW3fpnO+KvMaxXINiEIw7kRbByLOW3CzM77AD9FAzSVWfgRL5lV91yVaEH2X0I2hVjyEUGPaouWqFWPIAnxz1Zeh4d0rIEOMFhqBDGu70h6Ri13JxsUpkFzcuZQrZunletWtNuHhTvpFk/P5uoa0p8/eXQNz51gxdfYy+5wx2kpfaCiiFY3I/KuJR/Tw2rTQi94nP3F2XDLIuRKgPyVjQ28lcS5MjdIFCjk2JRhI/i35F2WOjfpyeY+h7KoIDtgLv4Jwq0cczlf/V8kZgUVxBg6mnWNbNtpFzzc/7RvNfuqilIYj4qU0A4qvpIwJpEJrg3rp/gIENkyIK9KeVgNn+LNodmP6uzSI1+db+boHW44Gz9J9vB+4vKB77TtnSfCZrAw7pf2i3GSuZ5id4/Iw2nm4zu8mxT/xbhVV+JZGL8v42svwEq14xrnXAxf506dvcnjAAqDZzNHiJABrehxCSZ7Vz0V/BT9Lm2T4ITH1Yz55UxWFQMDiNw0vNHa7DXbp8ahqUNC+oZG3Jv8Ybw+wZuRf9H+02spPMBsdG6lo/KtSn88JKUq+mNdqdJexpqCQUTBEjG9rOBfcuOqZrT9BnONEPMdtCIlDQabkg+/C7QEFJu0uW/xCicVn39ALcXuyjF8t0DVEKNMWrRjyy//IQrzrnMQAgVLbjTyGyEEncjj53W5vWp1RkbRc3ob0E4dsb34f5sWu2dVXBcJn2rHY8U73VnM+bYHxNVsXL6t+6j1qs1viO1fFAnXy/dUGUsZoguDCCL9yUmiv63NA7TxP0Xi5eBNRihckv9jRBBZbUZL8WlvO4K5X6wQMTFOB5tD8uKmXOGwYrtT/KC3IiPd13xaxhHODzeHHtEAY0eWKO443+BK6HBqkD4iJb7XyEohMRXk2IMDPR/DvHnvxwCtE348vKhErYTcPkDpLX7M8w0FEM0T2kLcwLphDzbrYAUYy0uefWodOTZ5/xkYL8nvF9s5xT/n0WqoxwRNaOHmHL03L3MGEEGHjmeO0l6Wh3PMaxi7m2wgIkItd9VB5kjH2UT2XIXILFgKWLQBHUZgKhn76N7oyGY4TjVWxmW+WWcgg3c53OwO5qXzOh8+2PXc3h44qlGCfQV5JT0xC+WN1JvzXQF66jkBkbABixi8Acmb0JlzWn3ilgCXDzgUzQR78L+vrmpJjyOaLGdbwhDP983QWQgg2Zi5TE3G2odqmW8GG3ARqgg7DS5Z8KPOXAk3Bz53RyBfur8YhKIDuCEfs4KKpa4eTtlzQs+KXpdLf+BygEV5LNcIm/tLTLn3bwLWACGvvOFwM5J4KLgGmJoAByPFZ0uQiM07qoxOcqltZyy1nLLWcruhwBNKR/b9AOF1QVlFBWUUFZRQVlFBWUT45dAAAAAAAAADcCq+0YnHE44nHE44nHE44aLhrPiDLsddDroddDroddDrk2pP5Xradi9622VFauRG14HFxR8poKG8Bi5+PoWOPC0mQHFwjZUe4OOTV5qHpKwpMvhoW+EF3IXbWP94KFk46vtNJisgjnr14rmbzRn1gY1TYs5P3OSC8uR2EeAVNSvoGGEsWuwZ0FQgo8LsLHQdRu1iN8VX69//mcjS1qm7r4D0MvLy8vLy8t5IvSaHW8vhvlWrO9O1eODP4mWlubbi2LPwHhAmm2oxLatECfXv0hLrJxmw7uqHYT7eomxFu0hYogBVIIVj0K8v+5cE/7VoML/ycS/CBCNPoqiRBctklG3+R68IjlD4DYrCRNq+TWhF1Whawq/hQtzQpQ5BFpTQvvF5BeEBX/G/2j/J9SuSf/1iI/df4CR5UAtSQwNmFHf9Wc+SR0BZIpf5kWZKTVWxF/YNAlBQ6NGgeAYUd/H3VGjc1ys1iAVCUb8FLkFCccIHO8F5k7Y408JVrDaUn369GYSNKegFsGTjB0OF3gcKBRaPzQq1U3sfGCIvuwsW43yiRSM9bS0Zmo3TT/aQJdt9/eXR3qAJZdFjQu8njVkA08sCJETpM9P+SeaRtarD3xPbAjxmztwJBceA+beb8OQeJ//w72CIGDTQiriyxeFFCk8W1zLmrqdtVIbB6wYrcCeNPR3hRdX8pEy+MXeyUjlejF573kQrmyg8Df3cjMhupkih9D7Cmo8ZLMTqEgNpzgoIr+bkGj5gvbR3LNCQsS3Hjt/Tj0nGAdJRqNJIzICAL59R6DpBz+foZdDvI3rf6bSNmW4Bdv5vDHP8LtXy4ApBBR+isLjUQkATvVVx0xWKRbigk9OyqQ9JKzJlT/pCA0aZnxu+Je0IH48flCx8DgXTPmyNGSeZAxyeyeRJSqhru93nbfdGGVV1+IbNwVPM7lr84fbrPujSFEnaCJkb5jjsWVSHJeAXveDet1HepnRm8XpADU0/J8PiWmXr2GwFOm/cTyR8cqHfY7cBx+WonsJGKKXzcEBQ1t8vg9XIsh7o8s6HBAr2BCq01LlwfYQ9bOClw4d+HueI8hotE4gnFisBmvSQI4mgeZPlUnIcTdYIOCLC50xVquTJ124YYREfD2P46P8s++OxOy/iWI2rnOF3CIyXbEn5e4jwug/8vYInyIK81lvWYdY2QGvhveFpE2J6p+DBTPzvdmNN/eG/tkOg2tjoAHN6Z2uNG2TS0qz1gcZa8Hn3LaZu3WK90bj39g0/utcuvC56+JTKwxiQhgaHKRxrq6z8tEuuef4hyEGFq2xrKnTQ7px3/RxQQExT/A5uIjfBy42bJp0fQuP9zcjSPr2GE9Z2t2am6pAJW3uEFdFhuTSTvbEaAQAGis9ETv55TXDCKynhmCMwRgbFGk7/1CP/oqampqampqampigAAAAAAAAD18wBJ99OgzZfR0vDyLp6nFbrrebgcMkPrq2jhVRafxf5aFNTA6NcdUFIaHQ5bi4QSqfzXpyD3w/FpRmrpqplnKx8vSce5Xcewr6hbKmYiRr06aPreJ2MoQziKa4JbQbkWxp4i5+f/Ps3tLxs5eX0AsGPpel59TVWqBbQxgynHmaUXOOLpIFyjdfP5Ylhx5tIIKxorDd3c8yNycoJ1GgXAggeDtp6TOrzVSIQq65S/VK3/F7nnmuMfL0jWaug6yt7vMKIuUFU4z9XxPsw4Yu+8f5+6AwRbL15bajLJcZfOagK0cU6YKmxqjPAOiVvLGLEGuyB9bCC3liMVAiOuUw6DVf6QKL8Zg3ASPRij8oS5XW4UvLvlluuS1Ub3D4olEFXyZZuN6hv4PNlNoDi9nWPld2vZD4FnaqtPW/VXCkytIkkGxRstSd7/IQzkHUjb7RgleVUvCCddv4GVpocy7fnaPnSuh+98U9LC0DTKTMbibwdPPlncqmhlhYTfJV+IfSDQDOo+QISG14DuU0kNJ7Rh+xTwFGnSRQo++lENe3koliQuh1NDOUznQETMViaZPCahBe4Ir2i6hda5HzJ+laWTaEbCM/5FcbTOKb+Ka+mIYRMABvovRAGiFEWozOe9znSApiMnAhKwjDArEOTxditwmbNUnRMBaS21crYkDWlxTuCRX6q6XMmPmkrTLI78yphaAp3qIQgRcD0t9qSVuatwY3lRTWFKadaSC2k0sUKc1JI4ABCrwdwgbkdjMBnaTYqDCbYs/8zCpCgvA+UEHg5to3Dq4Rj/0gm9zvAVJqPqMbPzZGU6u6TeNbY8Wv5rPSiy/Qg8agkyQfhSy7p5hqVhHv62hqP5sg7ZPN4WuhZjHY34XRV1/jeqX6A309Og2epygB6/PvbvU6rmEJmH9vgAAAAAAAAAAABfJ4BB4q0w0mx8DaoBI0WoOqZkuYZghQT0SO1nme/ENRVWXqIKD1MR4xVXqXHmaEZ+xiUMgCwrNI66IIqErlnxKFpVrmhihGsHzQJw+OnYw4qUMWxVp1kcoqSUlUIdU96vU9NZHFxk8u/SGXJBo8hpP6tUPx/X/0vah/Rm2RopxXM8tLEQRm2FnPZlD7uCMlYz5wWj1zVBLBReTaW0IL1hbdlXlqIV75rIFESn8qBRYFhA0K+tdgoB4nQyyuNg7Pg4+pGICKKNp4H7sJLT1SoRds+kd49Tf3OvP+5NZD+vKinmh6odfbvh7/M1EPjRv9DUQudssGivJTLgsO2xYmHj53mRaOVlXErelXDJR8pS3SmZqVB76UcsmgYCES2IifEqyAvNOKee0pDNW9CXVE/fHiscuHPmBmXxOJatrZD57Icm6f9GYeXe4K76ECQMlnsAQywFRJlsj3yWhzjCx/fIC4bS1HbbxzoIEgf3MWcOP5yQlbhD+jL36lrZQvwVCeIqM5JgThJgikG49Wr3h1169eYSMR0ay/juz3CJR2AVRA/cFpWDdSA21T19KeR52y2KsGux1acOMPxngFnyaNuWc+B9dmBCDBRuOj1PfXS/QKfoeHIkLM7k1b40LgvHVDBSNw8YRC4BervL52kythGm33RaHHlOWa4Y45adwnNTK9o4TIckxe2nJ5SixEKmilm9L963rSWlPIxADwnsoDOrdMfHYY3xqEdRJm8BB/0VeFQaQ4y6Bhfkx71jdZTB0ujtXI+9pEiP1GxtaFzh9Dvr3NdQoJTMLeS5QycE+gE7pVOGHuWNLgOzkvMvwsysMo8NRuuzdSAAAAAAAAAACqF/GTngtBnZTd0ZmPhcgtJLgCIEL0edlMLgsrEOkZKsX47QC+iPkFpRGUsdteU40ZjcIep7gmjTuRi+RMAz93xg4uCRlQZ6zwIi1ck28sqkV3yCWOVod2u51uksXE+WQ4Ub5R1qBJ042z+Qcpiuwk9h+npAs+HPNBgfLmaxumCxL6vXtMsZ090xxcs0cofrkXmlGv0L3hCVbd4DSu61eh/1tiTJsNyKxUsYgGlu0rLgq//ZTSrcIdp5jqJYrlwwwmGbF4e01OMjTZQsMjPZ3DBjGlNGe/+VCNj/wYZ9nukuZ5MmO+WqyyrlIY8aXCfBvN3i90btX7/I5lzmnsh21hyV5fF3XvnzNj/VYRw95WUzyc2qpA1beLQu/Grc0tEJbYQrHq2P5gSNaXmNpSj7qMVoKqUgNFuH2b73t8S2wr7mxfQ3RlYlQDJm3IO5QJdsQgl4flen9NU9HtvlP1M6iuWYBb4i5W48P0ApiSFg/z537KAYWkI2Pjd0VwpxegTgo0lm/B1QYFlqF33t4Ike/y1hZXSE1zBSL6ylWc8VcNVeiHgAoNbmVNg1A+Ccs3jdRH0bqWDkDXMoKQ3eOiBIKZq3uCBwGbQR8dzb8Q/I0NSlKARQSnU7Wj9omRqqYdYl7h8NN0YX/FiTIaWsqtt81dSmEc3moMkmrH8VExGI7JD2H6MA/qpnCuf86RFh9D45kf7qn/pbFjM916rSWk2/AASreCw+08oGvlLGK85yl3hkzNf7b9/wBGu/KNCfnXopWtMXPdevnQcA9fdAdOdgEv2NOTcZo+igvDnlLJcED0f48Z2H5LY9FD178xER6wM4ba2W0bJEJlxm5D5MpWJ16Yu1R/r8ZLx5hcR8uAStiLhLprrDIWQEF8h2lse25D1pSAFyjYhK9b0f5LLyQvaPr46ivl2yghLH/Okm+UcAPLmd/N2h4ZCxXNu1R/GhC+Nx8YedIHSP7dbxoCdlTleP+K9U5ELHL61ifk2ObTUZMJwE9UsvMU53ROBktZ3vGuXgutgLOFWbpyvlXFsTpDeLgYHfQ9IW/1kxDZ/2ojD7DB0o/Vl5NVQi7kP4e++2IIkO3XtHbwbasnpHRGBD6jmKYuze3EsRBmvd0lPvrMAMBlSTIeDnWWXQY+X4Epi9FvU5lmoCmMN84CGm+a6hSV+hg8GGWqzL8KbIU90PpYQyolwvK21jqCWd5uLFC7sZDw1k4xltlO8QLI9Ac5CZ+GNoANBQiJdBklwzp9FVMUhGB3UNgJERZudAD001ndKMFaiFJ40iTv8pK6HkHUQ2dbhfL+M3NGaufvMt9GrXUS83wNDDKWbOW71NQOdphpvJfkCuOzD1z1EH0JTdgsASuI2/OlfiXa3EBJMU3R5lZrngYYl4RGdevE2vzFqzdWPqP3FjasMgcDBZN0PiVXPvnfkKofcar6OwlA8y4ujFHL+s+/bK97Dq3Er0RgEqtvJW4Bd2YMeaVPHiBK4QqByULPtZxUFlHDVjgLMsm1PkQitYAED8i4BAMAAABa2gTgYBdKuFE9qjy1LHPePoolmWpooM8OZqksLlHjBcmvQsXEx8TCCtHwX4lYv6TXiqLV2QnpqpMSpAuWBKfluflFNWYMxfmvUnlxArjqyRFqkbKkmgtdN26X7zas21LUHZ7Q6VIoxFcSTa8Z8l+MoIJodpgBOlnzTI1Ic/UaLQnQMJXE8oPUy1FgyrYj6chf6dPNG5GMjykvJN3dJp55EZgKK0NRuDBObKFnYgwUuta110E9w/4g4QKJR/JCk/xnGd1WfbALbILuV038+NDdiZysELa7HLpeoohoTyyVr+tQrDDpce/QesLUzg3gQIfECbY3Z6agDK5EH29kphXVhgAAAAAAAAAAAw/qXbOGpQeWbhjkDWrcCYd3GzjRFJdoDOF4Xvet2Q5e9qAwp5CKqte66Y2I4l27nuqVK3I0yF0X7C+Vx+jZb92V5VfgQwXw0E+G7ZZPbz+sz3s1N5OCbF8FHmA/eu1SsDyYZv29D2Ns4WCc5CTl+Mez+12/OsuFw/YCPQDYR6OXLwWthiUTJOj5Q0rdcyvBYmrbmxTfq94mkBCrqTXQ378pnFZ7DrSdQSz2VxHsSNJ5tdcv9m0NDavj7B57XihD3QUneidybazRezRIM6K4MM14yG+p81HH4g+E+erHUKondg6mvJGzpXtgcwbP3c/PEVmniut9HFnnuCuCMwRmCMwIOEbZsIrHWpdr4f5XEeETlS1EOeqYbGgldwX1PSOFSE791NMcDz431S3JRfmeps7Czw/l2iFtNRc/UBlFwVekwLychgbrtnoCzeJ+f8tCoBk1ijEhUZ4gm9ZngMIB7/eCIzh1vf6Q49HLcTzhr12QnULKVD+xTdFfsdQy3bxVQBMfb77uVs7w6c1qsHBNhx14v618XzcQAAk+KV6OSalYoUwvi9ESfnBGrdnQ28aF2kjunZ1GxgAa41YjJ+akfmLXIZ5j6h3ojqsYSuRH8XrDACNZV1cM7fi9uRfcpT0QhRhttSQ5cVGxxbEzr/NRt3TP0WfQPZkIe6ENWJj4iXoXGP9e6stKZ8SYw4wvw48JgPX+haFgus8DMIL7EX9DczW+fm5qIpi1CmNnjY3xcH7zfF/j5nT5p+mOCGHW/HYrH4gP503pZGzF35laEjnYHdZxL19DCX5dMOY2jjvG9uzS43ob1bLgOXHjEZXPTEXUX3nkspOuuDfEqo/VuiBJSIXc5DnPFQ//HCMSjRkKog6vuDRIQCjw+ThaK1VIUzbnQu1k9QhCamArCwnZ6XmyqUrwdr3hFXL2kvATu91OiSVJtR99GYUhBuHd/cN7SyJxlNImnZlxvYRoiCBJY6Ug0AIgHEkevksxCkDGypwcwrzvZnwr1CoBKL6J2LFse44UYPAiRWB+LP95TObh41+0+6MJ7QdLTDew8cJ2TlSvqlDtvThBkHUwXNMPP8dKCnURjwnCygGMJAdifhipYBowA47+KBLQekjAzvFuw8UepmiLS8QzQeK7ShDm1oC13Jts182XKiyro2LrKR8HpCWKso6zJUEWAykENrPfk/SJULuzdx4hnoPkUax0v6nMW/huHjYQXvXPxMHT3Ta5OyxkjtL4fKa0ti/ZloCa2KNrKtvv0xIvago91BQ/6b9fmH5v3PytQ/PY0C8MufPCMLAuW9y6a6j9EUdPgccs2CIVR3WZg1tH6YxOTlXkr3V7SCIhNKz0bjouBvdlz461t4ZHmQ4YF8Yd4ARs2frxdj4Tu8Ou4U1OzgcgSvrZZkWxarLPXNYxTc/pi7zQL4fq+T0Aft7dSrSmXYtJEUYpc+pvLpHFV07cOeKY8Pq5JoUsOF+c5QJmxfQUrruW1qrBl5xk/b9EswrsnxZfWoIEhmSCtnPg4W/HZQb07JtlJxuuWjb/xpZPgb9sy+BhdDp9sq4XwEhc6ZFZBGPWtOZPfZ2vM+xx1q+7WDIyi9fpAoH7gevdVKNLYzybDMvEuQP857JablpKZb0uV+KFUm+GAtWqrpp56SIDHhQGFrzFOXRTT0HUjT6WRRiYsOn4g/wYQJJYyjhz2wge4Ue2g+u7fSBUrW+FnhL4vcVYtsMGHn2Zw20q8AqMymU1TGTlSliePCkekIljhr4VtI1ZjI5c+yKyWLIJnSvH1soTcZ8P6wpHQ1zQnXusD2Sfe/iRGE9R3f8tfLIIfWB0aZHF8TXnfc/75wSAyC7t4r7SuEXW/bGW2wEv29vmpcaj5hWXbxdGQvwSZLVjK7x5DOhooVm37D1RqP8M+LV+UIqHMhcsQsN0JAHZB2Rmx91FwZTEKSlglgBm7xOema2txN/OXQnw2cAJ7A9Mz/qBcqaAwIdtKelqnch8p2D/zN257r/dpL2dNoiqXEoXfUxXdvViEG9hYUZST61Al/Fu9BOoBKuaaSkfzKaIrg5Jh84jkajhl88NulbI2aubN5e5deTboWHMsxMMz+AuMXZlYgFLGmCLUj1/aA/kP765ztFiWWfqFa9Ja8UWwZ0edLhGqGhCCpqbOYEzj9ije0q7R5Oe8FT2UloX84GB2bXux1dVwWKnyzx1yiJ+kbosGcms/aewBhhouqQiheQAAHNJx7CqAVjzcTmcfJdtCcUZgS4DS2L5wjFbCADlZJ3rr5D3xpn7Z3aeI/RAJfpfmZsG82KF44yUYVH7UxN+t6oWwr2Us2gSq4lAmwR3Vz4iBG8i92QTPXv7isVfsFReINJEd/IEIKi8QaRNfKhzI7HzLBk6qlarAxI2pNkWAwQmLIzY/vnWfbgd5d+2HnHOEfFrZXVse2RIIIaIceECT0xKoOhwbR0e1MCElFgH5469yILD6DePfyspEXYbAF0ZVu/j9vAABg8atGkqRMwk5yA7NuPZk5dAZagxD6xoUH4EgnTjM4LQbUL7rwf/8vWC6XeAR3GJQdKSxVvR9jJjbYifqckXueVenhtIX+fpvVvJ074d3bR7R/W6GNoIo4XSPSqzYb76tjBV6jRkhR3zH1eH8TK2Vo6cRbWTkQHjMFjI9n4TxvqJOFow1jhxPSNProgR6Kq+z/uJ+V+Hm6yWjGzcdMBBBYSDPkTfJk7vTcX0n3v/GyGPJxWXEEgpWjpDC/NSWa5KogdK+0TO9mOyt9mG2V4YMVQENpTMfbCNU1CZFtDGkC71/L+qkQ+9C1cgmn2B58lotrMgLJYQkxBc3dDP4PlJyct2fjB972iXEIb8xbAaSUjc/PnKKKcLOvnvCpCyFZucIRtMm9Xjc1r4koP4d6CYfisjf1R+F1xBqJQJtv4sma8oxG4P2UdBHjsp18IN3Ok60ViOURH799CrSiIHQRvDrxqJ97b+lDjs48ZF7YHJTtf0VhIACaBqGboovYRXmwpNSYeFXHVUNkDYGwm06KQIAGLHOKzcDH1TnJNp2zbHRQtc0c7fypgBUa/1QkVbj0TvdbM8BDe55v9nOFid6HFcw/OP3KnZqd4pZvT0/BBBPG6DobvFSqKXEu/CivNl1xXaAuZvTNl67RZn+sjnBYxHZvBHih1m9QnV7ukFlW0HPShQD5VUf+kEv4SnhXZKU8PioxGn+vHvq6rdwNUZEcTH3FXdg8QUdc5V40sF9mNjhH3HGZtQv4+BYXzD2C3gViI7yev18H6ViHdWYd6cmImdBQe1n0g/VHrzsHX3peJkER89PowB5G35qg2FoGmCCX13g/UpO26ZiWfBHwFmbdTjaknPxYnf9PyYlxORQFgTxxNRKD5Tiq7K+gcBZEHFzqDw13+ejNoGAiZMgLi3AF0guJjH8lV2DQhvcgAZnKqJeIuuPqnDIAmXzXfW1yr0J1aftJRt5Mpvxw16HICRV37Pl1B9DkUqIFqLQoiwyy3cbwLZEJELjEjrB2aFfjnMZRVY9Qxq6hnmJ3Pw5ptLyH6iyHNx7aYraSUAG1l6JwR3O6oV6MiYSbJqlplCMabH4JHxqnf28zrs34F2A5z5UaTBetilATB7R9NT9SadHkR8c0t6jfhc3LqJaamQfGcnATKV/jAvDvMdcSUXt4f5q0grdKdJ40a58QehlAb8IcQ0/ZwkLOn6jYmZIdmtt4e4eYB0rKkFudc/4zCHp23UHIG+u6WBKNuZtzNuZtzNwI07CJ3PdF8wgLU8giLOucJ0ykRuiN0RuiN0RkJSeyGxAAAAAAAAAA=" alt="Строки списка в Figma"></div><figcaption>Строка списка</figcaption></figure>
   </div>
-  <div class="controls" hidden><button type="button" class="prev" aria-label="Предыдущий компонент">←</button><span aria-live="polite"></span><button type="button" class="next" aria-label="Следующий компонент">→</button></div><details><summary>Из чего команды собирают экран</summary><div class="stack">
-    <div class="layer top"><div class="n">5</div><div><h3>Экраны продуктов</h3><p>Сервисы партнёров в SuperApp, собранные из блоков</p></div></div>
-    <div class="layer"><div class="n">4</div><div><h3>Шаблоны и гайдлайны</h3><p>Готовые паттерны экранов и правила сборки</p></div></div>
-    <div class="layer"><div class="n">3</div><div><h3>Блоки</h3><p>Шапка, карточки, списки, каталог, таббар</p></div></div>
-    <div class="layer"><div class="n">2</div><div><h3>Компоненты</h3><p>Кнопки, поля, теги, переключатели — с вариантами и состояниями</p></div></div>
-    <div class="layer"><div class="n">1</div><div><h3>Токены</h3><p>Цвета, типографика, отступы, скругления, темы</p></div></div>
-  </div>
-  <div class="race">
-    <div class="lane"><div class="t">Без дизайн-системы</div><div class="bar"><span>Дизайн с нуля</span><span>Согласо­вания</span><span>Вёрстка</span><span>Правки</span></div></div>
-    <div class="lane fast"><div class="t">С дизайн-системой</div><div class="bar"><span>Сборка из блоков</span><span>Готовый код</span></div></div>
-    <p class="note" style="margin-top:0">Схема: длина полос показывает этапы, а не точные сроки</p>
-  </div>
-  </details></div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="eb">От Figma к готовому экрану</div>
-  <h2>Как библиотека перейдёт в код</h2>
-  <div class="road">
-    <div class="step now"><div class="dot"><i></i></div><div class="card"><div class="tag">Уже используют</div><h3 style="margin-top:4px">UI kit в Figma</h3><ul><li>Компоненты, шаблоны, иконки и токены для светлой и тёмной тем.</li></ul></div></div>
-    <div class="step"><div class="dot"><i></i></div><div class="card"><div class="tag">В работе</div><h3 style="margin-top:4px">Общая Figma и React</h3><ul><li>Перенос в React начался. Ждём Figma Enterprise. Затем Code Connect свяжет макет с компонентом в репозитории.</li></ul></div></div>
-    <div class="step goal"><div class="dot"><i></i></div><div class="card"><div class="tag">Следующий этап</div><h3 style="margin-top:4px">Экран по описанию</h3><ul><li>Дизайнер собирает экран с ИИ из утверждённых компонентов. Разработчик занимается логикой сервиса.</li></ul></div></div>
-  </div>
-<details><summary>Как оценим экономию ресурсов</summary><p>К концу 2027 года планируем сократить потребность во фронтенд-разработке типовых экранов. Обсуждаемый ориентир — до 70%. Для проверки сравним трудозатраты на одинаковые по сложности экраны до и после внедрения.</p></details></div></section>
+  <div class="controls" hidden><button type="button" class="prev" aria-label="Предыдущий компонент">←</button><span aria-live="polite"></span><button type="button" class="next" aria-label="Следующий компонент">→</button></div><div class="ds-weave">
+  <h3>От кнопки оплаты до экрана покупки</h3>
+  <p class="lead">Один раз задаём цвет, размеры и состояния кнопки. Она входит в карточку товара, затем в корзину и экран оплаты. Связь с кодом позволит использовать тот же компонент в приложении.</p>
+  <ol class="ds-thread" aria-label="Путь от токена до кода на примере оплаты">
+    <li><b>Токены</b><span>Цвет, скругление, отступ</span></li>
+    <li><b>Компонент</b><span>Кнопка и её состояния</span></li>
+    <li><b>Блок</b><span>Карточка товара с ценой и кнопкой</span></li><li><b>Шаблон и экран</b><span>Корзина → оплата → результат</span></li>
+    <li><b>Код</b><span>Компонент React в репозитории</span></li>
+  </ol>
+  <dl class="ds-milestones">
+    <div><dt>Готово</dt><dd><b>UI kit в Figma</b>Партнёры пользуются компонентами, иконками, токенами и гайдами для светлой и тёмной тем. Пока у команд отдельные копии библиотеки.</dd></div>
+    <div><dt>В работе</dt><dd><b>Общая библиотека и React</b>Перенос в React начался. Ждём Figma Enterprise для общей библиотеки с согласованием изменений. Code Connect свяжет макеты с репозиторием. Затем подключим нативные интерфейсы.</dd></div>
+    <div><dt>Следующий этап</dt><dd><b>Экран по описанию</b>Дизайнер задаст сценарий и с помощью ИИ соберёт экран из утверждённых компонентов. Разработчик подключит данные и проверит логику сервиса.</dd></div>
+  </dl>
+  <p class="ds-target"><strong>До 70%</strong><span>Ориентир по сокращению трудозатрат фронтенда на типовые экраны к концу 2027 года. Проверим на сопоставимых задачах после переноса библиотеки в код.</span></p></div></div></section>
 
 <header class="part" id="cvm"><div class="wrap">
-  <div class="no">НАПРАВЛЕНИЕ 2 ИЗ 5</div>
-  <h2 class="chaptertitle"><span>Маркетинг</span><span class="gt">и персонализация</span></h2>
-  <p class="psub">От выбора аудитории до результата кампании</p>
-  <p class="lead">Freedom Profile — основная система запуска кампаний. В ней партнёр выбирает сегмент, согласует материалы и ставит рассылку в общий календарь. Для аудиторий доступны 23 витрины данных.</p>
-  <span class="pill"><i></i>Данные на 23.11.2026</span>
+  <div class="no">Направление 3 из 5</div>
+  <h2 class="chaptertitle" aria-label="Маркетинг и персонализация (CVM)"><span>Маркетинг</span> <span class="gt">и персонализация</span></h2>
+  <p class="psub">CVM · от выбора аудитории до результата кампании</p>
+  <p class="lead">Freedom Profile — основная система запуска кампаний в SuperApp. Маркетолог выбирает аудиторию по банковским продуктам, тратам и активности в сервисах. После рассылки команда оценивает, сколько покупок принесло сообщение.</p>
+  <span class="pill"><i></i>23 витрины для подбора аудитории</span>
 </div></header>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="eb">Freedom Profile · на 23 ноября 2026</div>
   <h2>Масштаб коммуникаций</h2>
-  <div class="kpis">
-    <div class="kpi w"><div class="v gt">68,7 млн</div><div class="c">отправленных push-уведомлений</div></div>
-    <div class="kpi"><div class="v">2,47 млн</div><div class="c">отправленных СМС</div></div>
-    <div class="kpi"><div class="v">32,2 млн</div><div class="c">человек увидели баннеры</div></div>
-    <div class="kpi"><div class="v">24,0 млн</div><div class="c">человек увидели полубаннеры</div></div>
-    <div class="kpi"><div class="v">2,93 млн</div><div class="c">человек увидели сторис</div></div>
+  <div class="volume-groups"><div class="sent"><h3>Отправлено сообщений</h3><div class="kpis"><div class="kpi"><div class="v gt">68,7 млн</div><div class="c">push-уведомлений</div></div>
+    <div class="kpi"><div class="v">2,47 млн</div><div class="c">СМС</div></div>
+    </div></div><div class="reach"><h3>Уникальный охват по формату</h3><div class="kpis"><div class="kpi"><div class="v">32,2 млн</div><div class="c">баннеры</div></div>
+    <div class="kpi"><div class="v">24,0 млн</div><div class="c">полубаннеры</div></div>
+    <div class="kpi"><div class="v">2,93 млн</div><div class="c">сторис</div></div>
+  </div></div></div><div class="cv-work">
+  <h3>Путь кампании в Freedom Profile</h3>
+  <ol class="cv-flow">
+    <li><strong>Аудитория</strong>Партнёр выбирает клиентов по продуктам и поведению, видит размер сегмента.</li>
+    <li><strong>Материалы</strong>Готовит push, баннер или сторис по шаблону. Face Marketing помогает с оформлением.</li>
+    <li><strong>Согласование</strong>Команда видит дату в общем календаре, проверяет материалы и пересечения рассылок.</li>
+    <li><strong>Запуск и оценка</strong>Согласованная заявка поступает в Accelera. События партнёра для триггеров передаются через Kafka. Команда измеряет конверсию в покупку.</li>
+  </ol>
+  <div class="cv-proof">
+    <div>
+      <h3>Четыре доработки Freedom Profile</h3>
+      <ul class="cv-updates">
+        <li>Согласование заявки прямо из календаря.</li>
+        <li>Правки администратора и контент-команды после согласования.</li>
+        <li>Сохранение фильтров на время сессии.</li>
+        <li>Сессия длится четыре часа.</li>
+      </ul>
+      <h3>Следующие шаги</h3>
+      <p class="cv-plans">Из согласованного CVM-плана будут автоматически создаваться черновики заявок. ИИ-помощник в прототипе предлагает сегмент и контрольную группу. В планах — проверка недостающих событий в Kafka и подключение механизма подбора предложений (offer engine).</p>
+    </div>
+    <figure class="cv-result">
+      <figcaption>Push с предложением кредита после неуспешных оплат</figcaption>
+      <p class="cv-period">28 августа — 17 сентября 2026 года</p>
+      <div class="cv-row">
+        <div class="cv-label"><span>Группа рассылки</span><b>0,45%</b></div>
+        <div class="cv-track" aria-hidden="true"><i style="width:90%"></i></div>
+        <p class="cv-base">111 выдач · 24 472 клиента</p>
+      </div>
+      <div class="cv-row control">
+        <div class="cv-label"><span>Контрольная группа</span><b>0,33%</b></div>
+        <div class="cv-track" aria-hidden="true"><i style="width:66%"></i></div>
+        <p class="cv-base">91 выдача · 27 471 клиент</p>
+      </div>
+      <strong class="cv-lift">≈ 30 дополнительных выдач</strong>
+      <p class="cv-diff">Оценка команды. Разница в конверсии +0,12 п. п., относительный прирост +36,93%.</p>
+    </figure>
   </div>
-<p class="note">Для баннеров, полубаннеров и сторис указан уникальный охват каждого формата.</p><div class="ruler"><div><strong>≈ 10 дней</strong><small>Раньше · заявка в нескольких каналах</small></div><i aria-hidden="true">→</i><div><strong class="gt">2–3 дня</strong><small>Сейчас · одна заявка в календаре, по оценке команды CVM</small></div></div><details><summary>Четыре внедрённые функции и пример эффекта</summary><p>В Freedom Profile команда внедрила четыре доработки. Теперь заявку можно согласовать из календаря, а одобренные материалы — поправить без повторной подачи. Выбранные фильтры сохраняются на время сессии, сама сессия продлена до четырёх часов. Для оценки кампаний команда сравнивает целевое действие у тех, кто получил сообщение, и у контрольной группы. В одной кампании по кредитам такая проверка дала оценку около 30 дополнительных выдач из 111. Этот результат относится к конкретной рассылке. Следующий шаг — создавать заявки из плана запуска. ИИ-помощник будет находить пересечения аудиторий и подсказывать, каких событий не хватает для коммуникации.</p><div class="proof"><p class="kicker">Кампания по кредиту наличными · 28.08–17.09.2026</p><div><span>Получили push</span><i style="--length:90%"></i><b>0,45%</b></div><div><span>Контрольная группа</span><i style="--length:66%"></i><b>0,33%</b></div><p class="note">Конверсия в выдачу: 111 кредитов на 24 472 клиента в первой группе и 91 на 27 471 во второй. Разница — 0,12 процентного пункта.</p></div></details></div></section>
+</div></div></section>
 
-<section class="continuation" id="analytics"><div class="wrap"><div class="eb">Направление 3 из 5</div><h2>Продуктовая <span class="gt">аналитика</span></h2><p class="lead">Чтобы банк и партнёр одинаково считали продажи, команды согласовали маршрут данных и порядок доступа к инструментам.</p>
-<ol class="datapath"><li><b>Сервис</b><span>События и продажи</span></li><li><b>Хранилище холдинга</b><span>Передача в банк</span></li><li><b>Хранилище банка</b><span>Витрины и отчётность</span></li></ol>
-<div class="twolines"><p><b>Готово</b>Описаны доступы к AppsFlyer, разметка Amplitude и публикация отчётов в Power BI. Банковские витрины построены.</p><p><b>В разработке</b>Витрины базовой отчётности. Далее — одна заявка на доступы, генерация разметки по Figma и выборки по запросу обычным языком.</p></div><details><summary>Как партнёр проверит данные</summary><p>В Amplitude описаны девять шагов от согласования событий до тестирования. Для отчётов банк и партнёр определяют общий ключ клиента, формат таблиц и формулы метрик. Это позволяет выяснить, например, почему отчёты показывают разное число активных покупателей.</p></details></div></section><section class="continuation" id="product"><div class="wrap"><div class="eb">Направление 4 из 5</div><h2>Продуктовый подход <span class="gt">и развитие сервисов</span></h2><p class="lead">Шина Boxo уже встроена в SuperApp. Мини-приложение подключает один SDK и использует банковские функции в своём клиентском сценарии.</p>
-<div class="flow"><span class="chip">Мини-приложение</span><span class="ar">→</span><span class="chip m">Boxo JS SDK</span><span class="ar">→</span><span class="chip">Авторизация и оплата</span></div>
-<div class="twolines"><p><b>Быстрое подключение лояльности</b>В разработке — подключение программы лояльности через шину. Сегодня команда отдельно согласует кешбэк и тестирует начисление с банком.</p><p><b>Freedom Fest</b>Планируем встречи, где команды разбирают запуски и изменения SuperApp. Удачные решения с результатами и контактами авторов пополнят базу знаний.</p></div><details><summary>Как проходит первая интеграция</summary><p>Партнёр подключает авторизацию, платежи и события сервиса. В тестовой среде проверяет оплату и возврат; перед релизом готовит инструкции для контакт-центра. Чек-лист и результаты проверки остаются у команды для следующих запусков.</p></details></div></section><section class="continuation" id="quality"><div class="wrap"><div class="eb">Направление 5 из 5</div><h2>Ревью <span class="gt">и контроль качества</span></h2><p class="lead">Зрелая команда сама проверяет и выпускает изменения в мини-приложении. Команде на сопровождении Product Layer помогает пройти ревью и подготовиться к запуску.</p>
-<ol class="datapath"><li><b>До разработки</b><span>Ревью сценария и дизайна</span></li><li><b>Перед релизом</b><span>Приёмка по чек-листу</span></li><li><b>После релиза</b><span>Метрики и обращения клиентов</span></li></ol><details><summary>Когда подключаются банк и SuperApp</summary><p>Для новых платёжных или персональных данных маршрут предусматривает профильную проверку. Доработку нативной части рассматривает комитет SuperApp. В целевом кабинете видны ответственный, замечание и решение по шагу.</p></details></div></section><section class="continuation" id="timing"><div class="wrap"><div class="eb">Сроки работы</div><h2>Что меняется <span class="gt">с Product Layer</span></h2>
-<table class="times"><thead><tr><th>Задача</th><th>Раньше</th><th>С общими инструментами</th></tr></thead><tbody>
-<tr><th>Заявка на кампанию</th><td>≈ 10 дней</td><td><b>2–3 дня</b><small>Уже сейчас · оценка команды CVM</small></td></tr>
-<tr><th>Интеграция сервиса</th><td>≈ 3 месяца</td><td><b>≈ 1 месяц</b><small>Цель для типового подключения</small></td></tr>
-<tr><th>Типовой экран</th><td>Несколько недель</td><td><b>≈ 2 дня</b><small>Цель после переноса библиотеки в код</small></td></tr>
-<tr><th>Доступы к аналитике</th><td>≈ 1 месяц</td><td><b>Одна заявка</b><small>План · срок выдачи предстоит измерить</small></td></tr></tbody></table><p class="note">Ориентиры по интеграции и дизайну проверим на сопоставимых задачах по датам начала работ, согласования и выпуска.</p></div></section><footer>Freedom SuperApp · Product Layer · 1 декабря 2026</footer>
+<section class="continuation brief-chapter" id="product"><div class="wrap"><div class="eb">Направление 4 из 5</div>
+<h2>Продуктовый подход <span class="gt">и развитие сервисов</span></h2>
+<p class="lead">Шина Boxo уже встроена в SuperApp и открывает банковские функции через один SDK. Продуктовые команды смогут обсуждать запуски в кабинете и обращаться к коллегам, которые уже решили похожую задачу.</p>
+<div class="bx-flow" aria-label="Схема интеграции мини-приложения с SuperApp">
+  <div class="bx-node"><small>У партнёра</small><b>Мини-приложение</b></div>
+  <i aria-hidden="true">→</i>
+  <div class="bx-node bx-sdk"><small>Общая шина</small><b>Boxo JS SDK</b></div>
+  <i aria-hidden="true">→</i>
+  <ul><li>Авторизация</li><li>Оплата</li><li>Обмен событиями</li></ul>
+</div>
+<p class="bx-note"><b>Пример покупки.</b> Партнёр подключает вход и оплату через SDK. В тестовой среде команда проводит покупку и возврат. Кешбэк пока согласуют с Freedom Loyalty и подключают на бэкенде партнёра. Быстрое подключение лояльности через шину — в разработке.</p>
+<div class="fest-program">
+  <div class="fest-intro"><div class="eb">План для сообщества</div><h3>Freedom Fest</h3><p>Регулярные встречи команд, которые развивают продукты в SuperApp. Обсуждение продолжится в кабинете партнёра.</p></div>
+  <ol class="fest-topics">
+    <li><strong>Ретроспектива запуска</strong><span>Авторы покажут клиентский путь и результаты, разберут ошибки и решения, которые помогли пользователям.</span></li>
+    <li><strong>Планы SuperApp</strong><span>Команда расскажет, что меняется в платформе. Партнёры обсудят, как подготовить к этим изменениям свои сервисы.</span></li>
+    <li><strong>Обмен решениями</strong><span>Product Layer опубликует разбор и условия применения. В кабинете коллеги смогут задать вопрос автору и взять решение для своего продукта.</span></li>
+  </ol>
+</div></div></section>
+
+<section class="continuation brief-chapter" id="quality"><div class="wrap"><div class="eb">Направление 5 из 5</div>
+<h2>Ревью <span class="gt">и контроль качества</span></h2>
+<p class="lead">Готовы чек-листы приёмки и правила выпуска. В кабинете анкета определит обязательные проверки для конкретной функции. Команда увидит, кто проверяет материалы, какие замечания остались и когда можно выпускать обновление.</p>
+<h3 class="qr-title">Кто проверяет изменение</h3>
+<dl class="qr-routes">
+  <div><dt>Зрелый партнёр</dt><dd>Проверяет изменения в своём мини-приложении и выпускает их самостоятельно. За консультацией обращается в Product Layer.</dd></div>
+  <div><dt>На сопровождении</dt><dd>Партнёр прикладывает карту экранов и макеты. Продакт и дизайнер Product Layer возвращают замечания в карточку. Перед выпуском команда показывает работающую функцию и результаты приёмки.</dd></div>
+</dl>
+<div class="qr-decision">
+  <h3>Нужна доработка самого SuperApp?</h3>
+  <div class="qr-branches"><p><b>Да</b>Комитет SuperApp определяет приоритет. Для партнёра на сопровождении обязательны архитектурное ревью, проверка безопасности и техаудит.</p><p><b>Только мини-приложение</b>По анкете проверяют, меняются ли персональные данные, платежи, вход или внешний сервис. От этого зависит участие специалистов банка и холдинга.</p></div>
+</div>
+<p class="qr-ai"><strong>Функция с ИИ.</strong> В маршруте сопровождения предусмотрена модель Freedom AI и отдельная проверка безопасности и техаудита холдинга.</p><p class="qr-after"><strong>После релиза</strong> Команда следит за конверсией, сбоями и обращениями в контакт-центр. Product Layer выборочно разбирает проблемные сценарии и даёт рекомендации к следующей версии.</p></div></section>
+
+<section class="continuation" id="timing"><div class="wrap"><p class="eb">Сроки и маршрут</p>
+<h2>От заявки до <span class="gt">релиза в SuperApp</span></h2>
+<p class="lead">Партнёр получает маршрут и комплект документов при подаче заявки. Дизайн и согласования идут параллельно. Пока разработчики подключают SDK, другие команды готовят аналитику, кампанию запуска и контакт-центр.</p>
+<figure class="rr-chart" aria-label="Ориентиры типовой интеграции. Одна треть шкалы соответствует месяцу.">
+  <h3>Типовая интеграция сервиса</h3>
+  <div class="rr-bar-row"><div>Без Product Layer<small>Рабочая оценка</small></div><div class="rr-scale" aria-hidden="true"><i></i></div><strong>≈ 3 месяца</strong></div>
+  <div class="rr-bar-row target"><div>С Product Layer<small>Целевой срок</small></div><div class="rr-scale" aria-hidden="true"><i></i></div><strong>≈ 1 месяц</strong></div>
+</figure>
+<h3>Новый сервис · 4 этапа, 20 шагов</h3>
+<div class="rr-road">
+  <div class="rr-phase"><div class="rr-phase-label"><h4>Заявка</h4><p>Единый комплект документов</p></div><ul class="rr-steps"><li><b>01</b> Партнёр подаёт карту клиентского пути (CJM), метрики, финмодель и состав команды</li><li><b>02</b> Подключение одобряют все члены комитета</li></ul></div>
+  <div class="rr-phase"><div class="rr-phase-label"><h4>Подготовка</h4><p>Два трека до назначения спринта</p></div><div><ul class="rr-steps"><li><b>03</b> Product Layer открывает документацию и дизайн-систему</li></ul>
+    <div class="rr-fork">
+      <div><span class="rr-label">Продукт</span><ul class="rr-steps"><li><b>04</b> Партнёр готовит CJM и дизайн, команда Product Layer проводит ревью</li><li><b>05</b> Руководство Product Layer согласует макеты</li></ul></div>
+      <div><span class="rr-label">Параллельно · согласования</span><ul class="rr-steps"><li><b>06</b> Договоры с банком</li><li><b>07</b> Условия кешбэка</li><li><b>08</b> Архитектура при необходимости</li><li><b>09</b> Сетевой доступ к банковскому контуру</li><li><b>10</b> Проверка безопасности банка и холдинга</li><li><b>11</b> Техаудит холдинга</li></ul></div>
+    </div>
+    <ul class="rr-steps"><li><b>12</b> По готовности обоих треков Product Layer и SuperApp назначают приоритет и спринт</li></ul></div></div>
+  <div class="rr-phase"><div class="rr-phase-label"><h4>Интеграция</h4><p>Четыре работы одновременно</p></div><div class="rr-fork">
+    <div><span class="rr-label">Разработка</span><ul class="rr-steps"><li><b>13</b> Партнёр подключает банковские функции и тестирует Boxo SDK</li></ul></div>
+    <div><span class="rr-label">Параллельно · подготовка запуска</span><ul class="rr-steps"><li><b>14</b> Аналитик готовит витрины, события Amplitude и атрибуцию в AppsFlyer</li><li><b>15</b> Команда CVM подключает календарь и события сервиса</li><li><b>16</b> Менеджер SuperApp организует обучение контакт-центра</li></ul></div>
+  </div></div>
+  <div class="rr-phase"><div class="rr-phase-label"><h4>Запуск</h4><p>От приёмки до общего выпуска</p></div><ul class="rr-steps"><li><b>17</b> Совместный тест входа, оплаты и возврата на iOS и Android</li><li><b>18</b> Демо продукта и плана запуска руководству</li><li><b>19</b> Тест на ограниченной группе</li><li><b>20</b> Решение комитета о выпуске для всех</li></ul></div>
+</div>
+<h3>Сколько занимают отдельные задачи</h3>
+<div class="rr-compare">
+  <article class="rr-little"><h3>Типовой экран</h3><p class="rr-old">Несколько недель →</p><p class="rr-new">≈ 2 дня</p><small>Цель после переноса компонентов в код. Срок конкретной доработки зависит от объёма и изменений в нативной части SuperApp.</small></article>
+  <article class="rr-little"><h3>Доступы к аналитике</h3><p class="rr-old">Около месяца →</p><p class="rr-new">Одна форма</p><small>Сегодня время уходит на отдельные обращения. Срок выдачи через единую форму измерим после запуска.</small></article>
+  <article class="rr-little"><h3>Заявка на кампанию</h3><p class="rr-old">≈ 10 дней →</p><p class="rr-new">2–3 дня</p><small>Оценка команды CVM по заявкам, переведённым в календарь Freedom Profile.</small></article>
+</div></div></section>
+
+</main><footer>Freedom SuperApp · Product Layer · 1 декабря 2026</footer>
 <dialog aria-label="Иллюстрация из библиотеки FR-T"><form method="dialog"><b></b><button>Закрыть</button></form><img alt=""></dialog><script>const block=document.querySelector('.gallery-section'),items=[...block.querySelectorAll('figure')],controls=block.querySelector('.controls'),mq=matchMedia('(max-width:719px)'),dialog=document.querySelector('dialog');
 let current=0;
 function show(i){
@@ -469,8 +890,9 @@ button.className='imageopen';button.type='button';button.setAttribute('aria-labe
 button.onclick=()=>{const target=dialog.querySelector('img');target.src=img.src;target.alt=img.alt;dialog.querySelector('b').textContent=caption;dialog.showModal()};});
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 const links=[...document.querySelectorAll('.nav a')];
-function nav(){let picked=links[0];for(const l of links)if(document.querySelector(l.hash).getBoundingClientRect().top<innerHeight*.35)picked=l;for(const l of links){if(l===picked)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')}}
+function nav(){let picked=links[0];for(const l of links)if(document.querySelector(l.hash).getBoundingClientRect().top<innerHeight*.35)picked=l;for(const l of links){if(l===picked)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')}
+ if(picked!==nav.active){nav.active=picked;const strip=picked.parentElement,link=picked.getBoundingClientRect(),box=strip.getBoundingClientRect();if(link.left<box.left+8||link.right>box.right-8)strip.scrollLeft+=link.left-box.left-(box.width-link.width)/2}}
 addEventListener('scroll',nav,{passive:true});nav();
-let previous=[];addEventListener('beforeprint',()=>{previous=[...document.querySelectorAll('details:not([open])')];previous.forEach(d=>d.open=true)});addEventListener('afterprint',()=>{previous.forEach(d=>d.open=false);show(current)});
+addEventListener('afterprint',()=>show(current));
 </script></body>
 </html>

@@ -366,9 +366,6 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 .launch-change>div+div dt {color:var(--mint)}
 .launch-change dd {margin:0;max-width:53ch;color:var(--muted);font-size:16px;line-height:1.5}
 #tasks {padding-block:clamp(30px,4vw,54px)}
-#tasks .grid {margin-top:18px}
-@media(min-width:850px){.tasks-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.tasks-grid .dir{grid-column:span 2}.tasks-grid .dir:nth-last-child(-n+2){grid-column:span 3}}
-@media(min-width:720px) and (max-width:849px){.tasks-grid .dir:last-child{grid-column:1/-1}}
 #pl~.part {padding-block:clamp(30px,4vw,50px) clamp(22px,3vw,36px)}
 .brief-chapter {background:radial-gradient(ellipse 66% 330px at 7% 0,rgba(11,112,77,.14),transparent 72%),var(--bg);border-top:1px solid var(--line);padding-top:clamp(32px,5vw,61px)!important}
 .brief-chapter.continuation+.continuation .wrap:before{display:none}
@@ -517,10 +514,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 @media print{.qr-ai{font-size:9pt;margin-top:1mm;line-height:1.25}}
 </style>
 <style>
-/* Состав платформы */
-.tasks-grid {padding:0;list-style:none}
-#directions {padding:clamp(28px,4.3vw,54px) 0;background:radial-gradient(65% 98% at 0 100%,rgba(30,124,111,.12),transparent 75%),var(--bg);border-top:1px solid var(--line)}
-
 /* Дизайн-система */
 .ds7{margin-top:32px}.ds7 h3{font-size:clamp(22px,2.9vw,31px);letter-spacing:-.028em;line-height:1.15;margin:26px 0 14px}.ds7-layers,.ds7-stages{list-style:none;display:grid;padding:0;margin:0}.ds7-layers{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:14px;overflow:hidden}.ds7-layers li{background:var(--surf);padding:15px;min-width:0}.ds7-layers li:last-child{background:var(--surf2)}.ds7-layers b,.ds7-stages b{display:block;font-size:15px;color:var(--mint)}.ds7-layers span,.ds7-stages span{display:block;margin-top:5px;font-size:14px;line-height:1.45}.ds7-race{border-block:1px solid var(--line2)}.ds7-race p{display:grid;grid-template-columns:minmax(135px,19%) minmax(0,1fr);gap:16px;padding:13px 0}.ds7-race p+p{border-top:1px solid var(--line);margin:0}.ds7-race p:last-child b{color:var(--mint)}.ds7-stages{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.ds7-stages li{position:relative;border-top:1px solid var(--line2);padding:14px 17px 0 0}.ds7-stages li::before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--mint);top:-4px;left:0}.ds7 .note{margin:16px 0 0}.ds7 .note strong{color:var(--mint)}@media(max-width:719px){.ds7-layers{grid-template-columns:1fr}.ds7-layers li,.ds7-stages li{display:grid;grid-template-columns:108px minmax(0,1fr);align-items:baseline;gap:10px}.ds7-layers li{padding:10px 13px}.ds7-layers span,.ds7-stages span{margin:0}.ds7-stages{grid-template-columns:1fr}.ds7-stages li{padding:9px 0 11px 14px;border-top:0;border-left:1px solid var(--line2)}.ds7-stages li::before{left:-4px;top:16px}.ds7-race p{grid-template-columns:1fr;gap:3px}}@media print{.ds7-layers,.ds7-race,.ds7-stages{break-inside:avoid}.ds7 h3{break-after:avoid}}
 .ds7-race{padding:15px 16px;background:var(--surf);border:1px solid var(--line2);border-radius:14px;display:grid;gap:14px}.ds7-race>div>b{display:block;font-size:13px;margin:0 0 7px;color:var(--muted)}.ds7-race>div:last-child>b{color:var(--mint)}.ds7-lane{display:grid;list-style:none;margin:0;padding:0;gap:2px}.ds7-lane.manual{grid-template-columns:repeat(4,minmax(0,1fr))}.ds7-lane.reuse{width:max(61%,min(100%,340px));grid-template-columns:1fr 1.1fr}.ds7-lane li{margin:0;padding:8px 12px 8px 14px;line-height:1.25;align-content:center;font-size:13px;font-weight:650;position:relative;background:#29373d;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%,7px 50%)}.ds7-lane li:first-child{clip-path:polygon(0 0,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,0 100%);border-radius:5px 0 0 5px}.ds7-lane li:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,7px 50%);border-radius:0 5px 5px 0}.ds7-lane.reuse li{background:linear-gradient(90deg,#0c7b64,#0b5c49);color:#fff}.ds7 .ds7-role{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.5}@media(max-width:600px){.ds7-race{padding:12px}.ds7-lane.manual{grid-template-columns:1.11fr 1.35fr .95fr .84fr}.ds7-lane.reuse{width:92%;grid-template-columns:1fr 1.2fr}.ds7-lane li{font-size:clamp(10px,2.95vw,14px);padding:7px 5px 7px 8px}.ds7-lane.manual li{padding-inline:6px 4px;clip-path:none;border-radius:3px;overflow-wrap:anywhere}}@media print{.ds7-lane li{background:#e1e6e8!important;color:#162526!important}.ds7-lane.reuse li{background:#c3e5db!important}}
@@ -576,9 +569,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 @media(max-width:560px){#product .boxo-check{grid-template-columns:1fr;gap:4px}#product .service-test{grid-template-columns:1fr;gap:10px}.service-test li{padding:3px 0 3px 13px;border:0;border-left:2px solid var(--line2)}.ds7-stages+.note{display:block}.ds7-stages+.note strong{display:block}}
 @media print{
   #pl h1{font-size:24pt}
-  main>#tasks .grid{margin-top:2mm!important}
-  main>#tasks .dir{padding:2mm}
-  main>#tasks .dir h3{font-size:10pt}
   .ds7{margin-top:3mm}.ds-assembly{display:grid;grid-template-columns:.95fr 1.05fr;gap:4mm}.ds7 h3,.ds-assembly h3{font-size:13pt;margin:2.5mm 0 1.5mm}
   .ds-assembly .ds7-layers{grid-template-columns:1fr;gap:.5mm}.ds-assembly .ds7-layers li{padding:.7mm 1.5mm;margin-left:calc(var(--level,0) * 1mm);grid-template-columns:7em minmax(0,1fr);gap:1mm}
   .ds7 .ds7-role,.ds7 .note,.ds-assembly .ds7-layers b,.ds-assembly .ds7-layers span,.ds7-stages span,.ds7-stages b{font-size:9pt;line-height:1.23}
@@ -680,9 +670,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 #pl .platform-effects li {display:flex;align-items:flex-start;gap:9px}
 #pl .platform-effects svg {flex:none;width:30px;height:30px;padding:6px;border-radius:50%;color:var(--mint);background:var(--tint2);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #pl .platform-effects p {margin:0;font-size:15px;line-height:1.43}
-#directions .expertise-links {margin-top:20px}
-#directions .expertise-links li:last-child {grid-column:1/-1}
-#directions .dir {align-items:center;height:100%;line-height:1.25}
 @media screen and (max-width:870px) {
   #pl .platform-effects {grid-template-columns:1fr;gap:10px}
 }
@@ -691,8 +678,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   #pl .platform-type {display:block;margin-top:7px;font-size:.49em}
   #pl .platform-intro .card {padding:16px}
   #pl .platform-task {padding:13px}
-  #directions .expertise-links {gap:8px}
-  #directions .dir {padding:13px 15px}
 }
 @media print {
   #pl .no {font-size:8pt}
@@ -709,10 +694,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   #pl .platform-effects li {gap:1.5mm}
   #pl .platform-effects svg {width:4mm;height:4mm;padding:.5mm}
   #pl .platform-effects p {margin:0;font-size:9pt}
-  #directions #directions-title {font-size:15pt;margin-top:1mm}
-  #directions .expertise-links {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5mm;margin-top:2mm;break-inside:avoid}
-  #directions .dir {gap:2mm;padding:1.6mm 2mm;font-size:9.5pt}
-  #directions .dir .n {width:5mm;height:5mm;border-radius:1mm;font-size:9pt}
 }
 /* Сравнение маршрутов первой интеграции по схеме Айсауле. */
 #asis .pf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
@@ -733,6 +714,70 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 #asis .route-time strong {font-size:clamp(21px,2.2vw,29px);line-height:1.15;color:var(--ink)}
 #asis .tobe .route-time strong {color:var(--mint)}
 #asis .route-time span {font-size:13px;color:var(--muted);margin-top:3px}
+.partner-contacts {
+  --side:31%;
+  --row:42px;
+  --thread:#b69c84;
+  position:relative;
+  margin:16px 0 4px;
+}
+.partner-contacts ul {
+  display:grid;
+  grid-template-columns:var(--side) 1fr var(--side);
+  grid-template-rows:repeat(5,var(--row));
+  grid-auto-flow:column;
+  align-items:center;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.partner-contacts li {
+  grid-column:1;
+  padding:4px;
+  border:1px solid var(--line2);
+  border-radius:8px;
+  background:var(--surf2);
+  color:var(--ink);
+  font-size:13px;
+  line-height:1.17;
+  text-align:center;
+}
+.partner-contacts li:nth-child(n+6) {grid-column:3}
+.partner-contacts svg {
+  position:absolute;
+  top:0;
+  left:var(--side);
+  width:calc(100% - var(--side) - var(--side));
+  height:100%;
+  color:var(--thread);
+  pointer-events:none;
+}
+.partner-contacts .spokes path {vector-effect:non-scaling-stroke}
+.partner-contacts figcaption {
+  position:absolute;
+  z-index:1;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  padding:7px 10px;
+  border:1px solid var(--thread);
+  border-radius:24px;
+  background:var(--surf);
+  color:var(--ink);
+  font-weight:700;
+  font-size:14px;
+  line-height:1.2;
+}
+@media screen and (max-width:380px),screen and (min-width:720px) and (max-width:860px) {
+  .partner-contacts {--row:44px}
+  .partner-contacts li {padding:3px 2px;font-size:12px}
+  .partner-contacts figcaption {padding:6px 5px;font-size:12px}
+}
+@media print {
+  .partner-contacts {--row:7.9mm;--thread:#766755;margin:2mm 0 0}
+  .partner-contacts li {font-size:8pt;line-height:1.05;padding:.7mm .3mm;border-radius:1mm}
+  .partner-contacts figcaption {padding:1mm 1.3mm;font-size:9pt}
+}
 @media screen and (min-width:720px) {
   #asis .pfl {display:flex;flex-direction:column}
   #asis .cap {margin-bottom:18px}
@@ -831,14 +876,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   #asis .pf {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
   #asis .route-time {break-inside:avoid}
   #tasks {break-before:page;padding:2mm 0!important}
-  #tasks .tasks-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5mm;margin-top:2mm}
-  #tasks .tasks-grid>li {grid-column:span 2}
-  #tasks .tasks-grid>li:nth-last-child(-n+2) {grid-column:span 3}
-  #tasks .dir {padding:1.8mm 2mm;gap:1.5mm}
-  #tasks .dir .n {width:5mm;height:5mm;font-size:9pt}
-  #tasks .dir h3 {font-size:10pt}
-  #tasks .dir p {font-size:9pt;line-height:1.28}
-  #directions {padding:2mm 0!important}
   #product {break-before:auto!important;break-inside:avoid}
 }
 #tasks .tasks-lead {max-width:76ch;margin:10px 0 0;color:var(--muted);font-size:16px;line-height:1.45}
@@ -922,9 +959,6 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   .calendar-update {margin-block:4mm}
   .cv7 .maya-route {margin-top:3mm}
   .cv7 .cvm-plans {margin-top:4mm}
-  #directions .expertise-links .dir {min-height:0;padding:1mm 2mm}
-  #directions .expertise-links {gap:.8mm}
-  #tasks .tasks-grid .dir {padding:1mm 1.5mm;gap:1mm}
   #product .product-details .card {padding:1.7mm}
   #product .product-details .func {padding:1.5mm}
   #product .product-details .grid,#product .funcs3 {gap:1.2mm}
@@ -1069,6 +1103,86 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   .analytics-funnel li {font-size:8.5pt;gap:.3mm 1mm;margin-top:.5mm}
   .analytics-funnel li i {height:1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Этапы пути и участие направлений */
+.journey-and-expertise {
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  align-items:start;gap:clamp(24px,4vw,54px);margin-top:26px
+}
+.partner-journey {--step:34px;--step-gap:20px}
+.partner-journey li {position:relative;display:grid;grid-template-columns:var(--step) minmax(0,1fr);gap:14px}
+.partner-journey li+li {margin-top:var(--step-gap)}
+.journey-number {
+  display:grid;place-items:center;width:var(--step);height:var(--step);border-radius:50%;
+  background:var(--tint);border:1px solid rgba(96,228,190,.46);color:var(--mint);font-weight:750;font-variant-numeric:tabular-nums
+}
+.partner-journey li:first-child .journey-number {background:var(--grad);color:#08271e;border:0}
+.partner-journey li:not(:last-child)::before,.partner-journey li:not(:last-child)::after {content:"";position:absolute;left:calc(var(--step) / 2)}
+.partner-journey li:not(:last-child)::before {top:calc(var(--step) + 3px);bottom:calc(6px - var(--step-gap));border-left:1px solid #568a79}
+.partner-journey li:not(:last-child)::after {
+  bottom:calc(5px - var(--step-gap));width:5px;height:5px;
+  border:solid #78b19e;border-width:0 1px 1px 0;transform:translateX(-2px) rotate(45deg)
+}
+.partner-journey h3 {font-size:clamp(17px,1.7vw,20px);line-height:1.2;margin:3px 0 4px}
+.partner-journey p {color:var(--muted);font-size:15px;line-height:1.4}
+#directions.journey-expertise {
+  padding:clamp(19px,2.3vw,30px);border:1px solid var(--line2);border-radius:22px;
+  background:radial-gradient(ellipse at top right,rgba(62,154,119,.16),transparent 63%),var(--surf)
+}
+.journey-expertise #directions-title {font-size:clamp(23px,2.4vw,30px);letter-spacing:-.035em;line-height:1.1}
+.journey-expertise>p {color:var(--muted);font-size:14px;line-height:1.4;margin:8px 0 16px;max-width:54ch}
+.expertise-routes li {border-top:1px solid var(--line2)}
+.expertise-routes a {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:12px 0;color:var(--ink);text-decoration:none
+}
+.expertise-routes li:last-child a {padding-bottom:0}
+.expertise-role strong {font-size:15.5px;line-height:1.25}
+.expertise-role small {display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--muted)}
+.expertise-role strong::after {
+  content:"";display:inline-block;width:5px;height:5px;border:solid var(--mint);border-width:0 1.5px 1.5px 0;
+  transform:rotate(-45deg);margin:0 1px .16em 5px
+}
+.expertise-routes a:is(:hover,:focus-visible) strong {color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.stage-strip {--stop:21px;display:grid;grid-template-columns:repeat(5,var(--stop));align-items:center;justify-items:center;position:relative}
+.stage-strip::before {content:"";position:absolute;inset:50% calc(var(--stop)/2) auto;border-top:1px solid #526d67}
+.stage-strip>* {position:relative;display:grid;place-items:center;border-radius:50%}
+.stage-strip b {width:18px;height:18px;background:#a2e6ce;color:#0b3429;font-size:11.5px;line-height:1}
+.stage-strip i {width:5px;height:5px;background:#70837e}
+@media screen and (max-width:799px) {
+  .journey-and-expertise {grid-template-columns:1fr;gap:25px}
+  .partner-journey {--step-gap:15px}
+}
+@media screen and (max-width:479px) {
+  .journey-and-expertise {margin-top:20px}
+  .partner-journey li {gap:11px}
+  #directions.journey-expertise {padding:17px;border-radius:17px}
+  .expertise-routes a {gap:8px}
+  .stage-strip {--stop:17px}
+  .stage-strip b {width:15px;height:15px;font-size:10px}
+}
+@media screen and (max-width:374px) {
+  .expertise-routes a {grid-template-columns:1fr;gap:6px}
+  .stage-strip {justify-self:start;--stop:21px}
+}
+@media print {
+  .journey-and-expertise {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5mm;margin-top:2mm;break-inside:avoid}
+  .partner-journey {--step:5.5mm;--step-gap:2mm}
+  .partner-journey li {gap:2mm}
+  .journey-number,.partner-journey li:first-child .journey-number {background:#e5f3ed;border:1px solid #85ae9d;color:#1c5740;font-size:9pt}
+  .partner-journey h3 {margin:.4mm 0 .5mm;font-size:10pt}
+  .partner-journey p,.journey-expertise>p,.expertise-role small {font-size:8.5pt;line-height:1.24}
+  #tasks #directions.journey-expertise {padding:2.5mm!important;background:#f4f8f6;border-color:#b8cbc1;border-radius:2mm}
+  #directions.journey-expertise #directions-title {font-size:13pt;margin:0}
+  .journey-expertise>p {margin:1mm 0 1.5mm}
+  .expertise-routes a {padding:1.5mm 0;gap:2mm;line-height:1.2}
+  .expertise-role strong {font-size:9pt}
+  .expertise-role small {margin-top:.5mm}
+  .expertise-role strong::after {display:none}
+  .expertise-routes li {border-color:#c7d6cf}
+  .stage-strip {--stop:4mm}
+  .stage-strip b {width:3.5mm;height:3.5mm;font-size:7pt;background:#d5eee2;color:#143629}
+  .stage-strip i {width:1mm;height:1mm}
+}
 </style></head>
 <body>
 
@@ -1100,20 +1214,45 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 
 <section id="asis" aria-labelledby="asis-title"><div class="wrap">
   <div class="eb">Как было и как будет</div>
-  <h2 id="asis-title">Как изменится первый запуск сервиса в SuperApp</h2>
+  <h2 id="asis-title">Оптимизация процессов с Product Layer</h2>
   <div class="pf">
     <article class="pfl">
       <h3>Сейчас</h3>
-      <ol class="nodes" aria-label="Действующий маршрут нового партнёра">
-        <li><span>Партнёр</span></li>
-        <li><span>Команда SuperApp</span></li>
-        <li><span>Одобрение комитета</span></li>
-        <li><span>Согласования с подразделениями</span></li>
-        <li><span>Разработка и тест</span></li>
-        <li><span>Решение комитета о выпуске</span></li>
-        <li><span>Запуск в SuperApp</span></li>
-      </ol>
-      <p class="cap">Команда SuperApp сопровождает заявку. Партнёр отдельно собирает требования и материалы у профильных команд и согласует с ними сроки.</p>
+      <figure class="partner-contacts">
+        <figcaption>Партнёр</figcaption>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="contact-arrow" viewBox="0 0 6 6" markerUnits="userSpaceOnUse" markerWidth="4" markerHeight="3" refX="5" refY="3" orient="auto">
+              <path d="M0 0L6 3L0 6Z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g class="spokes" fill="none" stroke="currentColor" stroke-width="1.1" marker-end="url(#contact-arrow)">
+            <path d="M50 50C34 50 30 10 6 10H2"/>
+            <path d="M50 50C34 50 28 30 6 30H2"/>
+            <path d="M50 50H2"/>
+            <path d="M50 50C34 50 28 70 6 70H2"/>
+            <path d="M50 50C34 50 30 90 6 90H2"/>
+            <path d="M50 50C66 50 70 10 94 10H98"/>
+            <path d="M50 50C66 50 72 30 94 30H98"/>
+            <path d="M50 50H98"/>
+            <path d="M50 50C66 50 72 70 94 70H98"/>
+            <path d="M50 50C66 50 70 90 94 90H98"/>
+          </g>
+        </svg>
+        <ul aria-label="Параллельные обращения партнёра">
+          <li>Дизайн</li>
+          <li>Контент</li>
+          <li>CVM</li>
+          <li>Юристы</li>
+          <li>ДИБ</li>
+          <li>Техаудит</li>
+          <li>Доступы</li>
+          <li>Интеграции</li>
+          <li>Аналитика</li>
+          <li>Бэклог команды SuperApp</li>
+        </ul>
+      </figure>
+      <p class="cap">Партнёр обращается к профильным подразделениям через команду SuperApp и параллельно согласует с каждым из них требования и сроки.</p>
       <p class="route-time"><strong>2–3 месяца</strong><span>Оценка Айсауле для типовой интеграции</span></p>
     </article>
     <article class="pfl tobe">
@@ -1130,28 +1269,44 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 </div></section>
 
 <section id="tasks" aria-labelledby="tasks-title"><div class="wrap">
-  <div class="eb">Задачи платформы</div>
+  <div class="eb">Путь партнёра</div>
   <h2 id="tasks-title">Партнёр сам ведёт весь цикл в Product Layer</h2>
-  <p class="tasks-lead">Прототип кабинета готов, платформа в разработке. Она объединит действующие инструменты и автоматизирует подготовку проверок и запросов на доступ.</p>
-  <ol class="grid g2 tasks-grid">
-    <li class="card dir hl"><div class="n" aria-hidden="true">1</div><div><h3>Собрать экран</h3><p>В Figma уже есть компоненты и шаблоны SuperApp. Их версии в коде пока в разработке.</p></div></li>
-    <li class="card dir"><div class="n" aria-hidden="true">2</div><div><h3>Подготовить релиз</h3><p>Кабинет составит чек-лист по анкете. Партнёр приложит результаты тестов, материалы для контакт-центра и документы для техаудита.</p></div></li>
-    <li class="card dir"><div class="n" aria-hidden="true">3</div><div><h3>Подключить сервис</h3><p>Подключить вход и оплату через Boxo SDK, провести тестовый заказ. Обновления мини-приложения можно выпускать отдельно от нативных релизов SuperApp.</p></div></li>
-    <li class="card dir"><div class="n" aria-hidden="true">4</div><div><h3>Запустить CVM-кампании</h3><p>Выбрать аудиторию и канал, подготовить сообщение и согласовать дату в календаре. В назначенный день система запустит рассылку.</p></div></li>
-    <li class="card dir"><div class="n" aria-hidden="true">5</div><div><h3>Измерить результаты</h3><p>В прототипе партнёр запрашивает доступ к аналитике одной формой. В отчёте видит продажи, конверсию и каналы привлечения.</p></div></li>
-  </ol>
-</div></section>
-
-<section id="directions" aria-labelledby="directions-title"><div class="wrap">
-  <div class="eb">Направления</div>
-  <h2 id="directions-title">5 направлений экспертизы</h2>
-  <ol class="grid g2 expertise-links" aria-label="Перейти к направлению">
-    <li><a class="card dir" href="#product"><span class="n" aria-hidden="true">1</span><strong>Продуктовый подход и развитие сервиса</strong></a></li>
-    <li><a class="card dir" href="#ds"><span class="n" aria-hidden="true">2</span><strong>Дизайн-система</strong></a></li>
-    <li><a class="card dir" href="#cvm"><span class="n" aria-hidden="true">3</span><strong>CVM и персонализация</strong></a></li>
-    <li><a class="card dir" href="#analytics"><span class="n" aria-hidden="true">4</span><strong>Продуктовая аналитика</strong></a></li>
-    <li><a class="card dir" href="#community"><span class="n" aria-hidden="true">5</span><strong>Продуктовое сообщество</strong></a></li>
-  </ol>
+  <p class="tasks-lead">Прототип кабинета готов. Платформа в разработке.</p>
+  <div class="journey-and-expertise">
+    <ol class="partner-journey" aria-label="Этапы работы партнёра">
+      <li><span class="journey-number" aria-hidden="true">1</span><div><h3>Сбор CJM и дизайна</h3><p>Партнёр описывает путь клиента и собирает экраны из компонентов SuperApp.</p></div></li>
+      <li><span class="journey-number" aria-hidden="true">2</span><div><h3>Разработка</h3><p>Команда реализует сценарий в мини-приложении и проверяет его в тестовой среде.</p></div></li>
+      <li><span class="journey-number" aria-hidden="true">3</span><div><h3>Подключение и запуск</h3><p>Партнёр подключает вход и оплату через Boxo и после согласования выпускает сервис.</p></div></li>
+      <li><span class="journey-number" aria-hidden="true">4</span><div><h3>Запуск CVM-кампаний</h3><p>Партнёр выбирает аудиторию, канал и дату рассылки в общем календаре.</p></div></li>
+      <li><span class="journey-number" aria-hidden="true">5</span><div><h3>Анализ результатов</h3><p>По воронке и продажам партнёр видит, где клиенты прерывают покупку и что стоит улучшить.</p></div></li>
+    </ol>
+    <nav id="directions" class="journey-expertise" aria-labelledby="directions-title">
+      <h3 id="directions-title">5 направлений экспертизы</h3>
+      <p>Цифры показывают, на каких этапах партнёр использует инструменты и опыт каждого направления.</p>
+      <ul class="expertise-routes">
+        <li><a href="#product">
+          <span class="expertise-role"><strong>Продуктовый подход и развитие сервиса</strong><small>Ревью CJM, интеграция и готовность к выпуску</small></span>
+          <span class="stage-strip" role="img" aria-label="Этапы 1, 2 и 3"><b>1</b><b>2</b><b>3</b><i></i><i></i></span>
+        </a></li>
+        <li><a href="#ds">
+          <span class="expertise-role"><strong>Дизайн-система</strong><small>Компоненты Figma и спецификации для разработки</small></span>
+          <span class="stage-strip" role="img" aria-label="Этапы 1 и 2"><b>1</b><b>2</b><i></i><i></i><i></i></span>
+        </a></li>
+        <li><a href="#cvm">
+          <span class="expertise-role"><strong>CVM и персонализация</strong><small>Выбор сегмента, рассылка и оценка её эффекта</small></span>
+          <span class="stage-strip" role="img" aria-label="Этапы 4 и 5"><i></i><i></i><i></i><b>4</b><b>5</b></span>
+        </a></li>
+        <li><a href="#analytics">
+          <span class="expertise-role"><strong>Продуктовая аналитика</strong><small>События до релиза, воронка и продажи после запуска</small></span>
+          <span class="stage-strip" role="img" aria-label="Этапы 2, 3 и 5"><i></i><b>2</b><b>3</b><i></i><b>5</b></span>
+        </a></li>
+        <li><a href="#community">
+          <span class="expertise-role"><strong>Продуктовое сообщество</strong><small>Опыт других команд и разборы кейсов на Product Fest</small></span>
+          <span class="stage-strip" role="img" aria-label="На всех пяти этапах"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></span>
+        </a></li>
+      </ul>
+    </nav>
+  </div>
 </div></section>
 
 <section class="continuation brief-chapter" id="product" aria-labelledby="product-title">

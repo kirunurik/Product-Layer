@@ -670,6 +670,8 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 #product #product-title span {display:block}
 #product .product-details {padding-block:clamp(20px,3vw,32px) clamp(30px,4vw,50px)}
 #product .product-details .grid {margin:0}
+#product .product-details>h3 {margin:0 0 12px;font-size:clamp(21px,2.3vw,28px)}
+#product .product-details>.wide {margin-top:12px}
 #product .ticks {margin-top:4px}
 #product .wide {grid-column:1/-1}
 #product .wide .kicker {margin-bottom:4px}
@@ -695,6 +697,8 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   #product #product-title {margin-top:1mm}
   #product #product-title span {display:inline}
   #product .product-details {padding-block:2mm}
+  #product .product-details>h3 {font-size:13pt;margin-bottom:1.5mm}
+  #product .product-details>.wide {margin-top:1.5mm}
   #product .product-details .grid {grid-template-columns:1fr 1fr;gap:2mm}
   #product .product-details .card {padding:2.5mm;break-inside:avoid}
   #product .wide .kicker {font-size:8pt;margin-bottom:1mm}
@@ -741,7 +745,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   #tasks {break-before:page;padding:2mm 0!important}
   #product {break-before:auto!important;break-inside:avoid}
 }
-#tasks .tasks-lead {max-width:76ch;margin:10px 0 0;color:var(--muted);font-size:16px;line-height:1.45}
 @media screen {
   #asis {padding-bottom:clamp(10px,1.8vw,24px)}
   #tasks {padding-top:clamp(20px,3vw,38px)}
@@ -750,7 +753,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 @media print {
   #asis .pf {grid-template-columns:repeat(2,minmax(0,1fr))}
   #tasks {break-before:auto}
-  #tasks .tasks-lead {font-size:9pt;line-height:1.3;margin-top:1mm}
 }
 
 .image-viewport {max-width:88vw;max-height:76dvh;overflow:auto}
@@ -881,85 +883,34 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   .query-total {padding-top:1.2mm;margin-top:1mm}.query-total strong {font-size:19pt}
   .query-total span {margin:0 0 .7mm}
 }
-/* Этапы пути и участие направлений */
-.journey-and-expertise {
-  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  align-items:start;gap:clamp(24px,4vw,54px);margin-top:26px
+/* Оглавление направлений экспертизы */
+#tasks {background:linear-gradient(150deg,#14272b 0%,#101a20 64%)}
+#directions-title {margin:0 0 clamp(15px,2vw,24px);line-height:1.12}
+.expertise-links {list-style:none;margin:0;padding:0}
+.expertise-links li {border-top:1px solid var(--line2)}
+.expertise-links a {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:clamp(12px,1.6vw,20px);padding:clamp(14px,1.8vw,23px) 2px;color:var(--ink);text-decoration:none
 }
-.partner-journey {--step:34px;--step-gap:20px}
-.partner-journey li {position:relative;display:grid;grid-template-columns:var(--step) minmax(0,1fr);gap:14px}
-.partner-journey li+li {margin-top:var(--step-gap)}
-.journey-number {
-  display:grid;place-items:center;width:var(--step);height:var(--step);border-radius:50%;
-  background:var(--tint);border:1px solid rgba(96,228,190,.46);color:var(--mint);font-weight:750;font-variant-numeric:tabular-nums
+.expertise-number {
+  display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:var(--tint2);color:var(--mint);font-weight:750;font-variant-numeric:tabular-nums
 }
-.partner-journey li:first-child .journey-number {background:var(--grad);color:#08271e;border:0}
-.partner-journey li:not(:last-child)::before,.partner-journey li:not(:last-child)::after {content:"";position:absolute;left:calc(var(--step) / 2)}
-.partner-journey li:not(:last-child)::before {top:calc(var(--step) + 3px);bottom:calc(6px - var(--step-gap));border-left:1px solid #568a79}
-.partner-journey li:not(:last-child)::after {
-  bottom:calc(5px - var(--step-gap));width:5px;height:5px;
-  border:solid #78b19e;border-width:0 1px 1px 0;transform:translateX(-2px) rotate(45deg)
+.expertise-role strong {display:block;font-size:clamp(17px,1.8vw,21px);line-height:1.25}
+.expertise-role small {display:block;margin-top:4px;color:var(--muted);font-size:clamp(14px,1.4vw,16px);line-height:1.4}
+.expertise-links a::after {
+  content:"";width:8px;height:8px;margin-right:4px;border:solid var(--mint);border-width:2px 2px 0 0;transform:rotate(45deg)
 }
-.partner-journey h3 {font-size:clamp(17px,1.7vw,20px);line-height:1.2;margin:3px 0 4px}
-.partner-journey p {color:var(--muted);font-size:15px;line-height:1.4}
-#directions.journey-expertise {
-  padding:clamp(19px,2.3vw,30px);border:1px solid var(--line2);border-radius:22px;
-  background:radial-gradient(ellipse at top right,rgba(62,154,119,.16),transparent 63%),var(--surf)
-}
-.journey-expertise #directions-title {font-size:clamp(23px,2.4vw,30px);letter-spacing:-.035em;line-height:1.1}
-.journey-expertise>p {color:var(--muted);font-size:14px;line-height:1.4;margin:8px 0 16px;max-width:54ch}
-.expertise-routes li {border-top:1px solid var(--line2)}
-.expertise-routes a {
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
-  padding:12px 0;color:var(--ink);text-decoration:none
-}
-.expertise-routes li:last-child a {padding-bottom:0}
-.expertise-role strong {font-size:15.5px;line-height:1.25}
-.expertise-role small {display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--muted)}
-.expertise-role strong::after {
-  content:"";display:inline-block;width:5px;height:5px;border:solid var(--mint);border-width:0 1.5px 1.5px 0;
-  transform:rotate(-45deg);margin:0 1px .16em 5px
-}
-.expertise-routes a:is(:hover,:focus-visible) strong {color:var(--mint);text-decoration:underline;text-underline-offset:3px}
-.stage-strip {--stop:21px;display:grid;grid-template-columns:repeat(5,var(--stop));align-items:center;justify-items:center;position:relative}
-.stage-strip::before {content:"";position:absolute;inset:50% calc(var(--stop)/2) auto;border-top:1px solid #526d67}
-.stage-strip>* {position:relative;display:grid;place-items:center;border-radius:50%}
-.stage-strip b {width:18px;height:18px;background:#a2e6ce;color:#0b3429;font-size:11.5px;line-height:1}
-.stage-strip i {width:5px;height:5px;background:#70837e}
-@media screen and (max-width:799px) {
-  .journey-and-expertise {grid-template-columns:1fr;gap:25px}
-  .partner-journey {--step-gap:15px}
-}
-@media screen and (max-width:479px) {
-  .journey-and-expertise {margin-top:20px}
-  .partner-journey li {gap:11px}
-  #directions.journey-expertise {padding:17px;border-radius:17px}
-  .expertise-routes a {gap:8px}
-  .stage-strip {--stop:17px}
-  .stage-strip b {width:15px;height:15px;font-size:10px}
-}
-@media screen and (max-width:374px) {
-  .expertise-routes a {grid-template-columns:1fr;gap:6px}
-  .stage-strip {justify-self:start;--stop:21px}
-}
+.expertise-links a:is(:hover,:focus-visible) strong {color:var(--mint);text-decoration:underline;text-underline-offset:3px}
 @media print {
-  .journey-and-expertise {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5mm;margin-top:2mm;break-inside:avoid}
-  .partner-journey {--step:5.5mm;--step-gap:2mm}
-  .partner-journey li {gap:2mm}
-  .journey-number,.partner-journey li:first-child .journey-number {background:#e5f3ed;border:1px solid #85ae9d;color:#1c5740;font-size:9pt}
-  .partner-journey h3 {margin:.4mm 0 .5mm;font-size:10pt}
-  .partner-journey p,.journey-expertise>p,.expertise-role small {font-size:8.5pt;line-height:1.24}
-  #tasks #directions.journey-expertise {padding:2.5mm!important;background:#f4f8f6;border-color:#b8cbc1;border-radius:2mm}
-  #directions.journey-expertise #directions-title {font-size:13pt;margin:0}
-  .journey-expertise>p {margin:1mm 0 1.5mm}
-  .expertise-routes a {padding:1.5mm 0;gap:2mm;line-height:1.2}
-  .expertise-role strong {font-size:9pt}
-  .expertise-role small {margin-top:.5mm}
-  .expertise-role strong::after {display:none}
-  .expertise-routes li {border-color:#c7d6cf}
-  .stage-strip {--stop:4mm}
-  .stage-strip b {width:3.5mm;height:3.5mm;font-size:7pt;background:#d5eee2;color:#143629}
-  .stage-strip i {width:1mm;height:1mm}
+  #tasks {background:transparent}
+  #directions {break-inside:avoid}
+  #directions-title {font-size:16pt;margin-bottom:2mm}
+  .expertise-links a {padding:2mm 0;gap:2.5mm}
+  .expertise-number {width:6mm;height:6mm;font-size:10pt;border-radius:1.5mm;background:#e4f1ea;color:#1c5740}
+  .expertise-role strong {font-size:10pt}
+  .expertise-role small {font-size:9pt;margin-top:.5mm;line-height:1.2}
+  .expertise-links a::after {display:none}
 }
 
 /* Три цели дизайн-системы в редакции Никиты лежат на одном уровне. */
@@ -1059,6 +1010,27 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 }
 @media screen and (max-width:480px) {
   #cvm .mc-c3 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen {
+  #cvm .mc-was {align-self:start;padding:clamp(14px,2vw,21px)}
+  #cvm .mc-was p {font-size:15px;line-height:1.45;margin:10px 0}
+  #cvm .mc-mess {
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    align-items:start;gap:7px 10px;height:auto;max-width:660px;margin:0 auto
+  }
+  #cvm .mc-node {
+    position:static;z-index:1;justify-self:start;max-width:100%;padding:5px 9px;
+    border-radius:9px;font-size:13px;line-height:1.25;white-space:normal
+  }
+  #cvm .mc-node small {font-size:12px}
+  #cvm .mc-node[data-n="1"] {grid-area:1/1}
+  #cvm .mc-node[data-n="2"] {grid-area:1/2;justify-self:end;margin-top:14px}
+  #cvm .mc-node[data-n="3"] {grid-area:2/1;justify-self:center;margin-top:11px}
+  #cvm .mc-node[data-n="6"] {grid-area:2/2}
+  #cvm .mc-node[data-n="4"] {grid-area:3/2;justify-self:end}
+  #cvm .mc-node[data-n="5"] {grid-area:3/1;margin-top:14px}
+  #cvm .mc-node[data-n="7"] {grid-area:4/2;justify-self:center}
+  #cvm .mc-node.mc-go {grid-area:4/1;justify-self:end;margin-top:13px;padding:7px 13px}
 }
 @media print {
   #cvm {
@@ -1263,45 +1235,17 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   </div>
 </div></section>
 
-<section id="tasks" aria-labelledby="tasks-title"><div class="wrap">
-  <div class="eb">Путь партнёра</div>
-  <h2 id="tasks-title">Партнёр сам ведёт весь цикл в Product Layer</h2>
-  <p class="tasks-lead">Прототип кабинета готов. Платформа в разработке.</p>
-  <div class="journey-and-expertise">
-    <ol class="partner-journey" aria-label="Этапы работы партнёра">
-      <li><span class="journey-number" aria-hidden="true">1</span><div><h3>Сбор CJM и дизайна</h3><p>Партнёр описывает путь клиента и собирает экраны из компонентов SuperApp.</p></div></li>
-      <li><span class="journey-number" aria-hidden="true">2</span><div><h3>Разработка</h3><p>Команда реализует сценарий в мини-приложении и проверяет его в тестовой среде.</p></div></li>
-      <li><span class="journey-number" aria-hidden="true">3</span><div><h3>Подключение и запуск</h3><p>Партнёр подключает вход и оплату через Boxo и после согласования выпускает сервис.</p></div></li>
-      <li><span class="journey-number" aria-hidden="true">4</span><div><h3>Запуск CVM-кампаний</h3><p>Партнёр выбирает аудиторию, канал и дату рассылки в общем календаре.</p></div></li>
-      <li><span class="journey-number" aria-hidden="true">5</span><div><h3>Анализ результатов</h3><p>По воронке и продажам партнёр видит, где клиенты прерывают покупку и что стоит улучшить.</p></div></li>
+<section id="tasks"><div class="wrap">
+  <nav id="directions" aria-labelledby="directions-title">
+    <h2 id="directions-title">5 направлений экспертизы</h2>
+    <ol class="expertise-links">
+      <li><a href="#product"><span class="expertise-number" aria-hidden="true">1</span><span class="expertise-role"><strong>Продуктовый подход и развитие сервиса</strong><small>Ревью CJM, интеграция и готовность к выпуску</small></span></a></li>
+      <li><a href="#ds"><span class="expertise-number" aria-hidden="true">2</span><span class="expertise-role"><strong>Дизайн-система</strong><small>Компоненты Figma и спецификации для разработки</small></span></a></li>
+      <li><a href="#cvm"><span class="expertise-number" aria-hidden="true">3</span><span class="expertise-role"><strong>CVM и персонализация</strong><small>Выбор сегмента, рассылка и оценка её эффекта</small></span></a></li>
+      <li><a href="#analytics"><span class="expertise-number" aria-hidden="true">4</span><span class="expertise-role"><strong>Продуктовая аналитика</strong><small>События до релиза, воронка и продажи после запуска</small></span></a></li>
+      <li><a href="#community"><span class="expertise-number" aria-hidden="true">5</span><span class="expertise-role"><strong>Продуктовое сообщество</strong><small>Опыт других команд и разборы кейсов на Product Fest</small></span></a></li>
     </ol>
-    <nav id="directions" class="journey-expertise" aria-labelledby="directions-title">
-      <h3 id="directions-title">5 направлений экспертизы</h3>
-      <p>Цифры показывают, на каких этапах партнёр использует инструменты и опыт каждого направления.</p>
-      <ul class="expertise-routes">
-        <li><a href="#product">
-          <span class="expertise-role"><strong>Продуктовый подход и развитие сервиса</strong><small>Ревью CJM, интеграция и готовность к выпуску</small></span>
-          <span class="stage-strip" role="img" aria-label="Этапы 1, 2 и 3"><b>1</b><b>2</b><b>3</b><i></i><i></i></span>
-        </a></li>
-        <li><a href="#ds">
-          <span class="expertise-role"><strong>Дизайн-система</strong><small>Компоненты Figma и спецификации для разработки</small></span>
-          <span class="stage-strip" role="img" aria-label="Этапы 1 и 2"><b>1</b><b>2</b><i></i><i></i><i></i></span>
-        </a></li>
-        <li><a href="#cvm">
-          <span class="expertise-role"><strong>CVM и персонализация</strong><small>Выбор сегмента, рассылка и оценка её эффекта</small></span>
-          <span class="stage-strip" role="img" aria-label="Этапы 4 и 5"><i></i><i></i><i></i><b>4</b><b>5</b></span>
-        </a></li>
-        <li><a href="#analytics">
-          <span class="expertise-role"><strong>Продуктовая аналитика</strong><small>События до релиза, воронка и продажи после запуска</small></span>
-          <span class="stage-strip" role="img" aria-label="Этапы 2, 3 и 5"><i></i><b>2</b><b>3</b><i></i><b>5</b></span>
-        </a></li>
-        <li><a href="#community">
-          <span class="expertise-role"><strong>Продуктовое сообщество</strong><small>Опыт других команд и разборы кейсов на Product Fest</small></span>
-          <span class="stage-strip" role="img" aria-label="На всех пяти этапах"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></span>
-        </a></li>
-      </ul>
-    </nav>
-  </div>
+  </nav>
 </div></section>
 
 <section class="continuation brief-chapter" id="product" aria-labelledby="product-title">
@@ -1312,7 +1256,8 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 </div></header>
 
 <div class="wrap product-details">
-  <div class="grid g2">
+  <h3 id="product-done-title">Что сделано</h3>
+  <div class="grid g2" role="group" aria-labelledby="product-done-title">
     <div class="card dir"><div class="n">1</div><div><ul class="ticks">
       <li>Собрали документацию, методологию и контакты профильных команд по всем направлениям</li>
       <li>Описали маршруты и бизнес-процессы работы с партнёрами, подготовили пошаговые гайды и чек-листы</li>
@@ -1320,7 +1265,8 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
     <div class="card dir"><div class="n">2</div><div><ul class="ticks">
       <li>Банковские методы собраны в один SDK, SDK подключён к банку, интеграция идёт через шину Boxo. Обновления внутри мини-приложения можно выпускать независимо от нативных релизов SuperApp.</li>
     </ul></div></div>
-    <div class="card wide"><div class="dir"><div class="n">3</div><div><div class="kicker">Интеграции внутри лейера</div><h3>Системы, к которым подключается партнёр</h3></div></div>
+  </div>
+  <div class="card wide"><div class="dir"><div class="n">3</div><div><div class="kicker">Интеграции внутри лейера</div><h3>Системы, к которым подключается партнёр</h3></div></div>
       <div class="funcs3">
         <div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Шина SuperApp (Boxo)</h4><p>Авторизация, платежи и Custom Events через JS SDK. Для push-уведомлений нужен доступ к контуру банка.</p></div>
         <div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Аналитика</h4><p>DWH Банка, Amplitude по таксономии SuperApp, AppsFlyer для мини-аппов</p></div>
@@ -1329,7 +1275,6 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
         <div class="func"><h4>Безопасность</h4><p>ДИБ банка и техаудит холдинга, сетевое подключение (туннель)</p></div>
         <div class="func"><h4>Поддержка</h4><p>Обучение колл-центра банка, согласование передачи обращений между CRM-системами.</p></div>
       </div>
-    </div>
   </div>
 </div></section>
 

@@ -377,11 +377,7 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 #ds .chaptertitle span,#cvm .chaptertitle span{display:inline}
 #cvm .chaptertitle span+span::before{content:' '}
 #ds .part .psub,#cvm .part .psub {max-width:none}
-#analytics .measure-map,.cv-work .cv-result {background:radial-gradient(135% 115% at 115% -20%,#193b36,transparent 67%),var(--surf)}
-#analytics .measure-case .pair>div+div{border-left:1px solid var(--line2);padding-left:13px}
-#analytics .measure-route {list-style:none}
-#analytics .measure-next h3,#analytics .measure-story h3{font-size:clamp(19px,2.05vw,24px)}
-#analytics .measure-copy strong,#analytics .measure-next p strong{font-weight:680}
+.cv-work .cv-result{background:radial-gradient(135% 115% at 115% -20%,#193b36,transparent 67%),var(--surf)}
 #ds+.gallery-section {padding-bottom:clamp(30px,4vw,54px)}
 .ds-weave .lead {font-size:16px;max-width:75ch}
 .ds-milestones>div{padding-block:13px}
@@ -410,13 +406,8 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
   #analytics,#ds,#cvm,#product,#quality{break-before:page}
   .continuation{break-inside:auto}
   .brief-chapter .wrap>h2,#ds .chaptertitle,#cvm .chaptertitle{font-size:24pt}
-  #analytics .measure-story{grid-template-columns:1.2fr 1fr;gap:4mm;margin:3mm 0}
-  #analytics .measure-story h3,#analytics .measure-next h3,.ds-weave h3,.cv-work h3,.qr-decision h3{font-size:13pt}
-  #analytics .measure-copy{font-size:10pt}#analytics .measure-copy p,#analytics .measure-next p{margin-top:1mm}
-  #analytics .measure-copy article+article{margin-top:3mm}#analytics .measure-map,.cv-work .cv-result{background:#f1f6f2;padding:3mm}
-  #analytics .measure-route li{padding-bottom:1mm}#analytics .measure-case{margin-top:2mm;padding-top:2mm}
-  #analytics .measure-route span,#analytics .measure-case p,#analytics .measure-case .pair span{font-size:9pt}
-  #analytics .measure-next{gap:4mm;padding-top:3mm}
+  .ds-weave h3,.cv-work h3,.qr-decision h3{font-size:13pt}
+.cv-work .cv-result{background:#f1f6f2;padding:3mm}
   .ds-weave{margin:4mm 0 0}.ds-weave .lead{font-size:10pt}.ds-thread>li,.ds-milestones>div{padding:2mm}
   .ds-milestones{margin-top:2mm}.ds-milestones dt{font-size:10pt}
   .cv-work{margin:3mm 0}.cv-work .cv-flow{margin-bottom:3mm;grid-template-columns:repeat(4,1fr)}
@@ -465,7 +456,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 .access-routes {display:grid;grid-template-columns:1fr 1fr;margin:12px 0;border-block:1px solid var(--line2);padding:11px 0;gap:12px}
 .access-routes>div+div{border-left:1px solid var(--line2);padding-left:12px}
 .access-routes strong,.access-routes b,.access-routes small{display:block}
-#analytics .measure-story .access-routes strong{color:var(--mint);font-size:clamp(21px,2.4vw,27px);letter-spacing:-.045em;line-height:1.22}
 .access-routes b{font-size:14px;font-weight:650;line-height:1.35;margin:2px 0}
 .access-routes small{font-size:13px;line-height:1.34;color:var(--muted)}
 .event-path,.query-sample{margin:12px 0;padding:9px 12px;background:var(--tint);border-radius:8px;color:var(--ink);font-size:14px}
@@ -508,7 +498,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 }
 @media print{
  .access-routes{margin:2mm 0;padding:1mm 0}.access-routes b,.access-routes small{font-size:8pt}
- #analytics .measure-story .access-routes strong{font-size:14pt}
  .event-path,.query-sample{margin:2mm 0;padding:1mm 2mm;font-size:9pt}
  .ds-thread{grid-template-columns:repeat(5,1fr)}.ds-thread>li:last-child{grid-column:auto}
  .ds-milestones{margin-top:4mm}.ds-milestones dt,.ds-milestones dd,.ds-target span{font-size:9pt}.ds-milestones b{font-size:11pt}
@@ -552,37 +541,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 @media print{.cv7 .cv7-title{font-size:16pt;margin-bottom:2mm;break-after:avoid}.cv7-figures{display:grid;grid-template-columns:2fr 3fr 1.05fr;gap:4mm;margin:0 0 4mm}.cv7-figures>div:last-child{display:block;grid-column:auto}.cv7-figures dl{gap:2.5mm}.cv7-figures dd{font-size:14pt}.cv7-figures dt,.cv7-figures h4,.cv7-time small{font-size:9pt}}
 
 /* Продуктовая аналитика */
-#analytics .pl7a-spread{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(20px,4vw,52px);margin:clamp(24px,3vw,38px) 0}
-#analytics .pl7a-ledger h3,#analytics .pl7a-lab h3{margin:0;font-size:clamp(20px,2.3vw,27px);line-height:1.12;letter-spacing:-.025em}
-#analytics .pl7a-ledger dl{margin:13px 0 24px;display:grid;grid-template-columns:max-content 1fr;gap:10px 16px}
-#analytics .pl7a-ledger dt{font-size:.82em;font-weight:720;color:var(--mint)}
-#analytics .pl7a-ledger dd,#analytics .pl7a-ledger p,#analytics .pl7a-lab p{margin:0;color:var(--muted);line-height:1.45}
-#analytics .pl7a-route{list-style:none;padding:0 0 0 14px;margin:13px 0;border-left:2px solid var(--teal)}
-#analytics .pl7a-route li{margin:0 0 9px;position:relative;font-size:.94em}
-#analytics .pl7a-route li::before{content:"";position:absolute;top:.52em;left:-19px;width:7px;height:7px;border-radius:50%;background:var(--mint)}
-#analytics .pl7a-route span{display:block;color:var(--muted)}
-#analytics .pl7a-report{margin:0;align-self:start;background:var(--surf);border:1px solid var(--line2);border-radius:16px;padding:clamp(15px,2.6vw,28px)}
-#analytics .pl7a-report figcaption{display:grid;gap:4px}
-#analytics .pl7a-report figcaption b{font-size:clamp(19px,2.3vw,25px);letter-spacing:-.025em}
-#analytics .pl7a-report figcaption span{color:var(--muted);font-size:.84em}
-#analytics .pl7a-report h4{margin:20px 0 9px;font-size:.91em;line-height:1.3}
-#analytics .pl7a-bars{padding:0;list-style:none;margin:0}
-#analytics .pl7a-bars li{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3em;align-items:center;gap:.6em;margin:7px 0;font-size:.89em}
-#analytics .pl7a-bars i{display:block;height:12px;background:var(--surf2)}
-#analytics .pl7a-bars i::before{content:"";display:block;width:var(--pct);height:100%;background:var(--teal)}
-#analytics .pl7a-bars b{text-align:right;font-variant-numeric:tabular-nums}
-#analytics .pl7a-channel{margin:0;display:grid;gap:0}
-#analytics .pl7a-channel div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line2);font-size:.88em}
-#analytics .pl7a-channel dd{margin:0;font-weight:730;color:var(--mint)}
-#analytics .pl7a-report p{margin:14px 0 0;font-size:.9em;color:var(--muted)}
-#analytics .pl7a-lab{padding-top:18px;border-top:1px solid var(--line2)}
-#analytics .pl7a-lab p{margin-top:9px}
-#analytics .pl7a-steps{display:flex;align-items:stretch;margin:15px 0;padding:0;list-style:none}
-#analytics .pl7a-steps li{flex:1;position:relative;padding:.5em 1.3em .5em 0;border-top:2px solid var(--teal);font-size:.9em}
-#analytics .pl7a-steps li:not(:last-child)::after{content:"→";position:absolute;top:.45em;right:.3em;color:var(--mint)}
-@media(max-width:740px){#analytics .pl7a-spread{grid-template-columns:1fr}#analytics .pl7a-steps{display:block;margin-left:3px;border-left:2px solid var(--teal)}#analytics .pl7a-steps li{border:0;padding:.22em 0 .22em 14px}#analytics .pl7a-steps li::before{content:"";position:absolute;top:.78em;left:-4px;width:6px;height:6px;border-radius:50%;background:var(--teal)}#analytics .pl7a-steps li:not(:last-child)::after{content:none}}
-@media(max-width:390px){#analytics .pl7a-bars li{font-size:13px;grid-template-columns:7.4em minmax(0,1fr) 2.6em;gap:5px}}
-@media print{#analytics .pl7a-spread{grid-template-columns:.88fr 1.12fr;gap:5mm;margin:4mm 0}#analytics .pl7a-ledger dl{margin:2mm 0 4mm;gap:1.8mm 3mm}#analytics .pl7a-lab{padding-top:3mm}#analytics .pl7a-report{background:transparent;padding:3.5mm;break-inside:avoid}#analytics .pl7a-report h4{margin:3mm 0 1.5mm}#analytics .pl7a-ledger h3,#analytics .pl7a-lab h3,#analytics .pl7a-report figcaption b{font-size:13pt}#analytics .pl7a-route li,#analytics .pl7a-bars li{margin-block:1mm}#analytics .pl7a-steps{display:flex;border:0;margin:2mm 0}#analytics .pl7a-steps li{border-top:1px solid currentColor;padding:.3em .5em .3em 0}#analytics .pl7a-steps li::before{content:none}#analytics .pl7a-bars i::before{background:#188466;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 /* Развитие сервисов */
 #product .pl7-connect{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.2fr);gap:clamp(18px,5vw,60px);align-items:center;border:1px solid var(--line2,#34414b);border-radius:18px;background:var(--surf,#111a21);padding:clamp(16px,2.8vw,30px);margin:22px 0 14px}
@@ -605,15 +563,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 .ds7-stages+.note strong{font-size:clamp(23px,3vw,34px);color:var(--mint);flex:none}
 .cv7-figures>div:first-child dd{color:var(--mint)}
 
-#analytics .pl7a-report{background:radial-gradient(110% 85% at 105% -7%,rgba(30,126,102,.2),transparent 75%),var(--surf)}
-#analytics .pl7a-bars i,#analytics .pl7a-bars i:before{border-radius:4px}
-#analytics .pl7a-bars i:before{background:linear-gradient(90deg,#18785c,#4cddaa)}
-#analytics .pl7a-route b{color:var(--ink)}
-#analytics .data-tools{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);padding:1px;margin:14px 0;border-radius:9px;overflow:hidden}
-#analytics .data-tools li{padding:7px 11px;background:var(--surf)}
-#analytics .data-tools b,#analytics .data-tools span{display:block}
-#analytics .data-tools b{font-size:14px}#analytics .data-tools span{font-size:13px;color:var(--muted)}
-#analytics .pl7a-report .channel-base{margin:1px 0 6px;font-size:13px}
 #product .pl7-connect {align-items:start;background:radial-gradient(80% 120% at 0 0,rgba(23,132,112,.18),transparent 75%),var(--surf)}
 #product .pl7-capabilities dt{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}#product .pl7-capabilities code{font:500 12px/1.35 ui-monospace,monospace;padding:1px 5px;background:var(--tint);border-radius:3px;color:var(--mint)}
 #product .boxo-check{display:grid;grid-template-columns:minmax(8em,.5fr) minmax(0,2.5fr);gap:0 15px;border-left:2px solid var(--teal);padding:4px 0 4px 13px;margin-top:15px}
@@ -636,8 +585,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   .ds7 .ds7-role{margin-top:1mm}.ds7-stages{grid-template-columns:repeat(4,1fr)}
   .ds7-stages li{display:block;border-left:0;border-top:1px solid var(--line2);padding:1.5mm 2mm 1mm 0}.ds7-stages li::before{top:-2px;left:0;width:4px;height:4px}
   .ds7-stages+.note{padding-top:2mm;margin-top:2mm;display:flex}.ds7-stages+.note strong{font-size:15pt}
-  #analytics .data-tools{margin:2mm 0;gap:.25mm}#analytics .data-tools li{padding:1.2mm 2mm}#analytics .data-tools b,#analytics .data-tools span,#analytics .pl7a-report .channel-base{font-size:8.5pt}
-  #analytics .pl7a-report{background:#f3f7f4}#analytics .pl7a-lab{break-inside:avoid}
   #product .pl7-connect{margin:3mm 0;padding:3mm;gap:5mm}#product .pl7-engine h3{font-size:18pt}#product .pl7-capabilities dt,#product .pl7-engine p,#product .boxo-check b{font-size:10pt}
   #product .pl7-capabilities dd,#product .pl7-connect span,#product .boxo-check span,#product .service-test span{font-size:9pt;line-height:1.3}
   #product .pl7-capabilities code{font-size:8pt}#product .boxo-check{margin-top:2mm}
@@ -987,6 +934,141 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   .calendar-zoom img {max-height:72mm;width:auto;max-width:100%;display:block}
   .calendar-versions figure {width:fit-content;max-width:100%;margin-inline:auto}
 }
+#analytics .access-map {
+  --access-wire: #468a78;
+  margin:clamp(20px,3vw,36px) 0;
+  padding:clamp(16px,2.7vw,32px);
+  border:1px solid var(--line2);
+  border-radius:20px;
+  background:radial-gradient(80% 110% at 100% 0%,rgba(19,123,93,.16),transparent 73%),var(--surf)
+}
+.access-map-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.access-map-head>div {flex:1 1 16rem}
+.access-stage {margin:0 0 7px;color:var(--mint);font-size:13px;font-weight:650}
+#analytics #access-map-title {margin:0;max-width:20ch;font-size:clamp(24px,3.1vw,39px);line-height:1.08;letter-spacing:-.03em}
+.access-duration {margin:0;display:flex;gap:23px;align-items:stretch}
+.access-duration>div {padding:6px 0 0;border-top:2px solid var(--line2)}
+.access-duration>div+div {border-color:var(--teal)}
+.access-duration dt {font-size:13px;color:var(--muted)}
+.access-duration dd {margin:2px 0 0;font-size:clamp(20px,2.5vw,32px);font-weight:650;line-height:1.14;white-space:nowrap}
+.access-duration>div+div dd {color:var(--mint)}
+.access-origin {position:relative;margin:26px auto 0;padding:13px 19px;max-width:52ch;text-align:center;border:1px solid var(--access-wire);border-radius:12px;background:linear-gradient(110deg,rgba(62,225,185,.1),rgba(26,161,106,.03))}
+.access-origin h4 {margin:0;color:var(--ink);font-size:18px;line-height:1.3}
+.access-origin p,.access-result {margin:5px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+.access-origin::after,.access-destinations::before,.access-destinations li::before {content:"";position:absolute;background:var(--access-wire)}
+.access-origin::after {width:1px;height:12px;left:50%;top:100%}
+.access-destinations {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;padding:0;margin:23px 0 0;list-style:none}
+.access-destinations::before {left:12.5%;right:12.5%;height:1px;top:-12px}
+.access-destinations li {position:relative;text-align:center;padding:8px 6px}
+.access-destinations li::before {top:-12px;left:50%;height:13px;width:1px}
+.access-destinations li::after {content:"";position:absolute;top:0;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--mint)}
+.access-destinations strong,.access-destinations span {display:block}
+.access-destinations strong {font-size:18px;color:var(--ink)}
+.access-destinations span {margin-top:2px;font-size:14px;color:var(--muted);line-height:1.35}
+.access-result {padding-top:12px;margin-top:10px;border-top:1px solid var(--line);text-align:center}
+@media screen and (max-width:719px) {
+  .access-map-head {display:grid}
+  #analytics #access-map-title {max-width:none}
+  .access-duration {gap:14px}
+  .access-duration>div {flex:1}
+  .access-origin {margin:20px 0 0;text-align:left;padding:12px}
+  .access-origin::after {display:none}
+  .access-destinations {display:block;margin:0 0 0 16px}
+  .access-destinations::before {top:0;bottom:22px;left:0;right:auto;height:auto;width:1px}
+  .access-destinations li {min-height:44px;padding:6px 0 6px 16px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:8px;align-items:center;text-align:left}
+  .access-destinations li::before {left:0;top:50%;height:1px;width:10px}
+  .access-destinations li::after {top:calc(50% - 2px);left:8px;width:4px;height:4px}
+  .access-destinations strong {font-size:15px;line-height:1.3}
+  .access-destinations span {font-size:13px}
+  .access-result {text-align:left}
+}
+@media print {
+  #analytics .access-map {--access-wire:#43705e;background:none;padding:2.3mm 3mm;border-radius:2mm;margin:2mm 0;break-inside:avoid}
+  .access-map-head {gap:5mm}
+  .access-stage {margin:0 0 .5mm;font-size:8.5pt}
+  #analytics #access-map-title {font-size:15pt;max-width:none}
+  .access-duration {gap:4mm}
+  .access-duration>div {padding:1mm 0 0}
+  .access-duration dt,.access-destinations span {font-size:8.5pt}
+  .access-duration dd {font-size:13pt}
+  .access-origin {margin-top:2mm;padding:1mm 2mm;max-width:85ch;border-radius:1.5mm}
+  .access-origin h4,.access-destinations strong {font-size:10pt}
+  .access-origin p,.access-result {font-size:9pt;line-height:1.25;margin-top:.5mm}
+  .access-destinations li {padding:1.5mm 1mm .5mm}
+  .access-destinations {margin-top:3.5mm}
+  .access-origin::after {height:1.8mm}
+  .access-destinations::before,.access-destinations li::before {top:-1.8mm}
+  .access-destinations li::before {height:1.8mm}
+  .access-result {margin-top:1mm;padding-top:1mm}
+}
+.access-baseline {margin:8px 0 0;max-width:45ch;font-size:15px;line-height:1.4;color:var(--muted)}
+@media print{.access-baseline {font-size:9pt;line-height:1.25;margin-top:1mm}}
+#analytics .audience-block {margin-block:clamp(30px,5vw,58px)}
+#analytics .analytics-stage {color:var(--mint);font-size:14px;font-weight:650;margin:0 0 6px}
+#analytics .audience-block>h3 {margin:0;font-size:clamp(25px,3.4vw,39px);line-height:1.12;letter-spacing:-.035em}
+.profile-intro {max-width:76ch;margin:11px 0 21px;color:var(--muted);line-height:1.5}
+.audience-grid {display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(20px,4vw,52px);align-items:center}
+.audience-sources h4 {display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;margin:0;font-size:20px;line-height:1.2;letter-spacing:-.025em}
+.audience-sources h4 strong {font-size:clamp(38px,5vw,56px);color:var(--mint);font-variant-numeric:tabular-nums;line-height:1}
+.inventory-date {color:var(--muted);margin:4px 0 16px;font-size:13px}
+.audience-sources dl {margin:0;border-bottom:1px solid var(--line)}
+.audience-sources dl>div {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.audience-sources dt,.audience-sources dd {margin:0;font-size:15px;line-height:1.4}
+.audience-sources dt {font-weight:650}
+.audience-sources dd {color:var(--muted)}
+.audience-query {min-width:0;margin:0;padding:clamp(17px,2.8vw,29px);border:1px solid var(--line2);border-radius:18px;background:radial-gradient(100% 125% at 100% 0,rgba(34,119,104,.17),transparent 72%),var(--surf)}
+.audience-query figcaption span,.analytics-funnel figcaption span {display:block;font-size:13px;color:var(--muted)}
+.audience-query h4 {font-size:clamp(19px,2.3vw,25px);line-height:1.18;margin:6px 0 14px;letter-spacing:-.02em}
+.query-filters {margin:0}
+.query-filters>div {display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0}
+.query-filters dt {font-size:15px}
+.query-filters dd {white-space:nowrap;margin:0;border-radius:6px;background:var(--tint);border:1px solid var(--line2);color:var(--mint);padding:2px 9px;font-size:15px;font-weight:650}
+.query-total {margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line2);line-height:1.12}
+.query-total strong {font-size:clamp(34px,4vw,48px);font-weight:720;letter-spacing:-.04em;color:var(--mint);font-variant-numeric:tabular-nums}
+.query-total span {display:block;font-size:14px;color:var(--muted);margin:3px 0 10px}
+.query-use,.analysis-next {color:var(--muted);font-size:15px;line-height:1.45}
+.query-use {margin:0}
+.analysis-next {border-left:2px solid var(--teal);padding-left:14px;margin:19px 0 0;max-width:86ch}
+.analysis-next strong {display:block;color:var(--ink);margin-bottom:2px}
+.analytics-data>h3 {font-size:clamp(21px,2.7vw,30px);line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
+.analytics-notes {display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:clamp(16px,2.5vw,32px)}
+.analytics-notes>div,.analytics-funnel {margin:0;border-top:2px solid var(--line2);padding-top:10px}
+.analytics-notes h4,.analytics-funnel figcaption strong {font-weight:700;font-size:18px;line-height:1.25;margin:0}
+.analytics-notes p {color:var(--muted);font-size:15px;line-height:1.45;margin:7px 0 0}
+.analytics-funnel ol {margin:10px 0;padding:0;list-style:none}
+.analytics-funnel li {display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 8px;font-size:14px;margin-top:5px}
+.analytics-funnel li i {display:block;grid-column:1/-1;height:5px;background:var(--line2);border-radius:4px;overflow:hidden}
+.analytics-funnel li i::before {content:"";display:block;width:var(--share);height:100%;background:var(--grad)}
+.analytics-funnel p {font-size:13px}
+@media screen and (max-width:760px){
+  .audience-grid,.analytics-notes {grid-template-columns:minmax(0,1fr)}
+  .audience-grid {gap:16px}
+  .analytics-notes {gap:18px}
+}
+@media print{
+  #analytics .audience-block {margin:3mm 0}
+  #analytics .analytics-stage,.inventory-date,.audience-query figcaption span,.analytics-funnel figcaption span,.query-total span {font-size:8.5pt}
+  #analytics .audience-block>h3,.analytics-data>h3 {font-size:15pt;line-height:1.15;margin:0 0 1mm}
+  .profile-intro {font-size:9.5pt;line-height:1.27;margin:1mm 0 2mm;max-width:none}
+  .audience-grid {gap:4mm;break-inside:avoid}
+  .audience-sources h4 {font-size:11pt;gap:2mm}.audience-sources h4 strong {font-size:20pt}
+  .inventory-date {margin:1mm 0}
+  .audience-sources dl>div {gap:2mm;padding:1mm 0}
+  .audience-sources dt,.audience-sources dd,.query-filters dt,.query-filters dd,.query-use,.analysis-next,.analytics-notes p {font-size:9pt;line-height:1.3}
+  .audience-query {padding:2mm 3mm;background:transparent;border-radius:2mm}
+  .audience-query h4 {font-size:12pt;margin:1mm 0}
+  .query-filters>div {padding:.5mm 0}.query-filters dd {padding:0 1.4mm}
+  .query-total {padding-top:1.2mm;margin-top:1mm}.query-total strong {font-size:19pt}
+  .query-total span {margin:0 0 .7mm}
+  .analysis-next {margin:2mm 0;padding-left:2mm;max-width:none}
+  .analysis-next strong {display:inline;margin-right:1mm}
+  .analytics-notes {gap:3mm;break-inside:avoid}
+  .analytics-notes>div,.analytics-funnel {padding-top:1mm}
+  .analytics-notes h4,.analytics-funnel figcaption strong {font-size:10pt}
+  .analytics-notes p,.analytics-funnel ol {margin:1mm 0 0}
+  .analytics-funnel li {font-size:8.5pt;gap:.3mm 1mm;margin-top:.5mm}
+  .analytics-funnel li i {height:1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style></head>
 <body>
 
@@ -1258,47 +1340,86 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 </div>
 </div></section>
 
-<section class="continuation brief-chapter" id="analytics">
-<div class="wrap">
+<section class="continuation brief-chapter" id="analytics" aria-labelledby="analytics-title"><div class="wrap">
   <div class="eb">Направление 4 из 5</div>
-  <h2>Продуктовая <span class="gt">аналитика</span></h2>
-  <p class="lead">Партнёр сможет сам подключить инструменты, передать данные по общему шаблону и открыть отчёт о продажах. Одинаковые правила расчёта дадут банку и сервису сопоставимые цифры.</p>
-  <div class="pl7a-spread">
-    <div class="pl7a-ledger">
-      <h3>Доступы через кабинет</h3>
-      <ul class="data-tools" aria-label="Аналитические инструменты"><li><b>AppsFlyer</b><span>Каналы привлечения</span></li><li><b>Amplitude</b><span>Действия в сервисе</span></li><li><b>DWH</b><span>Хранилище данных</span></li><li><b>Power BI</b><span>Отчёты</span></li></ul><dl>
-        <dt>Сейчас</dt><dd>Готовы инструкции и шаблоны. Для туннеля описаны шесть шагов, для доступа в AppsFlyer — пять. Права сотрудника можно менять отдельно.</dd>
-        <dt>План</dt><dd>Партнёр один раз укажет сотрудников и инструменты. Кабинет сформирует заявки в PDF и покажет, кто выдаёт каждый доступ.</dd>
-      </dl>
-      <h3>Путь данных до отчёта</h3>
-      <ol class="pl7a-route">
-        <li><b>Партнёр</b><span>Загружает таблицу по шаблону с ключом клиента, каналом, датой и суммой покупки.</span></li>
-        <li><b>DWH холдинга</b><span>Проверяет наличие обязательных полей, формат и полноту загрузки.</span></li>
-        <li><b>DWH банка → Power BI</b><span>Считает показатели по общей методике. Обе команды получают отчёт по одним и тем же данным.</span></li>
-      </ol>
-      <p>Маршрут согласован, банковские витрины построены. Сейчас готовим стандарт таблиц партнёра и витрины базовой отчётности.</p>
+  <h2 id="analytics-title">Продуктовая <span class="gt">аналитика</span></h2>
+
+<div class="access-map" aria-labelledby="access-map-title">
+  <div class="access-map-head">
+    <div>
+      <p class="access-stage">Настраиваем в Product Layer</p>
+      <h3 id="access-map-title">Одна заявка на доступ к четырём системам</h3>
+      <p class="access-baseline">Сегодня список сотрудников и их роли приходится указывать в отдельных заявках.</p>
     </div>
-    <figure class="pl7a-report">
-      <figcaption><b>eSIM · от тарифа до покупки</b><span>Пример отчёта на условных данных · 26 ноября 2026</span></figcaption>
-      <h4>Доля посетителей раздела eSIM</h4>
-      <ol class="pl7a-bars">
-        <li><span>Зашли в раздел</span><i aria-hidden="true" style="--pct:100%"></i><b>100%</b></li>
-        <li><span>Открыли тариф</span><i aria-hidden="true" style="--pct:62%"></i><b>62%</b></li>
-        <li><span>Начали оплату</span><i aria-hidden="true" style="--pct:24%"></i><b>24%</b></li>
-        <li><span>Оплатили</span><i aria-hidden="true" style="--pct:19%"></i><b>19%</b></li>
-      </ol>
-      <h4>Купили eSIM за месяц, по каналу привлечения</h4>
-      <p class="channel-base">Доля активных пользователей каждого канала</p><dl class="pl7a-channel"><div><dt>Реферальная программа</dt><dd>4,6%</dd></div><div><dt>Performance-реклама</dt><dd>2,2%</dd></div></dl>
-      <p>Тариф открыли 62% посетителей, а оплату начали 24%. Команда может проверить, понятны ли цена и условия на экране тарифа.</p>
+    <dl class="access-duration" aria-label="Срок получения доступов">
+      <div><dt>Сегодня</dt><dd>Около месяца</dd></div>
+      <div><dt>Целевой срок</dt><dd>3–5 дней</dd></div>
+    </dl>
+  </div>
+  <div class="access-origin">
+    <h4>Заявка в кабинете партнёра</h4>
+    <p>Партнёр один раз укажет сотрудников, их роли и нужные инструменты. Product Layer сформирует заявки в PDF для владельцев систем.</p>
+  </div>
+  <ul class="access-destinations" aria-label="Что получит команда в каждой системе">
+    <li><strong>AppsFlyer</strong><span>Источники привлечения</span></li>
+    <li><strong>Freedom Profile</strong><span>Сегменты и аудитории</span></li>
+    <li><strong>Amplitude</strong><span>События и воронки</span></li>
+    <li><strong>DWH</strong><span>Витрины данных</span></li>
+  </ul>
+  <p class="access-result">Владельцы систем согласуют права по ролям. В кабинете партнёр увидит, какие доступы выданы и где нужны уточнения.</p>
+</div>
+
+<div class="audience-block">
+  <p class="analytics-stage">Уже работает</p>
+  <h3 id="profile-analysis-title">Самостоятельная аналитика во Freedom Profile</h3>
+  <p class="profile-intro">Данные банка и сервисов SuperApp собраны в едином аналитическом контуре. Партнёр задаёт условия в Freedom Profile и сразу видит, сколько записей им соответствует.</p>
+  <div class="audience-grid">
+    <div class="audience-sources">
+      <h4><strong>23</strong> действующие витрины</h4>
+      <p class="inventory-date">На 23 ноября 2026 года</p>
+      <dl>
+        <div><dt>Профиль клиента</dt><dd>Возраст, регион, продукты банка</dd></div>
+        <div><dt>Активность в SuperApp</dt><dd>Сессии и действия за последние 30 дней</dd></div>
+        <div><dt>Покупки и траты</dt><dd>Частота операций и категории расходов</dd></div>
+        <div><dt>Поведение в сервисах</dt><dd>Бронирования, поездки и заказы</dd></div>
+      </dl>
+    </div>
+    <figure class="audience-query" aria-labelledby="audience-example-title">
+      <figcaption><span>Пример выборки · условные данные</span><h4 id="audience-example-title">Аудитория по активности путешествий</h4></figcaption>
+      <dl class="query-filters">
+        <div><dt>Международные полёты</dt><dd>0</dd></div>
+        <div><dt>Оценка активности путешествий</dt><dd>от 60</dd></div>
+      </dl>
+      <p class="query-total"><strong>114 660</strong><span>записей по двум условиям</span></p>
+      <p class="query-use">Партнёр может сохранить условия как шаблон или сразу создать кампанию для этого сегмента. После запуска он видит клики, конверсию и сумму заказов (GMV).</p>
     </figure>
   </div>
-  <div class="pl7a-lab">
-    <h3>Из макета Figma в события Amplitude</h3><p>Сейчас разметка и тестирование занимают около двух недель. Описали девять шагов и готовим автоматизацию.</p>
-    <ol class="pl7a-steps" aria-label="План автоматизации разметки"><li>Партнёр загружает макет</li><li>ИИ выделяет действия и параметры</li><li>Аналитик согласует события</li><li>ИИ готовит код разметки</li><li>Команда проверяет события в тесте</li></ol>
-    <p>Для самостоятельных выборок планируем ИИ-аналитика. По запросу «Какие клиенты купили повторно за три месяца?» он объединит данные банка и сервиса, построит отчёт и сохранит аудиторию.</p>
+  <p class="analysis-next"><strong>Следующий шаг в Product Layer</strong> Партнёр сможет задать вопрос обычным языком. ИИ-аналитик сопоставит банковские витрины с таблицами партнёра и подготовит выборку и отчёт.</p>
+</div>
+
+<div class="analytics-data">
+  <h3>Данные, события и отчёты</h3>
+  <div class="analytics-notes">
+    <div>
+      <h4>Единый формат данных</h4>
+      <p>Согласовали маршрут от партнёра через DWH холдинга в DWH банка и методику оценки клиентов по каналам. Готовим базовые отчётные витрины и шаблон таблиц с единым ключом клиента, чтобы проверять загрузки и сверять показатели.</p>
+    </div>
+    <div>
+      <h4>События в Amplitude</h4>
+      <p>Уже описаны девять шагов разметки. Разработка и тест меток занимают около двух недель. Планируем по макету Figma предлагать события и код с помощью ИИ. Команда согласует разметку и проверит её до релиза.</p>
+    </div>
+    <figure class="analytics-funnel">
+      <figcaption><strong>Где прерывается покупка</strong><span>Пример отчёта eSIM · условные данные</span></figcaption>
+      <ol aria-label="Доля посетителей раздела eSIM">
+        <li><span>Открыли тариф</span><b>62%</b><i aria-hidden="true" style="--share:62%"></i></li>
+        <li><span>Начали оплату</span><b>24%</b><i aria-hidden="true" style="--share:24%"></i></li>
+        <li><span>Оплатили</span><b>19%</b><i aria-hidden="true" style="--share:19%"></i></li>
+      </ol>
+      <p>Доли от всех посетителей раздела. Команде стоит проверить переход от выбора тарифа к оплате.</p>
+    </figure>
   </div>
 </div>
-</section>
+</div></section>
 
 <section id="community" aria-labelledby="community-title">
   <header class="part"><div class="wrap">

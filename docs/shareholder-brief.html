@@ -348,6 +348,8 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 #timing .rr-bar-row small{display:block;color:var(--muted);font-size:14px}
 #timing .rr-scale{height:14px;border-radius:3px;position:relative;background:repeating-linear-gradient(to right,transparent 0 calc(33.3333% - 1px),#54716f calc(33.3333% - 1px) 33.3333%),#263036}
 #timing .rr-scale i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#65727e,#9daeb4);border-radius:3px}
+#timing .rr-scale .rr-range{position:relative;overflow:hidden}
+#timing .rr-range::after{content:"";position:absolute;inset:0 0 0 66.6667%;background:repeating-linear-gradient(135deg,#54626a 0 3px,#a7b8ba 3px 6px)}
 #timing .rr-bar-row.target .rr-scale i{width:33.3333%;background:var(--grad)}
 #timing .rr-bar-row strong{line-height:1.15;font-size:clamp(16px,2.2vw,25px);white-space:nowrap}
 #timing .rr-bar-row.target strong{color:var(--mint)}
@@ -397,8 +399,8 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
 .launch-change dt {font-size:15px;font-weight:700;margin-bottom:5px;color:var(--ink)}
 .launch-change>div+div dt {color:var(--mint)}
 .launch-change dd {margin:0;max-width:53ch;color:var(--muted);font-size:16px;line-height:1.5}
-#pl+section {padding-block:clamp(30px,4vw,54px)}
-#pl+section .grid {margin-top:18px}
+#tasks {padding-block:clamp(30px,4vw,54px)}
+#tasks .grid {margin-top:18px}
 @media(min-width:850px){.tasks-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.tasks-grid .dir{grid-column:span 2}.tasks-grid .dir:nth-last-child(-n+2){grid-column:span 3}}
 @media(min-width:720px) and (max-width:849px){.tasks-grid .dir:last-child{grid-column:1/-1}}
 #pl~.part {padding-block:clamp(30px,4vw,50px) clamp(22px,3vw,36px)}
@@ -446,7 +448,7 @@ details{border-bottom:1px solid var(--line);margin-top:16px;padding:0 0 12px}sum
   .launch-change {margin:2mm 0 0;grid-template-columns:1fr 1fr;gap:5mm}
   .launch-change>div,.launch-change>div+div {padding-top:1.5mm}
   .launch-change dt,.launch-change dd {font-size:9pt;line-height:1.35}
-  #pl,#pl+section,#pl~.part,.brief-chapter,#timing,#cvm+section,#ds+.gallery-section{padding:3mm 0!important;background:transparent}
+  #pl,#tasks,#pl~.part,.brief-chapter,#timing,#cvm+section,#ds+.gallery-section{padding:3mm 0!important;background:transparent}
   #analytics,#ds,#cvm,#product,#quality,#timing{break-before:page}
   .continuation,#timing {break-inside:auto}
   .brief-chapter .wrap>h2,#timing .wrap>h2,#ds .chaptertitle,#cvm .chaptertitle{font-size:24pt}
@@ -694,10 +696,9 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 @media(max-width:560px){#product .boxo-check{grid-template-columns:1fr;gap:4px}#product .service-test{grid-template-columns:1fr;gap:10px}.service-test li{padding:3px 0 3px 13px;border:0;border-left:2px solid var(--line2)}.ds7-stages+.note{display:block}.ds7-stages+.note strong{display:block}}
 @media print{
   #pl h1{font-size:24pt}
-  main>#pl+section .grid,main>#pl+section+section .grid{margin-top:2mm!important}
-  main>#pl+section .dir,main>#pl+section+section .card{padding:2mm}
-  main>#pl+section .dir h3{font-size:10pt}
-  main>#pl+section+section .ticks li{font-size:9pt}
+  main>#tasks .grid{margin-top:2mm!important}
+  main>#tasks .dir{padding:2mm}
+  main>#tasks .dir h3{font-size:10pt}
   .ds7{margin-top:3mm}.ds-assembly{display:grid;grid-template-columns:.95fr 1.05fr;gap:4mm}.ds7 h3,.ds-assembly h3{font-size:13pt;margin:2.5mm 0 1.5mm}
   .ds-assembly .ds7-layers{grid-template-columns:1fr;gap:.5mm}.ds-assembly .ds7-layers li{padding:.7mm 1.5mm;margin-left:calc(var(--level,0) * 1mm);grid-template-columns:7em minmax(0,1fr);gap:1mm}
   .ds7 .ds7-role,.ds7 .note,.ds-assembly .ds7-layers b,.ds-assembly .ds7-layers span,.ds7-stages span,.ds7-stages b{font-size:9pt;line-height:1.23}
@@ -806,47 +807,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
  .cv7 .cvm-proto-title {margin:1.3mm 0 .8mm;font-size:11pt}
  .cvm-prototypes>div {padding:1mm 1.5mm}
 }
-/* Системы и участники интеграции партнёра */
-#product .partner-systems h3 {font-size:clamp(21px,2.5vw,30px);margin:0 0 14px;line-height:1.15}
-#product .pl7-engine .eb {color:var(--mint)}
-#product .pl7-capabilities {gap:16px}
-.sdk-methods {margin:16px 0 0}
-.sdk-methods>div {display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:5px 0;font-size:14px;line-height:1.4}
-.sdk-methods dt {color:var(--mint)}
-.sdk-methods code {font-size:.93em}
-.sdk-methods dd,.partner-handoffs dd {margin:0;color:var(--muted)}
-.partner-handoffs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 0;gap:clamp(14px,3vw,38px)}
-.partner-handoffs>div {padding-top:9px;border-top:1px solid var(--line2)}
-.partner-handoffs dt {font-weight:700;margin:0 0 4px}
-.partner-handoffs dd {font-size:15px;line-height:1.45}
-@media (min-width:601px){
-  #product .service-test {grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media screen and (min-width:761px){
-  #product .pl7-connect {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-}
-@media screen and (max-width:760px){
-  #product .pl7-connect {grid-template-columns:minmax(0,1fr)}
-}
-@media screen and (max-width:600px){
-  .partner-handoffs {grid-template-columns:1fr;gap:12px}
-  .sdk-methods>div {grid-template-columns:8em minmax(0,1fr);gap:8px}
-}
-@media print{
-  #product .service-test {grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
-  #product .service-test li {padding:1mm 0 0}
-  #product .pl7-connect {grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin:2mm 0;padding:2mm;gap:4mm}
-  #product .pl7-engine h3 {font-size:15pt;margin:1mm 0}
-  #product .pl7-engine p {line-height:1.28}
-  #product .partner-systems h3 {font-size:13pt;margin:0 0 2mm}
-  #product .pl7-capabilities {gap:2mm}
-  .sdk-methods {margin-top:2mm}
-  .sdk-methods>div {grid-template-columns:7.5em minmax(0,1fr);font-size:9pt;gap:2mm;padding:.7mm 0;line-height:1.3}
-  .partner-handoffs {gap:4mm;margin-top:1.5mm;break-inside:avoid}
-  .partner-handoffs>div {padding-top:1mm}
-  .partner-handoffs dt {font-size:10pt;margin-bottom:1mm}
-  .partner-handoffs dd {font-size:9pt;line-height:1.3}
-}
 /* Первый экран и перечень направлений из отчёта Айсауле. */
 #pl .wrap {display:block}
 #pl h1 {margin-top:9px}
@@ -898,31 +858,139 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   #directions .dir {gap:2mm;padding:1.6mm 2mm;font-size:9.5pt}
   #directions .dir .n {width:5mm;height:5mm;border-radius:1mm;font-size:9pt}
 }
-/* Правила выпуска и программа встреч партнёров */
-#product .release-review {margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--line2);padding-top:16px}
-.release-review h3 {margin:0 0 5px}
-.release-review p,.release-roles dd {color:var(--muted);font-size:15px;line-height:1.45}
-.release-review p {margin:8px 0 0;max-width:88ch}
-.release-review strong,.release-roles dt {color:var(--ink);font-weight:700}
-.release-roles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin:14px 0}
-.release-roles>div {border-left:2px solid var(--teal);padding-left:12px}
-.release-roles dd {margin:3px 0 0}
-#community .fest-intro h3 {margin-top:0}
-#community .fest-casefile {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:clamp(18px,4vw,54px);border-top:1px solid var(--line2);padding-top:16px}
-@media screen and (max-width:600px){
-  .release-roles,#community .fest-casefile {grid-template-columns:1fr;gap:14px}
+/* Сравнение маршрутов первой интеграции по схеме Айсауле. */
+#asis .pf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+#asis .pfl {min-width:0;padding:clamp(16px,2.3vw,25px);background:var(--surf);border:1px solid var(--line);border-radius:18px}
+#asis .pfl.tobe {background:linear-gradient(130deg,rgba(56,255,212,.08),rgba(2,177,64,.035)),var(--surf);border-color:rgba(56,255,212,.35)}
+#asis .pfl h3 {color:var(--muted);font-size:13px;line-height:1.3;text-transform:uppercase;letter-spacing:.09em;margin:0}
+#asis .tobe h3 {color:var(--mint)}
+#asis .nodes {display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:14px 0 0;padding:0}
+#asis .nodes li {display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;font-size:14px;line-height:1.35}
+#asis .nodes li+li::before {content:'→';color:var(--muted)}
+#asis .tobe .nodes li+li::before {color:var(--mint)}
+#asis .nodes li>span {display:block;min-width:0;padding:7px 10px;background:var(--surf2);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-weight:600;overflow-wrap:break-word}
+#asis .nodes .pl {background:var(--grad);color:#04241a}
+#asis .nodes .prod {border-color:rgba(56,255,212,.35);background:var(--tint)}
+#asis .inpl {display:grid;gap:6px;list-style:none;margin:16px 0 0;padding:0}
+#asis .inpl li {padding:8px 10px 8px 24px;position:relative;background:var(--surf2);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:15px;line-height:1.4}
+#asis .inpl li::before {content:'';position:absolute;left:10px;top:1.1em;width:5px;height:5px;border-radius:50%;background:var(--mint)}
+#asis .inpl b {color:var(--ink)}
+#asis .cap {color:var(--muted);margin:14px 0 0;font-size:15px;line-height:1.45}
+#asis .route-time {margin:18px 0 0;border-top:1px solid var(--line2);padding-top:12px}
+#asis .route-time strong,#asis .route-time span {display:block}
+#asis .route-time strong {font-size:clamp(21px,2.2vw,29px);line-height:1.15;color:var(--ink)}
+#asis .tobe .route-time strong {color:var(--mint)}
+#asis .route-time span {font-size:13px;color:var(--muted);margin-top:3px}
+@media screen and (min-width:720px) {
+  #asis .pfl {display:flex;flex-direction:column}
+  #asis .cap {margin-bottom:18px}
+  #asis .route-time {margin-top:auto}
+}
+@media screen and (max-width:719px) {
+  #asis .pf {grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media print {
+  #asis {padding:3mm 0!important}
+  #asis .pf {grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin-top:2mm;break-inside:avoid}
+  #asis .pfl,#asis .pfl.tobe {padding:2.7mm;border-radius:2mm;background:var(--surf);border-color:var(--line2)}
+  #asis .pfl h3,#asis .nodes li,#asis .inpl li,#asis .cap,#asis .route-time span {font-size:9pt;line-height:1.28}
+  #asis .nodes {margin-top:1.6mm;gap:1mm}
+  #asis .nodes li {gap:1mm}
+  #asis .nodes li>span {padding:.8mm 1.3mm;border-radius:1mm}
+  #asis .nodes .pl {background:var(--surf2);color:var(--ink);border-color:var(--mint)}
+  #asis .inpl {gap:.8mm;margin-top:2mm}
+  #asis .inpl li {padding:.9mm 1.3mm .9mm 3mm;border-radius:1mm}
+  #asis .inpl li::before {left:1mm;top:2.5mm;width:1mm;height:1mm}
+  #asis .cap,#asis .route-time {margin-top:2mm}
+  #asis .route-time {padding-top:1.2mm}
+  #asis .route-time strong {font-size:14pt}
+}
+
+/* Продуктовое направление из отчёта Айсауле */
+#product {padding:0!important;background:var(--bg)}
+#product .product-intro {padding:clamp(32px,4vw,56px) 0 14px;background:radial-gradient(70% 90% at 0 0,rgba(2,177,64,.18),transparent 64%),radial-gradient(60% 80% at 100% 100%,rgba(56,255,212,.08),transparent 60%),var(--bg)}
+#product #product-title {margin-top:12px}
+#product #product-title span {display:block}
+#product .product-details {padding-block:clamp(20px,3vw,32px) clamp(30px,4vw,50px)}
+#product .product-details .grid {margin:0}
+#product .ticks {margin-top:4px}
+#product .wide {grid-column:1/-1}
+#product .wide .kicker {margin-bottom:4px}
+#product .wide h3 {font-size:20px}
+#product .funcs3 {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+#product .func {min-width:0}
+#product .func h4 {margin:0;font-size:16.5px;line-height:1.25}
+#product .func.done {border-color:rgba(56,255,212,.35);background:linear-gradient(135deg,rgba(56,255,212,.08),rgba(2,177,64,.04)),var(--surf2)}
+#product .on {float:right;display:inline-flex;align-items:center;gap:5px;margin:0 0 4px 8px;padding:4px 8px 4px 5px;border-radius:999px;background:var(--tint2);color:var(--mint);font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.05em;text-transform:uppercase}
+#product .func p {clear:both}
+@media screen and (max-width:950px){
+  #product .funcs3 {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:599px){
+  #product .funcs3 {grid-template-columns:1fr}
+  #product .product-details .card {padding:16px}
+  #product .func {padding:12px}
+  #product .on {margin-left:5px}
 }
 @media print{
-  #product #quality {break-before:auto;break-inside:avoid;padding:2mm 0 0!important;margin:2mm 0 0}
-  .release-review h3,#community .fest-intro h3 {font-size:14pt}
-  .release-review p,.release-roles dd,.fest-casefile p,#community .fest-topics span,#community .fest-intro p {font-size:9pt;line-height:1.3}
-  .release-review p {margin:1mm 0 0;max-width:none}
-  .release-roles {gap:4mm;margin:2mm 0}
-  .release-roles dt {font-size:10pt}
-  #community {break-before:page}
-  #community .fest-program {row-gap:3mm;margin-top:3mm;padding:3mm}
-  #community .fest-topics strong {font-size:11pt}
-  #community .fest-casefile {padding-top:2mm;gap:4mm}
+  #product .product-intro {padding:2mm 0 0;background:none}
+  #product #quality {break-before:auto;margin:1mm 0!important;padding:0!important}
+  #product #product-title {margin-top:1mm}
+  #product #product-title span {display:inline}
+  #product .product-details {padding-block:2mm}
+  #product .product-details .grid {grid-template-columns:1fr 1fr;gap:2mm}
+  #product .product-details .card {padding:2.5mm;break-inside:avoid}
+  #product .wide .kicker {font-size:8pt;margin-bottom:1mm}
+  #product .wide h3 {font-size:13pt}
+  #product .funcs3 {grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5mm;margin-top:2mm}
+  #product .func {padding:2mm;border-radius:2mm}
+  #product .func.done {border-color:#97baac;background:#eef6f1}
+  #product .func h4 {font-size:10pt}
+  #product .func p,#product .ticks li {font-size:9pt;line-height:1.3}
+  #product .on {float:none;margin:0 0 1mm;font-size:8pt;background:#ddede4;color:#16513e;padding:.7mm 1.2mm}
+  #product .on svg {width:2.8mm;height:2.8mm}
+  #product .ticks {gap:2mm}
+}
+
+/* Product Fest и итог из отчёта Айсауле */
+#community {padding:0 0 clamp(32px,5vw,72px)}
+#community .part {padding:clamp(32px,5vw,56px) 0 8px}
+#community .no {text-transform:uppercase}
+#community-title {font-size:clamp(44px,5.5vw,60px);line-height:1.02;letter-spacing:-.025em;margin-top:14px}
+#community-title .gt {display:block;width:fit-content}
+#community .grid {list-style:none;margin:32px 0 0;padding:0}
+#outcome {padding:clamp(26px,4vw,54px) 0;border-top:1px solid var(--line)}
+#outcome .quote {margin-top:18px}
+#outcome dd {margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+@media print {
+  #community {break-before:page;padding:0 0 2mm}
+  #community .part {background:none;padding:1.5mm 0;border:0}
+  #community-title {font-size:24pt;margin:1mm 0}
+  #community-title .gt {display:inline}
+  #community .psub {max-width:none;font-size:11pt;margin-top:1mm}
+  #outcome {padding:3mm 0 1mm;break-inside:avoid}
+  #outcome #outcome-title {font-size:17pt;margin-top:1mm}
+  #outcome .quote {margin-top:2mm;padding:2mm 3mm;border-radius:2mm;font-size:11pt;line-height:1.3;color:#14352a;background:#dbf4e7;border:1px solid #96c7af}
+  #community .grid,#outcome .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm;margin-top:2mm;break-inside:avoid}
+  #community .card,#outcome .card {padding:2.5mm;break-inside:avoid}
+  #community .dir {gap:2mm}
+  #community .dir .n {width:5mm;height:5mm;font-size:9pt;border-radius:1mm}
+  #community .dir h3 {font-size:10pt}
+  #community .dir p,#outcome dd {font-size:9pt;line-height:1.3}
+}
+@media print {
+  #asis .pf {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+  #asis .route-time {break-inside:avoid}
+  #tasks {break-before:page;padding:2mm 0!important}
+  #tasks .tasks-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5mm;margin-top:2mm}
+  #tasks .tasks-grid>li {grid-column:span 2}
+  #tasks .tasks-grid>li:nth-last-child(-n+2) {grid-column:span 3}
+  #tasks .dir {padding:1.8mm 2mm;gap:1.5mm}
+  #tasks .dir .n {width:5mm;height:5mm;font-size:9pt}
+  #tasks .dir h3 {font-size:10pt}
+  #tasks .dir p {font-size:9pt;line-height:1.28}
+  #directions {padding:2mm 0!important}
+  #product {break-before:auto!important;break-inside:avoid}
 }
 </style></head>
 <body>
@@ -933,7 +1001,6 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   <h1>Product <span class="gt">Layer</span> <span class="platform-type">Self-service платформа</span></h1>
   <div class="platform-status">
     <span class="pill"><i aria-hidden="true"></i>Плановый запуск — январь 2027</span>
-    <span>Прототип готов, разработка начата</span>
   </div>
   <div class="platform-intro">
     <div class="card platform-purpose">
@@ -954,7 +1021,49 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   </div>
 </div></header>
 
-<section><div class="wrap">
+<section id="asis" aria-labelledby="asis-title"><div class="wrap">
+  <div class="eb">Как было и как будет</div>
+  <h2 id="asis-title">Как изменится первый запуск сервиса в SuperApp</h2>
+  <div class="pf">
+    <article class="pfl">
+      <h3>Сейчас</h3>
+      <ol class="nodes" aria-label="Действующий маршрут нового партнёра">
+        <li><span>Партнёр</span></li>
+        <li><span>Команда SuperApp</span></li>
+        <li><span>Одобрение комитета</span></li>
+        <li><span>Согласования с подразделениями</span></li>
+        <li><span>Разработка и тест</span></li>
+        <li><span>Решение комитета о выпуске</span></li>
+        <li><span>Запуск в SuperApp</span></li>
+      </ol>
+      <p class="cap">Команда SuperApp сопровождает заявку. Партнёр отдельно собирает требования и материалы у профильных команд и согласует с ними сроки.</p>
+      <p class="route-time"><strong>2–3 месяца</strong><span>Оценка Айсауле для типовой интеграции</span></p>
+    </article>
+    <article class="pfl tobe">
+      <h3>С Product Layer</h3>
+      <ol class="nodes" aria-label="Планируемый маршрут нового партнёра">
+        <li><span>Партнёр</span></li>
+        <li><span class="pl">Заявка в Product Layer</span></li>
+        <li><span>Одобрение комитета</span></li>
+        <li><span>Согласования в кабинете</span></li>
+        <li><span>Разработка и тест</span></li>
+        <li><span>Решение комитета о выпуске</span></li>
+        <li><span class="prod">Запуск в SuperApp</span></li>
+      </ol>
+      <ul class="inpl">
+        <li><b>Boxo.</b> Шина уже работает. Обновления внутри мини-приложения можно выпускать отдельно от нативных релизов SuperApp.</li>
+        <li><b>Дизайн-система.</b> Партнёр собирает макеты из готовых компонентов Figma. Библиотеку компонентов в коде ещё разрабатывают.</li>
+        <li><b>Кампании CVM.</b> Партнёр сам создаёт заявку, выбирает аудиторию и согласует материалы и дату в общем календаре.</li>
+        <li><b>Аналитика.</b> Для Amplitude, AppsFlyer, DWH и Power BI нужны права по роли. В прототипе партнёр запрашивает доступы через одну форму.</li>
+        <li><b>Техаудит.</b> Партнёр сможет подать материалы и увидеть статус в кабинете. Заключение выдадут специалисты холдинга.</li>
+      </ul>
+      <p class="cap">Прототип готов, платформа в разработке. В кабинете партнёр увидит пройденные проверки, решения экспертов и открытые замечания.</p>
+      <p class="route-time"><strong>Около месяца</strong><span>Целевой срок типовой интеграции через платформу</span></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="tasks"><div class="wrap">
   <div class="eb">Задачи платформы</div>
   <h2>Партнёр сам ведёт весь цикл в Product Layer</h2>
   <ol class="grid g2 tasks-grid">
@@ -978,56 +1087,33 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   </ol>
 </div></section>
 
-<section class="continuation brief-chapter" id="product"><div class="wrap">
-<div class="eb">Направление 1 из 5</div>
-<h2>Продуктовый подход <span class="gt">и развитие сервиса</span></h2>
-<p class="lead">Product Layer подготовил отдельные маршруты для нового партнёра, сервиса на сопровождении и зрелой команды. В каждом собраны инструкции, чек-листы и контакты специалистов, которые помогут довести сервис до запуска.</p>
+<section class="continuation brief-chapter" id="product" aria-labelledby="product-title">
+<header class="product-intro"><div class="wrap">
+  <div class="eb">Направление 1 из 5</div>
+  <h2 id="product-title"><span>Продуктовый подход</span> <span class="gt">и развитие сервиса</span></h2>
+  <p class="lead" id="quality">Проводит экспертное ревью готовых решений: проверяет продуктовую концепцию, UX/UI, требования, ключевые метрики и полноту интеграционного пакета, а также выдаёт рекомендации по доработке. Подтверждает готовность сервиса к интеграции.</p>
+</div></header>
 
-<h3 class="pl7-case">Как проверяют готовность нового сервиса к интеграции</h3>
-<ol class="service-test" aria-label="Подготовка и продуктовое ревью">
-  <li><b>Материалы партнёра</b><span>Команда показывает на макетах, какую задачу решает клиент и как проходит весь путь. Прикладывает требования к интеграции и ключевые метрики.</span></li>
-  <li><b>Экспертное ревью</b><span>Product Layer оценивает концепцию и интерфейс, сверяет требования и метрики, проверяет комплект документов.</span></li>
-  <li><b>Решение по интеграции</b><span>Партнёр получает рекомендации по доработке. Когда вопросы закрыты, Product Layer подтверждает готовность сервиса к подключению.</span></li>
-</ol>
-
-<div class="pl7-connect">
-  <div class="pl7-engine">
-    <span class="eb">Уже подключено</span>
-    <h3>Банковские функции через Boxo</h3>
-    <p>Шина встроена в SuperApp. Партнёр регистрирует мини-приложение в Boxo Dashboard и подключает единый JS SDK. Обновления внутри мини-приложения можно выпускать независимо от нативных релизов SuperApp.</p>
-    <dl class="sdk-methods" aria-label="Методы Boxo">
-      <div><dt><code>login</code></dt><dd>Вход с учётной записью SuperApp</dd></div>
-      <div><dt><code>pay</code></dt><dd>Оплата и её результат</dd></div>
-      <div><dt><code>send</code> / <code>subscribe</code></dt><dd>Обмен событиями с SuperApp</dd></div>
-      <div><dt><code>track</code></dt><dd>Сумма, валюта и состав заказа</dd></div>
-    </dl>
+<div class="wrap product-details">
+  <div class="grid g2">
+    <div class="card dir"><div class="n">1</div><div><ul class="ticks">
+      <li>Собрали документацию, методологию и контакты профильных команд по всем направлениям</li>
+      <li>Описали маршруты и бизнес-процессы работы с партнёрами, подготовили пошаговые гайды и чек-листы</li>
+    </ul></div></div>
+    <div class="card dir"><div class="n">2</div><div><ul class="ticks">
+      <li>Банковские методы собраны в один SDK, SDK подключён к банку, интеграция идёт через шину Boxo. Обновления внутри мини-приложения можно выпускать независимо от нативных релизов SuperApp.</li>
+    </ul></div></div>
+    <div class="card wide"><div class="dir"><div class="n">3</div><div><div class="kicker">Интеграции внутри лейера</div><h3>Системы, к которым подключается партнёр</h3></div></div>
+      <div class="funcs3">
+        <div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Шина SuperApp (Boxo)</h4><p>Авторизация, платежи и Custom Events через JS SDK. Для push-уведомлений нужен доступ к контуру банка.</p></div>
+        <div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Аналитика</h4><p>DWH Банка, Amplitude по таксономии SuperApp, AppsFlyer для мини-аппов</p></div>
+        <div class="func done"><span class="on"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>CVM</h4><p>Freedom Profile, маркетинговый календарь, события через Kafka Accelera</p></div>
+        <div class="func"><h4>Лояльность</h4><p>Условия и процент кешбэка согласуют с Freedom Loyalty. Быстрое подключение через шину в разработке.</p></div>
+        <div class="func"><h4>Безопасность</h4><p>ДИБ банка и техаудит холдинга, сетевое подключение (туннель)</p></div>
+        <div class="func"><h4>Поддержка</h4><p>Обучение колл-центра банка, согласование передачи обращений между CRM-системами.</p></div>
+      </div>
+    </div>
   </div>
-  <div class="partner-systems">
-    <h3>Аналитика и кампании</h3>
-    <dl class="pl7-capabilities">
-      <div><dt>Продуктовая аналитика</dt><dd>Партнёр передаёт данные в DWH банка и размечает события в Amplitude по общей таксономии SuperApp. Для мини-приложений AppsFlyer показывает, откуда приходят пользователи.</dd></div>
-      <div><dt>Маркетинг и персонализация</dt><dd>Партнёр планирует рассылки в общем календаре. События из сервиса передаются через Kafka Accelera и могут запускать коммуникацию по действию клиента.</dd></div>
-    </dl>
-  </div>
-</div>
-
-<h3 class="pl7-case">Что партнёр согласует с профильными командами</h3>
-<dl class="partner-handoffs">
-  <div><dt>Лояльность</dt><dd>С Freedom Loyalty согласуют условия и процент кешбэка. Пока партнёр подключает начисления на своей стороне. Быстрое подключение через шину в разработке.</dd></div>
-  <div><dt>Безопасность и сеть</dt><dd>Партнёр проходит проверку информационной безопасности в банке и техаудит холдинга. Сетевые команды настраивают туннель или другой доступ к банковскому контуру для push-уведомлений.</dd></div>
-  <div><dt>Поддержка клиентов</dt><dd>Партнёр готовит инструкции и FAQ для контакт-центра банка. Команды обучают операторов и согласуют, как передавать обращения между CRM-системами.</dd></div>
-</dl>
-
-<div id="quality" class="release-review">
-  <h3>Кто проверяет обновление</h3>
-  <p>Анкета в кабинете определит маршрут проверки. Для релиза уже подготовлены чек-листы приёмки.</p>
-  <dl class="release-roles">
-    <div><dt>Партнёр на сопровождении</dt><dd>Продакт и дизайнер разбирают клиентский путь и макеты. Замечания остаются в карточке. Перед релизом партнёр показывает работающую функцию и результаты тестов.</dd></div>
-    <div><dt>Зрелый партнёр</dt><dd>Команда самостоятельно проверяет и выпускает изменения в мини-приложении. Новые данные, платежи, авторизация или внешний сервис могут потребовать проверки безопасности.</dd></div>
-  </dl>
-  <p><strong>Если меняется сам SuperApp,</strong> комитет определяет приоритет. На сопровождении нужны архитектурное ревью, проверка безопасности и техаудит. Для функций с ИИ маршрут предусматривает Freedom AI и отдельное согласование с безопасностью и техаудитом холдинга.</p>
-  <p><strong>После релиза</strong> команда отслеживает конверсию, сбои и обращения клиентов. Product Layer разбирает проблемные сценарии с партнёром.</p>
-</div>
 </div></section>
 
 <header class="part" id="ds"><div class="wrap">
@@ -1210,29 +1296,27 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
 </div>
 </section>
 
-<section class="continuation brief-chapter" id="community" aria-labelledby="community-title"><div class="wrap">
-  <div class="eb">Направление 5 из 5</div>
-  <h2 id="community-title">Продуктовое <span class="gt">сообщество</span></h2>
-  <p class="lead">Команды делятся решениями, которые проверили на своих сервисах. Через Product Layer партнёр сможет найти разбор похожей задачи и обсудить детали с его автором.</p>
-  <div class="fest-program">
-    <div class="fest-intro"><h3>Product Fest</h3><p>Регулярные встречи партнёров и команды SuperApp. В программе — разборы запусков и обсуждение изменений, которые затронут сервисы.</p></div>
-    <ul class="fest-topics">
-      <li><strong>Ретроспективы запусков</strong><span>Автор показывает исходную задачу, макеты и результаты. Коллеги могут узнать, как команда проверяла гипотезу и что изменила после теста.</span></li>
-      <li><strong>Новые возможности SuperApp</strong><span>Специалисты показывают, что изменится в приложении. Партнёры разбирают с ними вопросы по своим ближайшим релизам.</span></li>
-    </ul>
-    <div class="fest-casefile" role="group" aria-label="Библиотека практик">
-      <div><b>После встречи — в библиотеку практик</b><p>В кабинете останутся макеты, условия теста, метрики и контакт автора. Другие команды смогут повторить эксперимент на своей аудитории.</p></div>
-      <div class="fest-example"><small>Пример разбора</small><strong>Повторная оплата после отказа</strong><span>Где показать кнопку и как сравнить долю завершённых заказов с контрольной группой.</span></div>
-    </div>
+<section id="community" aria-labelledby="community-title">
+  <header class="part"><div class="wrap">
+    <div class="no">Направление 5 из 5 · Продуктовое сообщество</div>
+    <h2 id="community-title">Product <span class="gt">Fest</span></h2>
+    <p class="psub">Развиваем продуктовый подход во всём SuperApp, чтобы компании становились самостоятельнее</p>
+  </div></header>
+  <div class="wrap">
+    <ol class="grid g3" aria-label="Программа Product Fest">
+      <li class="card dir"><span class="n" aria-hidden="true">1</span><div><h3>Лучшие практики</h3><p>Собираем лучшие use cases и решения партнёров и публикуем их в платформе для всех</p></div></li>
+      <li class="card dir"><span class="n" aria-hidden="true">2</span><div><h3>Регулярные встречи</h3><p>Проводим ретро, рассказываем об изменениях SuperApp, лучших кейсах и решениях</p></div></li>
+      <li class="card dir"><span class="n" aria-hidden="true">3</span><div><h3>Обмен опытом</h3><p>Консолидируем знания и делимся ими, чтобы команды учились друг у друга</p></div></li>
+    </ol>
   </div>
-</div></section>
+</section>
 
 <section class="continuation" id="timing"><div class="wrap"><p class="eb">Сроки и маршрут</p>
 <h2>От заявки до <span class="gt">релиза в SuperApp</span></h2>
 <p class="lead">Партнёр получает маршрут и комплект документов при подаче заявки. Дизайн и согласования идут параллельно. Пока разработчики подключают SDK, другие команды готовят аналитику, кампанию запуска и контакт-центр.</p>
-<figure class="rr-chart" aria-label="Ориентиры типовой интеграции. Одна треть шкалы соответствует месяцу.">
+<figure class="rr-chart" aria-label="Срок первой интеграции. Каждая треть шкалы соответствует месяцу. Штриховка показывает диапазон оценки от двух до трёх месяцев.">
   <h3>Типовая интеграция сервиса</h3>
-  <div class="rr-bar-row"><div>Без Product Layer<small>Рабочая оценка</small></div><div class="rr-scale" aria-hidden="true"><i></i></div><strong>≈ 3 месяца</strong></div>
+  <div class="rr-bar-row"><div>Без Product Layer<small>Оценка команды</small></div><div class="rr-scale" aria-hidden="true"><i class="rr-range"></i></div><strong>2–3 месяца</strong></div>
   <div class="rr-bar-row target"><div>С Product Layer<small>Целевой срок</small></div><div class="rr-scale" aria-hidden="true"><i></i></div><strong>≈ 1 месяц</strong></div>
 </figure>
 <h3>Новый сервис · 4 этапа, 20 шагов</h3>
@@ -1256,6 +1340,17 @@ footer {color:var(--muted)}main>.part:first-child{border-top:0}
   <article class="rr-little"><h3>Доступы к аналитике</h3><p class="rr-old">Около месяца →</p><p class="rr-new">Одна форма</p><small>Сегодня время уходит на отдельные обращения. Срок выдачи через единую форму измерим после запуска.</small></article>
   <article class="rr-little"><h3>Заявка на кампанию</h3><p class="rr-old">≈ 10 дней →</p><p class="rr-new">2–3 дня</p><small>Оценка команды CVM по кампаниям, которые теперь согласуют в общем календаре.</small></article>
 </div></div></section>
+
+<section id="outcome" aria-labelledby="outcome-title"><div class="wrap">
+  <div class="eb">Итог</div>
+  <h2 id="outcome-title">Задача Product Layer</h2>
+  <p class="quote">Дать компаниям экспертизу и инструменты, чтобы они сами быстрее развивали свои продукты в SuperApp и не зависели от команды SuperApp.</p>
+  <dl class="grid g3">
+    <div class="card"><dt class="kicker">Сейчас</dt><dd>При запуске нового сервиса партнёры зависят от команды SuperApp.</dd></div>
+    <div class="card"><dt class="kicker">С Product Layer</dt><dd>У партнёров появится инструмент, в котором они смогут сами создавать и запускать проекты.</dd></div>
+    <div class="card"><dt class="kicker">Эффект</dt><dd>Цель — сократить типовую интеграцию с 2–3 месяцев примерно до месяца, уменьшить число ошибок и объём ручной работы.</dd></div>
+  </dl>
+</div></section>
 
 </main><footer>Freedom SuperApp · Product Layer · 1 декабря 2026</footer>
 <dialog aria-label="Иллюстрация из библиотеки FR-T"><form method="dialog"><b></b><button>Закрыть</button></form><img alt=""></dialog><script>const block=document.querySelector('.gallery-section'),items=[...block.querySelectorAll('figure')],controls=block.querySelector('.controls'),mq=matchMedia('(max-width:719px)'),dialog=document.querySelector('dialog');

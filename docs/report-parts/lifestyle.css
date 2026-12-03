@@ -48,7 +48,7 @@
   #lifestyle .lifestyle-catalog small {font-size:11.5px}
 }
 @media print {
-  #lifestyle {--life-accent:#0b694d;--life-line:#bccdc6;--ink:#16291f;--muted:#3b5147;padding:0;border:0;break-before:page;background:#fff}
+  #lifestyle {--life-accent:#0b694d;--life-line:#bccdc6;--ink:#16291f;--muted:#3b5147;padding:0;border:0;break-before:auto;background:#fff}
   #lifestyle .lifestyle-intro {grid-template-columns:minmax(0,1fr) auto;gap:6mm;break-inside:avoid}
   #lifestyle .lifestyle-intro h2 {font-size:27pt;margin:1mm 0 2mm}
   #lifestyle .lifestyle-lead,#lifestyle .lifestyle-year header p,#lifestyle .lifestyle-total span {font-size:9pt;line-height:1.3}

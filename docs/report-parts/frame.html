@@ -7,7 +7,15 @@ $head
 .report-index {position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line2)}
 .report-index .wrap {display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:54px;padding-block:7px}
 .report-index h1 {margin:0;font-size:17px;line-height:1.2;letter-spacing:-.02em}
-.report-index nav {display:flex;gap:clamp(10px,1.5vw,18px);align-items:center}
+.report-index nav {display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.report-index [hidden] {display:none}
+.report-menu-toggle {margin-left:auto;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--line2);border-radius:7px;background:var(--surf);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.report-menu-toggle::after {content:"▾";color:var(--mint)}
+.report-menu-toggle[aria-expanded="true"]::after {content:"▴"}
+.report-pending {border-block-start:1px solid var(--line2);padding:clamp(20px,3vw,34px) 0;background:var(--surf)}
+.report-pending .wrap {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 22px}
+.report-pending h2 {margin:0;font-size:clamp(24px,2.5vw,32px)}
+.report-pending p {margin:0;font-size:14px;color:var(--muted)}
 .report-index a {white-space:nowrap;text-decoration:none}
 .report-index a:hover,.report-index a:focus-visible {text-decoration:underline}
 .report-index a,.report-footer a {font-size:14px;color:var(--ink);text-decoration-color:var(--dim);text-underline-offset:4px}
@@ -16,24 +24,23 @@ html {scroll-behavior:auto;scroll-padding-top:65px}
 #pl .report-layer-title {margin:9px 0 0;font-size:44px;line-height:1.02;letter-spacing:-.025em;font-weight:800}
 .report-footer .wrap {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 @media (min-width:720px) {#pl .report-layer-title {font-size:60px}}
-@media (min-width:600px) and (max-width:1030px) {
+@media (min-width:701px) and (max-width:1100px) {
   .report-index .wrap {flex-direction:column;align-items:start;gap:5px}
-  .report-index nav {flex-wrap:wrap;gap:3px 12px}
-  html {scroll-padding-top:88px}
+  html {scroll-padding-top:95px}
 }
-@media (max-width:599px) {
-  .report-index .wrap {align-items:start;flex-direction:column;gap:4px;padding-block:8px}
+@media (max-width:700px) {
+  .report-index .wrap {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;min-height:49px}
   .report-index h1 {font-size:15px}
-  .report-index nav {display:grid;grid-template-columns:repeat(3,auto);gap:3px 14px}
-  .report-index nav a {font-size:13px}
-  html {scroll-padding-top:115px}
-}
-@media (max-width:365px) {
-  .report-index nav {gap:3px 8px}
-  .report-index nav a {font-size:12px}
+  .report-index nav {grid-column:1/-1;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px}
+  .report-index nav a {font-size:13px;white-space:normal;padding:4px 0}
+  .report-menu-toggle:not([hidden]) {display:flex;font-size:13px}
+  html {scroll-padding-top:60px}
 }
 @media print {
   .report-index {display:none}
+  .report-pending {padding:2mm 0;break-inside:avoid;background:white}
+  .report-pending h2 {font-size:12pt}
+  .report-pending p {font-size:9pt}
   #pl {break-before:page}
   #pl .report-layer-title {font-size:24pt;margin:1mm 0}
   .report-footer a {display:none}
@@ -49,22 +56,68 @@ $invest_css
 <body>
 <header class="report-index" id="report-start"><div class="wrap">
   <h1>Отчёт Freedom SuperApp</h1>
-  <nav aria-label="Разделы отчёта"><a href="#december-release">Релиз декабря</a><a href="#pl">Product Layer</a><a href="#communications">Коммуникации</a><a href="#lifestyle">Лайфстайл</a><a href="#health">Моё здоровье</a><a href="#auto">Моё авто</a><a href="#invest">Инвест-раздел</a></nav>
+  <button type="button" class="report-menu-toggle" aria-controls="report-sections" aria-expanded="false" hidden>Разделы</button>
+  <nav id="report-sections" aria-label="Разделы отчёта">
+    <a href="#lifestyle">Лайфстайл</a>
+    <a href="#bus">Шина</a>
+    <a href="#health">Моё здоровье</a>
+    <a href="#auto">Моё авто</a>
+    <a href="#december-release">Декабрьский релиз</a>
+    <a href="#esim">E-Sim</a>
+    <a href="#pl">Product Layer</a>
+    <a href="#communications">Коммуникации</a>
+    <a href="#fads">FADS</a>
+    <a href="#invest">Инвестиции</a>
+  </nav>
 </div></header>
 <main id="brief">
+$lifestyle
+$bus
+$health
+$auto
 $release
+<section id="esim" class="report-pending" aria-labelledby="esim-title">
+  <div class="wrap"><h2 id="esim-title">E-Sim</h2><p>Материалы ожидаются</p></div>
+</section>
 <article aria-label="Product Layer">
 $layer
 </article>
 $communications
-$lifestyle
-$health
-$auto
+<section id="fads" class="report-pending" aria-labelledby="fads-title">
+  <div class="wrap"><h2 id="fads-title">FADS</h2><p>Материалы ожидаются</p></div>
+</section>
 $invest
 </main>
-<footer class="report-footer"><div class="wrap"><span>Freedom SuperApp · Отчёт акционеру · 3 декабря 2026</span><a href="#december-release">К началу отчёта ↑</a></div></footer>
+<footer class="report-footer"><div class="wrap"><span>Freedom SuperApp · Отчёт акционеру · 3 декабря 2026</span><a href="#lifestyle">К началу отчёта ↑</a></div></footer>
 $tools
 <script>
+const sectionLinks = document.getElementById('report-sections');
+const menuToggle = document.querySelector('.report-menu-toggle');
+const smallScreen = window.matchMedia('(max-width:700px)');
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  sectionLinks.hidden = !open;
+}
+
+function adaptReportMenu() {
+  menuToggle.hidden = !smallScreen.matches;
+  setMenuOpen(!smallScreen.matches);
+}
+
+menuToggle.addEventListener('click', () => setMenuOpen(sectionLinks.hidden));
+sectionLinks.addEventListener('click', event => {
+  if (smallScreen.matches && event.target.closest('a')) setMenuOpen(false);
+});
+document.querySelector('.report-index').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && smallScreen.matches && !sectionLinks.hidden) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+smallScreen.addEventListener('change', adaptReportMenu);
+adaptReportMenu();
+
 for (const image of document.querySelectorAll('#invest figure img')) {
   const button = document.createElement('button');
   button.type = 'button';

@@ -40,7 +40,7 @@
   #december-release .dec-tasks summary {min-height:40px;align-items:center}
 }
 @media print {
-  #december-release {--ink:#13232b;--muted:#38505b;--dec-accent:#006e59;--dec-line:#c4d3d1;--dec-panel:#fff;background:white!important;padding:0;break-before:auto}
+  #december-release {--ink:#13232b;--muted:#38505b;--dec-accent:#006e59;--dec-line:#c4d3d1;--dec-panel:#fff;background:white!important;padding:0;break-before:page}
   #december-release .dec-cover {display:flex}
   #december-release .dec-cover h2 {font-size:25pt;margin:1.5mm 0}
   #december-release .dec-cover h2 span {display:inline}

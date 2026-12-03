@@ -50,7 +50,6 @@ def build_report():
     communications = part("communications.html").replace(
         "<!-- COMMUNICATION TECHNOLOGY -->", part("comms-tech.html")
     ).replace("<!-- COMMUNICATION ROADMAP -->", part("comms-roadmap.html"))
-    lifestyle = part("lifestyle.html").replace("<!-- LIFESTYLE BUS -->", part("lifestyle-bus.html"))
     report = frame.substitute(
         head=head.strip(),
         release=part("december-release.html"),
@@ -60,7 +59,8 @@ def build_report():
         communications_css="\n".join(part(f"{name}.css") for name in ("communications", "comms-tech", "comms-roadmap")),
         communications=inline_media(communications),
         lifestyle_css=part("lifestyle.css") + "\n" + part("lifestyle-bus.css"),
-        lifestyle=inline_media(lifestyle),
+        lifestyle=inline_media(part("lifestyle.html")),
+        bus=part("lifestyle-bus.html"),
         health_css=part("health.css"),
         health=inline_media(part("health.html")),
         auto_css=part("auto.css"),

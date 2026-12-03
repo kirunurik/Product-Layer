@@ -13,20 +13,11 @@
 #invest h4 {margin: 0}
 #invest figure {margin: 0; min-width: 0}
 #invest img {display: block; max-width: 100%; height: auto}
-#invest .invest-cover {
-  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.12fr);
-  gap: clamp(22px, 4vw, 58px); align-items: center;
-}
-#invest .invest-intro {max-width: 35ch; margin-top: 18px; color: var(--muted); font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5}
+#invest .invest-intro {max-width: 64ch; margin-top: 18px; color: var(--muted); font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5}
 #invest .invest-release, #invest .invest-group {margin-top: clamp(30px, 4.5vw, 58px); border-top: 1px solid var(--iv-line); padding-top: clamp(20px, 3vw, 34px)}
-#invest .invest-chapter-head {display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: end; margin-bottom: 18px}
+#invest .invest-chapter-head {margin-bottom: 18px}
 #invest .invest-mvp-intro {margin-top: 10px; color: var(--muted); font-size: clamp(16px, 1.8vw, 21px); line-height: 1.42}
 #invest .invest-mvp-intro strong {color: var(--ink); font-weight: 650}
-#invest .invest-original {width: clamp(109px, 13vw, 136px)}
-#invest .invest-original-cover {width: 100%}
-#invest .invest-original img {width: 100%; border: 1px solid var(--iv-line); border-radius: 6px}
-#invest .invest-original-cover img {border-radius: 15px}
-#invest .invest-original figcaption {margin-top: 4px; color: var(--muted); text-align: right; font-size: 12px; line-height: 1.35}
 #invest .invest-zoom {display: block; position: relative; width: 100%; padding: 0; background: transparent; color: var(--ink); border: 0; border-radius: 6px; cursor: zoom-in; font: inherit}
 #invest .invest-zoom::after {content: '⤢'; position: absolute; right: 5px; bottom: 5px; display: grid; width: 26px; height: 26px; place-items: center; border: 1px solid #728483; border-radius: 50%; background: #15211fea; color: #fff; font: 18px/1 system-ui}
 #invest .invest-zoom:hover::after {background: #294b3f}
@@ -56,14 +47,12 @@
   #invest .invest-cards-4 {grid-template-columns: repeat(2, minmax(0, 1fr))}
 }
 @media (max-width: 720px) {
-  #invest .invest-cover {grid-template-columns: 1fr; gap: 16px}
-  #invest .invest-original-cover {max-width: 520px}
   #invest .invest-status {grid-template-columns: 1fr 1.35fr; gap: 12px; padding: 13px 15px}
   #invest .invest-status > p {grid-column: 1/-1; border-top: 1px solid var(--iv-line); padding-top: 9px}
   #invest .invest-status p strong {display: inline; margin-left: .6em}
   #invest .invest-scope {columns: 1}
   #invest .invest-scope li:nth-child(9) {break-after: auto}
-  #invest .invest-chapter-head {align-items: center; gap: 12px; margin-bottom: 14px}
+  #invest .invest-chapter-head {margin-bottom: 14px}
   #invest .invest-cards {grid-template-columns: 1fr; gap: 8px}
   #invest .invest-card {display: grid; grid-template-columns: minmax(96px, 32%) minmax(0, 1fr); align-items: center}
   #invest .invest-device {display: grid; align-items: center; height: 100%; padding: 6px 4px}
@@ -71,25 +60,19 @@
   #invest .invest-card figcaption {padding: 10px 13px}
 }
 @media (max-width: 400px) {
-  #invest .invest-chapter-head {grid-template-columns: minmax(0, 1fr) 88px}
-  #invest .invest-original:not(.invest-original-cover) {width: 88px}
-  #invest .invest-original figcaption {font-size: 11px}
   #invest .eb {font-size: 10.5px; letter-spacing: .11em}
   #invest .invest-status {grid-template-columns: 1fr}
   #invest .invest-card figcaption {padding-inline: 10px}
 }
 @media print {
   #invest {--iv-line: #c0ccc8; --iv-accent: #18513d; --iv-device: #0b0c11; break-before: page; background: white; color: #14241f}
-  #invest .invest-cover {grid-template-columns: 1.1fr .9fr; break-inside: avoid; gap: 4mm}
+  #invest .invest-cover {break-inside: avoid}
   #invest h2 {font-size: 26pt}
   #invest h3 {font-size: 19pt}
   #invest .invest-intro, #invest .invest-mvp-intro {font-size: 10pt; margin-top: 2mm}
   #invest .invest-release, #invest .invest-group {border-top: .25mm solid var(--iv-line); margin-top: 5mm; padding-top: 4mm}
   #invest .invest-group {break-inside: avoid}
-  #invest .invest-chapter-head {grid-template-columns: 1fr auto; margin-bottom: 2mm; break-after: avoid}
-  #invest .invest-original {width: 26mm}
-  #invest .invest-original-cover {width: 100%}
-  #invest .invest-original figcaption {font-size: 7pt}
+  #invest .invest-chapter-head {margin-bottom: 2mm; break-after: avoid}
   #invest .invest-status {grid-template-columns: 1fr 1.4fr .8fr; gap: 3mm; padding: 2.5mm; margin: 2mm 0; break-inside: avoid}
   #invest .invest-status h4, #invest .invest-status ul, #invest .invest-status > p {font-size: 9pt}
   #invest .invest-status > p {grid-column: auto; border: 0; padding: 0}

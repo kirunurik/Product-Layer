@@ -123,3 +123,33 @@
   #auto .auto-focus h3 span {display:inline;font-size:9pt}
   #auto .auto-focus dl {gap:3mm}
 }
+
+#auto .auto-state {margin-top:22px}
+@media (min-width:761px) {
+  #auto .auto-gallery figure:nth-child(n) {grid-column:span 3}
+  #auto .auto-gallery figure .auto-shot {height:clamp(140px,15vw,190px)}
+}
+#auto .auto-sto {border-left-color:#f2c35b}
+#auto .auto-sto h3 span,#auto .sf-s.nx {color:#f2c35b}
+#auto .sto-lead {margin:-4px 0 14px;font-size:15px;color:var(--muted)}
+#auto .sto-feats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#auto .sto-feats>div {
+  display:flex;flex-direction:column;gap:6px;padding:14px 16px;
+  border:1px solid var(--line2);border-radius:14px;background:rgba(255,255,255,.02);
+}
+#auto .sf-t {font-size:16px;font-weight:700}
+#auto .sf-d {flex:1;font-size:14px;line-height:1.45;color:var(--muted)}
+#auto .sf-s {
+  align-self:start;padding:3px 9px;border:1px solid currentColor;border-radius:999px;
+  font-size:12.5px;font-weight:650;color:var(--auto-accent);
+}
+#auto .sto-pentest {
+  margin-top:18px;padding:14px 16px;border:1px solid rgba(242,195,91,.3);
+  border-radius:12px;background:rgba(242,195,91,.08);
+}
+#auto .sto-pentest b {color:var(--ink)}
+#auto .sto-pentest>b {color:#f2c35b}
+#auto .sto-pentest p {margin-top:6px;font-size:15px;line-height:1.5;color:var(--muted)}
+@media (max-width:760px) {
+  #auto .sto-feats {grid-template-columns:1fr}
+}

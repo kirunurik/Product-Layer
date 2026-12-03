@@ -6,7 +6,7 @@
 
 1. [Лайфстайл](docs/shareholder-report.html#lifestyle) — 24 запуска сервисов за 2025–2026 годы.
 2. [Шина Boxo](docs/shareholder-report.html#bus) — пять компонентов шины, путь запуска через SDK и девять сервисов на этапе интеграции.
-3. [Моё здоровье](docs/shareholder-report.html#health) — возможности сервиса, аудитория, результаты медицинских партнёров и следующие подключения.
+3. [Моё здоровье](docs/shareholder-report.html#health) — показатели раздела и Apple Health, функции на главной, результаты iDoctor, Freedom DNA и INVIVO, аптека, SuperJournal и следующие подключения.
 4. [Моё авто](docs/shareholder-report.html#auto) — возможности мини-приложения, подключённые сервисы и ход интеграций.
 5. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 20 задач.
 6. [eSIM](docs/shareholder-report.html#esim) — результаты двух версий с ноября 2025 года, возможности единой eSIM, предложение Freedom Travel и пять функций в разработке.

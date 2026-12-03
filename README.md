@@ -36,10 +36,10 @@
 
 | Направление | Автор | Редактируемая справка | Оригинал |
 | --- | --- | --- | --- |
-| Дизайн-система | Никита (предыдущая редакция) | [Глава справки акционеру](docs/shareholder-brief.html#ds) | [Редакция 321](docs/sources/shareholder-321-2026-12-02.html#ds) · [Предыдущая редакция Никиты](docs/sources/nikita-shareholder-brief-2026-12-02.html#ds) |
+| Дизайн-система | Никита (предыдущая редакция) | [Глава справки акционеру](docs/shareholder-brief.html#ds) | [Редакция DSKA](docs/sources/dska-2026-12-03.html#ds) · [Редакция 321](docs/sources/shareholder-321-2026-12-02.html#ds) · [Предыдущая редакция Никиты](docs/sources/nikita-shareholder-brief-2026-12-02.html#ds) |
 | CVM и персонализация | Майя | [Глава справки акционеру](docs/shareholder-brief.html#cvm) · [Подробно о планировании кампаний и оценке эффекта](docs/cvm.md) | [Редакция с ноябрьскими кампаниями](docs/sources/maya-cvm-2026-12-03-v2.html) · [Первая редакция от 3 декабря](docs/sources/maya-cvm-2026-12-03.html) · [Версия от 2 декабря](docs/sources/maya-cvm-personalizaciya-2026-12-02.html) · [Подробная справка](docs/sources/cvm.html) |
 | Продуктовая аналитика | Алишер | [Доступы, передача данных, разметка Amplitude и самостоятельная аналитика](docs/analytics.md) | [HTML](docs/sources/analytics.html) |
-| Продуктовый подход и развитие сервиса | Айсауле | [Продуктовое ревью и интеграции](docs/shareholder-brief.html#product) | [HTML от 2 декабря 2026 года](docs/sources/aisaule-product-layer-2026-12-02.html) |
-| Продуктовое сообщество | Айсауле | [Product Fest и библиотека практик](docs/shareholder-brief.html#community) | [HTML от 2 декабря 2026 года](docs/sources/aisaule-product-layer-2026-12-02.html#fest) |
+| Продуктовый подход и развитие сервиса | Айсауле | [Продуктовое ревью и интеграции](docs/shareholder-brief.html#product) | [Редакция от 3 декабря](docs/sources/product-layer-directions-1-and-5-2026-12-03.html#product) · [HTML от 2 декабря](docs/sources/aisaule-product-layer-2026-12-02.html) |
+| Продуктовое сообщество | Айсауле | [Product Fest и библиотека практик](docs/shareholder-brief.html#community) | [Редакция от 3 декабря](docs/sources/product-layer-directions-1-and-5-2026-12-03.html#community) · [HTML от 2 декабря](docs/sources/aisaule-product-layer-2026-12-02.html#fest) |
 
 [Правила работы](AGENTS.md) · [История изменений](CHANGELOG.md)

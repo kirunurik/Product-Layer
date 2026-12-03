@@ -883,7 +883,85 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   .expertise-links a::after {display:none}
 }
 
-/* Конструктор экранов и план работ из редакции 321. */
+/* Пути партнёра и план работ из DSKA. */
+.design-details .ex {list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.design-details .ex li {background:linear-gradient(160deg,rgba(56,255,212,.10),rgba(2,177,64,0) 55%),var(--surf);border:1px solid rgba(56,255,212,.25);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.design-details .ex-ic {width:42px;height:42px;border-radius:13px;background:var(--grad);color:#04241A;display:grid;place-items:center;margin-bottom:8px}
+.design-details .ex b {font-size:17px;line-height:1.25}
+.design-details .ex li>span:last-child {font-size:14px;line-height:1.45;color:var(--muted)}
+.design-details .pbox {margin-top:30px;padding:6px 24px 24px;border-radius:28px;border:1px solid var(--line2)}
+.design-details .pbox>h3 {margin-top:22px}
+.design-details .pbox.old {background:linear-gradient(180deg,rgba(255,90,95,.06),rgba(255,90,95,.015));border-color:rgba(255,90,95,.22)}
+.design-details .pbox.new {background:linear-gradient(180deg,rgba(56,255,212,.06),rgba(56,255,212,.015));border-color:rgba(56,255,212,.25)}
+.design-details .pbox .po, .design-details .pbox .pp {margin-bottom:0}
+.design-details .pbox+.pbox {margin-top:16px}
+.design-details .pbox+h3 {margin-top:34px}
+@media(max-width:719px) {
+.design-details .ex {grid-template-columns:1fr 1fr;gap:10px}
+.design-details .ex li {padding:14px}
+.design-details .pbox {padding:4px 14px 16px;border-radius:22px}
+}
+@media(max-width:400px) {
+.design-details .ex {grid-template-columns:1fr}
+}
+@media print {
+.design-details .ex li {padding:2mm;background:#f5f8f7}
+.design-details .ex li>span:last-child {font-size:8.5pt}
+.design-details .pbox {padding:1mm 3mm 3mm;margin-top:3mm}
+}
+.design-details .pcount {display:inline-flex;align-items:center;height:24px;padding:0 10px;margin-right:10px;border-radius:99px;font-size:12.5px;font-weight:700;vertical-align:1px}
+.design-details .pcount.bad {background:rgba(255,90,95,.14);color:#ff8a8e;border:1px solid rgba(255,90,95,.35)}
+.design-details .pcount.good {background:var(--tint);color:var(--mint);border:1px solid rgba(56,255,212,.35)}
+.design-details .po {list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px}
+.design-details .po li {position:relative;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.design-details .po li:not(:nth-child(4n))::after {content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--dim)}
+.design-details .po li:last-child::after {content:none}
+.design-details .po i {font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--dim)}
+.design-details .po b {font-size:15px;line-height:1.25}
+.design-details .po span {font-size:13px;line-height:1.4;color:var(--muted)}
+.design-details .po em {align-self:flex-start;margin-top:6px;font-style:normal;font-size:11.5px;font-weight:700;padding:3px 8px 3px 20px;border-radius:99px;background:rgba(255,90,95,.14);color:#ff8a8e;position:relative}
+.design-details .po em::before {content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#ff5a5f}
+.design-details .po li.pain {border-color:rgba(255,90,95,.32);background:linear-gradient(160deg,rgba(255,90,95,.08),rgba(255,90,95,0) 55%),var(--surf)}
+.design-details .po li.pain i {color:#ff8a8e}
+.design-details .po li.end {opacity:.75}
+@media(max-width:719px) {
+.design-details .po {grid-template-columns:1fr 1fr;gap:10px 14px}
+.design-details .po li:not(:nth-child(4n))::after {content:none}
+.design-details .po li:nth-child(odd):not(:last-child)::after {content:"→";right:-12px}
+}
+@media print {
+.design-details .po {gap:1.5mm 3mm}
+.design-details .po li {padding:1.5mm 2mm;background:#f5f8f7}
+.design-details .po span {font-size:8pt}
+.design-details .po b {font-size:9.5pt}
+.design-details .po em {font-size:7.5pt}
+}
+.design-details .ds7 .ds7-sub {margin:-6px 0 14px;font-size:15px;color:var(--muted)}
+.design-details .ds7>h3:first-child {margin-top:8px}
+.design-details .ds7>.ds7-race {max-width:760px}
+.design-details .pp {list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:pp}
+.design-details .pp li {position:relative;counter-increment:pp;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.design-details .pp li+li::before {content:"";position:absolute;left:-12px;top:34px;width:12px;height:2px;background:var(--grad)}
+.design-details .pp li::after {content:"0" counter(pp);position:absolute;right:16px;top:16px;font-size:13px;font-weight:700;color:var(--dim);letter-spacing:.08em}
+.design-details .pp-ic {width:40px;height:40px;border-radius:12px;background:var(--tint2);color:var(--mint);display:grid;place-items:center;margin-bottom:6px}
+.design-details .pp li:last-child {border-color:rgba(56,255,212,.35);background:linear-gradient(150deg,rgba(56,255,212,.12),rgba(2,177,64,0) 60%),var(--surf)}
+.design-details .pp li:last-child .pp-ic {background:var(--grad);color:#04241A}
+.design-details .pp b {font-size:16px;line-height:1.25}
+.design-details .pp li>span:last-child {font-size:14px;line-height:1.45;color:var(--muted)}
+@media(max-width:719px) {
+.design-details .pp {grid-template-columns:1fr 1fr;gap:10px}
+.design-details .pp li+li::before {display:none}
+.design-details .pp li {padding:14px}
+}
+@media(max-width:400px) {
+.design-details .pp {grid-template-columns:1fr}
+}
+@media print {
+.design-details .pp {gap:2mm}
+.design-details .pp li {padding:2mm;border-radius:2mm;background:#f5f8f7}
+.design-details .pp li>span:last-child {font-size:8.5pt}
+.design-details .pp b {font-size:10pt}
+}
 .design-details .rm{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
 .design-details .rm::before{content:"";position:absolute;left:14px;right:14px;top:14px;height:2px;background:var(--line2)}
 .design-details .rm::after{content:"";position:absolute;left:14px;top:14px;height:2px;width:calc((100% - 42px) / 4 + 14px);background:var(--grad);box-shadow:0 0 12px rgba(56,255,212,.5)}
@@ -926,77 +1004,7 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 }
 @media print{.design-details .rm{gap:2mm}.design-details .rm-card{padding:2mm;border-radius:2mm;background:#f5f8f7}.design-details .rm-card>span{font-size:8.5pt}.design-details .rm-card b{font-size:10pt}.design-details .rm-prompt{display:none}.design-details .rm-effect{padding:2mm;background:#f5f8f7}.design-details .now .rm-dot i{animation:none}}
 
-.design-details .kit{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
-.design-details .kit>li{position:relative;min-width:0}
-.design-details .kit>li+li::before{content:"→";position:absolute;left:-26px;top:126px;color:var(--mint);font-size:20px;font-weight:700}
-.design-details .kit>li>b{display:block;margin-top:14px;font-size:17px}
-.design-details .kit>li>span{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--muted)}
-.design-details .kit-art{height:272px;border-radius:18px;background:var(--surf);border:1px solid var(--line2);display:grid;place-items:center;position:relative;overflow:hidden}
-@media(max-width:719px){.design-details .kit{grid-template-columns:1fr;gap:30px}.design-details .kit>li+li::before{content:"↓";left:50%;top:-26px;transform:translateX(-50%)}.design-details .kit-art{height:262px}}
-.design-details .kit-art{background:radial-gradient(120% 90% at 50% 0%,rgba(78,188,115,.16),rgba(78,188,115,0) 60%),var(--surf)}
-.design-details .fr{--g:#4ebc73;--gp:#2e8452;--page:#f7f7f7;--cont:#fff;--sub:#eaeced;--t1:#0f0f0f;--t2:#3a3a3c;--t3:#636366;--ph:#8e8e93;--line:#eaeced;--red:#ff3347;
- font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Onest,system-ui,sans-serif;color:var(--t1);-webkit-font-smoothing:antialiased;line-height:1.2}
-.design-details .fr b{font-weight:600}
-.design-details .fr-phone{position:absolute;left:50%;top:14px;width:390px;height:620px;margin-left:-195px;transform:scale(.4);transform-origin:50% 0;border-radius:56px;border:10px solid #1b1f22;box-shadow:0 0 0 1.5px #3a4a50,0 30px 60px rgba(0,0,0,.5);overflow:hidden;background:var(--page)}
-.design-details .fr-scr{position:absolute;inset:0;background:var(--page)}
-.design-details .fr-sb{height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 34px;font-size:16px}
-.design-details .fr-sb i{width:66px;height:12px;border-radius:4px;background:linear-gradient(90deg,#0f0f0f 0 70%,transparent 70% 76%,#0f0f0f 76%)}
-.design-details .fr-nav{padding:6px 16px 8px}.design-details .fr-nav svg{display:block;color:var(--t1)}
-.design-details .fr-nav h4{margin:12px 0 0;font-size:32px;line-height:34px;font-weight:700;letter-spacing:-.01em}
-.design-details .fr-body{display:flex;flex-direction:column;gap:16px;padding-top:8px}
-.design-details .fr-p{padding:0 16px}
-.design-details .fr-search{height:44px;border-radius:14px;background:var(--sub);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ph);font-size:16px}
-.design-details .fr-chips{display:flex;gap:8px;white-space:nowrap;margin-right:-16px;overflow:hidden}
-.design-details .fr-chips span{height:36px;padding:0 16px;border-radius:16px;border:1px solid #d1d1d6;display:inline-flex;align-items:center;font-size:15px;font-weight:500;background:#fff}
-.design-details .fr-chips span.on{background:#0f0f0f;border-color:#0f0f0f;color:#fff}
-.design-details .fr-cont{background:var(--cont);border-radius:24px;padding:16px;box-shadow:0 1px 10px rgba(0,0,0,.05)}
-.design-details .fr-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.design-details .fr-title b{font-size:20px;font-weight:700}.design-details .fr-title span{font-size:15px;font-weight:600;color:var(--g)}
-.design-details .fr-row{display:flex;gap:8px;margin-right:-16px;overflow:hidden}
-.design-details .fr-pc{flex:none;width:124px;display:flex;flex-direction:column;gap:8px}
-.design-details .fr-media{position:relative;height:124px;border-radius:20px;background:#f2f3f4;display:grid;place-items:center}
-.design-details .fr-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:8px;background:var(--red);color:#fff;font-size:12px;font-weight:600}
-.design-details .fr-media .fr-tag{position:absolute;left:8px;top:8px}
-.design-details .fr-add{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:16px;background:#fff;color:var(--g);display:grid;place-items:center;box-shadow:0 0 8px rgba(0,0,0,.04),0 4px 8px rgba(0,0,0,.08)}
-.design-details .fr-info{padding-left:4px;display:flex;flex-direction:column;gap:2px}
-.design-details .fr-price{font-size:16px}.design-details .fr-price.sale{color:var(--red)}
-.design-details .fr-info s{font-size:13px;color:var(--t3);text-decoration-color:var(--red)}
-.design-details .fr-info span{font-size:13px;color:var(--t2);line-height:17px}
-.design-details .fr-lg{background:var(--cont);border-radius:24px;box-shadow:0 1px 10px rgba(0,0,0,.05)}
-.design-details .fr-li{display:flex;align-items:center;gap:12px;min-height:72px;padding:0 16px}
-.design-details .fr-asset{flex:none;width:40px;height:40px;border-radius:14px;background:rgba(78,188,115,.2);color:var(--g);display:grid;place-items:center}
-.design-details .fr-ct{flex:1;display:flex;flex-direction:column;gap:2px}.design-details .fr-ct b{font-size:16px}.design-details .fr-ct span{font-size:14px;color:var(--t3)}
-.design-details .fr-chev{color:#aeaeb2;display:flex}
-.design-details .fr-bottom{position:absolute;left:0;right:0;bottom:0;padding:24px 0 30px;background:linear-gradient(rgba(247,247,247,0),var(--page) 40%)}
-.design-details .fr-btn{height:56px;border-radius:999px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600}
-/* сборка: пустые места под детали + детали «на подлёте» */
-.design-details .build .fr-p>*{outline:2.5px dashed rgba(78,188,115,.9);outline-offset:3px}
-.design-details .build .fr-p:nth-child(3)>*{transform:translate(40px,-14px) rotate(4deg);box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.design-details .build .fr-p:nth-child(4){position:relative}
-.design-details .build .fr-p:nth-child(4)>*{transform:translate(-36px,22px) rotate(-5deg);box-shadow:0 18px 40px rgba(0,0,0,.18)}
-.design-details .build .fr-bottom .fr-btn{transform:translateY(-6px) rotate(2deg);outline:2.5px dashed rgba(78,188,115,.9);outline-offset:3px}
-.design-details .build .fr-sb,.design-details .build .fr-nav{opacity:.35}
-/* россыпь деталей */
-.design-details .loose{position:absolute;inset:0}
-.design-details .lz{position:absolute;transform-origin:0 0}
-.design-details .lz>*{box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.design-details .lz .fr-tag,.design-details .lz .fr-chips{box-shadow:none}
-.design-details .z1{left:6%;top:9%;width:280px;transform:scale(.5) rotate(-4deg)}
-.design-details .z2{left:57%;top:8%;transform:scale(.62) rotate(6deg)}.design-details .z2 .fr-pc{background:#fff;padding:8px;border-radius:24px 24px 20px 20px}
-.design-details .z3{left:12%;top:30%;transform:scale(.85) rotate(-9deg)}
-.design-details .z4{left:12%;top:47%;transform:scale(.62) rotate(3deg)}.design-details .z4 .fr-chips{margin:0}
-.design-details .z5{left:6%;top:63%;width:330px;transform:scale(.5) rotate(2deg)}
-.design-details .z6{left:40%;top:83%;width:250px;transform:scale(.52) rotate(-5deg)}
-@media(max-width:719px){.design-details .fr-phone{transform:scale(.38)}}
-
-@media print{.design-details .kit{gap:4mm}.design-details .kit-art{height:45mm;background:#f5f8f7}.design-details .kit>li+li::before{left:-3.5mm;top:20mm}.design-details .kit>li>b{font-size:10pt;margin-top:1.5mm}.design-details .kit>li>span{font-size:8.5pt}}
-
 @media print {
-  .design-details .kit {margin-top:2mm;gap:4mm;grid-template-columns:repeat(3,minmax(0,1fr))}
-  .design-details .kit-art {height:40mm}
-  .design-details .fr-phone {top:1.2mm;transform:scale(.225)}
-  .design-details .loose {width:145%;height:145%;transform:scale(.69);transform-origin:0 0}
-  .design-details .kit>li+li::before {top:16mm}
   .design-details .ds7 {margin-top:2mm}
   .design-details .rm {margin-top:1mm;gap:2mm;grid-template-columns:repeat(4,minmax(0,1fr))}
   .design-details .rm>li {gap:1mm;flex-direction:column}
@@ -1017,12 +1025,86 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   .design-details .rm-effect strong {font-size:17pt;color:#087557;background:none}
 }
 
-/* Три цели дизайн-системы в редакции Никиты лежат на одном уровне. */
-.ds-assembly .ds7-goals li,
-.ds-assembly .ds7-goals li:last-child {
-  margin-left:0;
-  align-items:center;
-  background:var(--surf)
+@media screen and (min-width:720px) and (max-width:940px) {
+  .design-details .ex,.design-details .pp {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .design-details .pp li:nth-child(odd)::before {display:none}
+  .design-details .rm {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .design-details .rm::before,.design-details .rm::after {display:none}
+  .design-details .po {gap:10px}
+  .design-details .po li {padding:10px}
+  .design-details .po li::after {display:none}
+}
+@media screen and (max-width:540px) {
+  .design-details .po {grid-template-columns:minmax(0,1fr)}
+  .design-details .po li::after {display:none}
+}
+@media print {
+  .design-details .ds7 h3 {font-size:11pt;line-height:1.18;margin:2.6mm 0 1.3mm}
+  .design-details .ds7>h3:first-child {margin-top:0}
+  .design-details .ex,.design-details .po,.design-details .pp {grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5mm 2mm}
+  .design-details .ex,.design-details .po,.design-details .pp,.design-details .rm {break-inside:avoid}
+  .design-details .ex li,.design-details .pp li {padding:1.5mm 2mm;gap:.7mm;border-radius:2mm}
+  .design-details .ex-ic,.design-details .pp-ic {width:4.5mm;height:4.5mm;margin:0;border-radius:1mm}
+  .design-details .ex-ic svg,.design-details .pp-ic svg {width:3.5mm;height:3.5mm}
+  .design-details .ex b,.design-details .pp b,.design-details .po b {font-size:8.5pt;line-height:1.15}
+  .design-details .ex li>span:last-child,.design-details .pp li>span:last-child,.design-details .po span {font-size:8pt;line-height:1.17}
+  .design-details .pbox {margin-top:2mm;padding:1mm 2mm 2mm;border-radius:2mm;break-inside:avoid}
+  .design-details .pbox>h3 {margin:1.2mm 0}
+  .design-details .pbox+.pbox {margin-top:1.7mm}
+  .design-details .ds7 .ds7-sub {margin:0 0 1.3mm;font-size:8.5pt}
+  .design-details .pcount {height:auto;padding:.2mm 1.2mm;font-size:8pt;margin-right:2mm}
+  .design-details .pcount.bad,.design-details .po li.pain i,.design-details .po em {color:#893c3b}
+  .design-details .po li {padding:1mm 1.5mm;gap:.35mm;border-radius:1.5mm}
+  .design-details .po i,.design-details .po em {font-size:7.5pt;line-height:1.14}
+  .design-details .po em {margin-top:.6mm;padding:.4mm 1mm}
+  .design-details .po em::before,.design-details .po li::after,.design-details .pp li+li::before {display:none}
+  .design-details .pp li::after {top:1.2mm;right:2mm;font-size:7.5pt}
+  .design-details .ds7-race {padding:1.5mm 2mm;gap:1mm}
+  .design-details .ds7-race>div>b {font-size:8pt;margin-bottom:.5mm}
+  .design-details .ds7-lane li {font-size:8pt;padding:1mm 2.5mm}
+  .design-details .ds7 .ds7-role {margin:1mm 0 0;font-size:8pt;line-height:1.17;max-width:none}
+  .design-details .rm-card {padding:1.3mm 1.8mm}
+}
+
+
+@media print {
+  #ds .psub {max-width:none;margin:1mm 0;font-size:10pt;line-height:1.15}
+  #ds p.lead {max-width:none;margin:0;font-size:9pt;line-height:1.25}
+  .design-details .ds7 {margin-top:0}
+  .design-details .ex li {display:block}
+  .design-details .ex b {display:block}
+  .design-details .ex li>span:last-child {display:block;margin-top:1mm}
+  .design-details .ex-ic {float:left;width:3mm;height:3mm;margin-right:1mm}
+  .design-details .ex-ic svg {width:2.5mm;height:2.5mm}
+  .design-details .ds7-race {grid-template-columns:1.08fr 1fr;align-items:start}
+  .design-details .ds7-lane.reuse {width:100%}
+  .design-details .ds7-lane li {padding:.8mm 1.3mm;font-size:7.8pt;clip-path:none}
+  .design-details .ds7 h3 {margin:2mm 0 1mm}
+  .design-details .pp li {display:block}
+  .design-details .pp li::after {display:none}
+  .design-details .pp-ic {float:left;width:4mm;height:4mm;margin:0 1mm 0 0}
+  .design-details .pp li>b {display:block}
+  .design-details .pp li>span:last-child {display:block;clear:both;padding-top:.5mm}
+  .design-details .rm,.design-details .ex {gap:1mm}
+  .design-details .rm-card>span {font-size:8pt;line-height:1.17}
+  .design-details .rm-st {padding:.2mm 1mm}
+  .design-details .rm-top {margin:0}
+  .design-details .rm-card {display:block;padding:1mm 1.4mm}
+  .design-details .rm-card b,.design-details .rm-card>span {display:block;margin-top:.65mm}
+  .design-details .rm-card b {font-size:8.5pt}
+  .design-details .rm-ic {width:3.5mm;height:3.5mm}
+  .design-details .rm-ic svg {width:3mm;height:3mm}
+  .design-details .rm-prompt em {font-size:7.5pt;padding:.6mm 1mm}
+  .design-details .po li {display:block;padding:1mm 1.2mm}
+  .design-details .po i {float:left;margin-right:.8mm;line-height:1.2}
+  .design-details .po li>b {display:block}
+  .design-details .po span,.design-details .po em {display:block;margin-top:.4mm}
+  .design-details .po em {width:fit-content}
+  .design-details .rm-effect {padding:1mm 2mm;margin-top:1mm}
+  .design-details .ds7-race, .design-details .ex li {padding-block:1mm}
+  .design-details .rm-effect span {font-size:8pt;line-height:1.15}
+  .design-details .ds7>h3, .design-details .pbox>h3 {margin:1.2mm 0 1mm}
+  .design-details .ds7 .ds7-sub {margin-bottom:.6mm}
 }
 
 /* Направление CVM в редакции Майи. */
@@ -1257,29 +1339,21 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   #cvm .mc-hero .direction-title+.mc-lead {margin-top:1mm}
 }
 </style><style>
-/* Верх справки и сравнение сроков интеграции */
-#pl {padding:clamp(30px,4vw,56px) 0 clamp(24px,3vw,40px)}
-#pl .intro-meta {display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
-#pl .intro-meta .no {color:var(--muted);text-transform:uppercase;margin:0}
-#pl .release-plan {margin:0;font-size:14px;color:var(--muted)}
-#pl .release-plan strong {margin-left:5px;color:var(--ink);font-weight:650}
-#pl h1 {margin:10px 0 14px;font-size:clamp(46px,6vw,80px);letter-spacing:-.055em}
-#pl .intro-copy {display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,65px)}
-#pl .definition {margin:0;font-size:clamp(17px,1.55vw,21px);line-height:1.48;color:var(--ink);max-width:78ch}
-#pl .main-task {padding:2px 0 2px 17px;border-left:2px solid #4bcf9a}
-#pl .main-task strong {display:block;font-size:14px;color:var(--mint);font-weight:650}
-#pl .main-task p {font-size:15px;line-height:1.42;color:var(--muted);margin:4px 0 0}
-@media screen and (max-width:760px){
-  #pl .intro-copy {display:block}
-  #pl .main-task {margin-top:15px;padding-left:12px}
-  #pl .main-task p {margin:2px 0 0}
-}
+/* Вступление из редакции направлений 1 и 5 */
+#pl .pl-hero {position:relative;margin-top:34px;padding:30px 36px 32px 40px;border-radius:24px;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(56,255,212,.16),rgba(2,177,64,.06) 45%,rgba(255,255,255,.015) 75%);
+  border:1px solid rgba(56,255,212,.22);box-shadow:0 20px 60px -30px rgba(56,255,212,.35);overflow:hidden}
+#pl .pl-hero::before {content:"";position:absolute;left:0;top:28px;bottom:28px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,var(--mint),var(--green))}
+#pl .pl-hero p {margin:0;max-width:60ch;font-size:23px;line-height:1.52;font-weight:400;color:var(--muted);text-wrap:pretty}
+#pl .pl-hero em {font-style:normal;font-weight:600;color:var(--ink)}
+#pl .pl-hero b {font-weight:600;color:var(--mint);white-space:nowrap}
+@media (max-width:700px){#pl .pl-hero {padding:22px 20px 22px 24px;margin-top:22px;border-radius:18px} #pl .pl-hero p {font-size:18px}}
 @media print{
-  #pl .intro-copy {grid-template-columns:2.4fr 1fr;gap:6mm}
-  #pl .release-plan,#pl .main-task strong {font-size:8.5pt}
-  #pl .definition {font-size:10pt;line-height:1.3}
-  #pl .main-task {padding-left:3mm}
-  #pl .main-task p {font-size:8.5pt}
+  #pl .pl-hero {margin-top:2mm;padding:2mm 3mm;border-radius:3mm;background:#eaf3ee;border-color:#bed4c9;box-shadow:none}
+  #pl .pl-hero p {max-width:none;font-size:10pt;line-height:1.25;color:#3a4a4f}
+  #pl .pl-hero em {color:#0b1a1e} #pl .pl-hero b {color:#028a3a}
+  #tasks {break-before:auto!important}
+  #product {break-before:page!important}
 }
 
 /* Маршруты партнёра до запуска */
@@ -1448,52 +1522,151 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   #asis .launch-hub-target span {font-size:7.5pt;margin:0}
 }
 
-/* Отчёт продуктового направления */
-#product .boxo-path {
-  display:grid; grid-template-columns:1fr 1.1fr 1fr; list-style:none;
-  margin:0; padding:0; border:1px solid var(--line2); border-radius:16px;
-  background:var(--surf);
-}
-#product .boxo-path li {position:relative; min-width:0; padding:14px 27px 14px 18px}
-#product .boxo-path li:nth-child(2) {background:var(--tint2)}
-#product .boxo-path li+li {border-left:1px solid var(--line2)}
-#product .boxo-path li+li::before {
-  content:""; position:absolute; top:22px; left:-5px; width:8px; height:8px;
-  background:var(--surf); border-top:1.5px solid var(--mint); border-right:1.5px solid var(--mint); transform:rotate(45deg);
-}
-#product .boxo-path strong {display:block; font-size:clamp(17px,1.65vw,21px); line-height:1.2}
-#product .boxo-path li:nth-child(2) strong {color:var(--mint)}
-#product .boxo-path span,#product .launch-checklist p,#product .product-delivery dd {font-size:clamp(14px,1.25vw,16px); line-height:1.45}
-#product .boxo-path span {display:block; margin-top:5px; color:var(--muted)}
-#product .launch-checklist {margin:13px 0 24px; padding-left:14px; border-left:2px solid var(--mint)}
-#product .launch-checklist p {margin:0; color:var(--muted)}
-#product .launch-checklist p+p {margin-top:3px}
-#product .launch-checklist strong {color:var(--ink)}
-#product .product-delivery {margin:0; border-top:1px solid var(--line2)}
-#product .product-delivery>div {display:grid; grid-template-columns:minmax(135px,.85fr) minmax(0,2.25fr) minmax(135px,.8fr); align-items:start; gap:clamp(12px,2.3vw,29px); padding:13px 0; border-bottom:1px solid var(--line2)}
-#product .product-delivery dt {font-size:clamp(16px,1.6vw,20px); font-weight:700; line-height:1.3}
-#product .product-delivery dd {margin:0; color:var(--muted)}
-#product .product-delivery .delivery-date {font-size:12px}
-#product .delivery-date strong {display:block; color:var(--ink); font-size:15px}
-@media (max-width:650px) {
-  #product .boxo-path {grid-template-columns:1fr}
-  #product .boxo-path li {padding:13px 15px}
-  #product .boxo-path li+li {border-left:none; border-top:1px solid var(--line2)}
-  #product .boxo-path li+li::before {top:-5px; left:26px; transform:rotate(135deg)}
-  #product .product-delivery>div {grid-template-columns:1fr; gap:5px}
-  #product .delivery-date strong {display:inline; margin-left:6px}
+/* Направление 1: продуктовый подход */
+#product .pp-strong{color:var(--ink);font-weight:650}
+#product .pp{display:grid;gap:18px;padding-bottom:40px}
+#product .pp-label{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+#product .pp-label span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#04241A;letter-spacing:0;font-size:12.5px}
+#product .pp-label:first-child{margin-top:4px}
+#product .pp-boxo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;padding:34px 36px;border-radius:26px;border:1px solid rgba(56,255,212,.25);background:radial-gradient(90% 120% at 0% 0%,rgba(56,255,212,.13),rgba(2,177,64,.05) 50%,transparent 80%),var(--surf);box-shadow:0 24px 70px -40px rgba(56,255,212,.45)}
+#product .pp-over{font-size:14px;color:var(--muted);margin:0 0 10px}
+#product .pp-boxo h3{font-size:clamp(34px,4.4vw,52px);line-height:1.02;letter-spacing:-.02em;font-weight:800;margin:0}
+#product .pp-boxo-head>p:not(.pp-over){color:var(--muted);font-size:16.5px;line-height:1.5;margin-top:16px}
+#product .pp-release{padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid rgba(56,255,212,.2)}
+#product .pp-release b{color:var(--mint)}
+#product .pp-methods{display:grid;gap:4px;align-content:center;border-left:1px solid var(--line2);list-style:none;margin:0;padding:0}
+#product .pp-methods li{position:relative;padding:12px 0 12px 26px}
+#product .pp-methods li:before{content:"";position:absolute;left:0;top:24px;width:14px;height:1px;background:var(--line2)}
+#product .pp-methods h4{font-size:19px;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#product .pp-methods p{margin:5px 0 0;color:var(--muted);font-size:15.5px;line-height:1.45}
+#product .pp-table{padding:24px 26px;border-radius:22px;background:var(--surf);border:1px solid var(--line)}
+#product .pp-table-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#product .pp-table-head h3{margin:0;font-size:20px}
+#product .pp-table-head p{margin:0;color:var(--muted);font-size:14.5px}
+#product .pp-table-head b{color:var(--ink)}
+#product .pp-funcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#product .pp-func{background:var(--surf2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+#product .pp-func.done{border-color:rgba(56,255,212,.22)}
+#product .pp-func h4{margin:8px 0 0;font-size:16.5px}
+#product .pp-func p{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.42}
+#product .pp-st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650}
+#product .pp-st svg{width:12px;height:12px}
+#product .pp-st.done{color:var(--mint)}
+#product .pp-st.wip{color:#F5C46B}
+#product .pp-st.wip i{width:10px;height:10px;border-radius:50%;border:2px solid #F5C46B;border-right-color:transparent}
+#product .pp-next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0;counter-reset:n}
+#product .pp-next li{counter-increment:n;padding:18px;border-radius:18px;background:var(--surf);border:1px dashed var(--line2);display:grid;gap:6px;align-content:start}
+#product .pp-next li:before{content:"→";color:var(--mint);font-weight:700}
+#product .pp-next b{font-size:16.5px}
+#product .pp-next span{font-size:14px;color:var(--muted);line-height:1.42}
+#product .pp-kpis{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:10px}
+#product .pp-kpi{padding:18px;border-radius:18px;background:var(--surf);border:1px solid var(--line);display:grid;align-content:start;gap:8px}
+#product .pp-kpi.big{border-color:rgba(56,255,212,.3);background:linear-gradient(135deg,rgba(56,255,212,.12),rgba(2,177,64,.05)),var(--surf)}
+#product .pp-num{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+#product .pp-kpi.big .pp-num{font-size:46px}
+#product .pp-num s{font-size:.5em;color:var(--dim);font-weight:600;text-decoration-thickness:2px}
+#product .pp-kpi p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink)}
+#product .pp-kpi small{display:block;margin-top:5px;font-size:12.5px;color:var(--dim);line-height:1.35}
+#product .pp-value{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:8px;padding:22px 26px;border-radius:22px;background:var(--grad);color:#04241A}
+#product .pp-value span{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(4,36,26,.12)}
+#product .pp-value p{margin:0;font-size:18px;line-height:1.45;font-weight:600}
+@media screen and (max-width:1000px){#product .pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#product .pp-kpi.big{grid-column:1/-1}#product .pp-next{grid-template-columns:repeat(2,minmax(0,1fr))}#product .pp-funcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:719px){#product .pp-boxo{grid-template-columns:1fr;gap:22px;padding:22px 20px}#product .pp-funcs,#product .pp-next{grid-template-columns:1fr}#product .pp-value{grid-template-columns:1fr;gap:10px;padding:20px}#product .pp-value p{font-size:16px}#product .pp-num{font-size:34px}#product .pp-kpi.big .pp-num{font-size:38px}#product .pp-table{padding:20px}}
+#product .pp-review{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding:26px 28px;border-radius:22px;background:var(--surf);border:1px solid var(--line)}
+#product .pp-review h3{font-size:22px;margin:0 0 10px;line-height:1.2}
+#product .pp-review>div>p{color:var(--muted);font-size:15.5px;line-height:1.5;margin:0}
+#product .pp-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:0;padding:0}
+#product .pp-checks li{padding:14px 16px;border-radius:16px;background:var(--surf2);border:1px solid var(--line)}
+#product .pp-checks b{display:block;font-size:16px}
+#product .pp-checks span{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.42}
+#product .pp-review-out{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--tint);border:1px solid rgba(56,255,212,.2);font-size:15px;color:var(--muted)}
+#product .pp-review-out b{color:var(--mint);white-space:nowrap}
+#product .pp-next li{border-style:solid}
+@media screen and (max-width:719px){#product .pp-review{grid-template-columns:1fr;padding:22px 20px}#product .pp-checks{grid-template-columns:1fr}#product .pp-review-out{display:block}}
+
+
+@media screen and (max-width:719px) {
+  #product .pp-boxo h3 {font-size:clamp(27px,6.6vw,37px)}
+  #product .pp {gap:13px}
 }
 @media print {
-  #product .boxo-path {grid-template-columns:1fr 1.1fr 1fr; border-color:#9aaca3; border-radius:2mm; break-inside:avoid}
-  #product .boxo-path li {padding:2mm 3mm}
-  #product .boxo-path li+li {border-top:0; border-left:1px solid #bbc7c0}
-  #product .boxo-path li+li::before {left:-3px; top:4mm; width:5px; height:5px; transform:rotate(45deg)}
-  #product .boxo-path strong,#product .product-delivery dt {font-size:10pt}
-  #product .boxo-path span,#product .launch-checklist p,#product .product-delivery dd {font-size:9pt;line-height:1.25}
-  #product .launch-checklist {margin:2mm 0 3mm; padding-left:2.5mm}
-  #product .product-delivery>div {grid-template-columns:1fr 2.1fr .9fr; padding:2mm 0; gap:3mm; break-inside:avoid}
-  #product .product-delivery .delivery-date,#product .delivery-date strong {font-size:8.5pt}
-  #product .delivery-date strong {display:block; margin:0}
+  #product {break-inside:auto}
+  #product .pp {display:block;line-height:1.2;padding-bottom:0}
+  #product .pp>*+* {margin-top:1mm}
+  #product .product-intro {padding-top:0}
+  #product .pp-label {gap:1.5mm;margin-top:.5mm;font-size:7.5pt;line-height:1.15;break-after:avoid}
+  #product .pp-label span {width:3.5mm;height:3.5mm;font-size:7pt;background:#d3e9dd;color:#1b5139}
+  #product .pp-boxo,#product .pp-review,#product .pp-table,#product .pp-kpis,#product .pp-next,#product .pp-value {break-inside:avoid}
+  #product .pp-boxo,#product .pp-review,#product .pp-table {padding:1.5mm 2mm;border-radius:2mm;border-color:#b7cabf;box-shadow:none}
+  #product .pp-boxo {grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3mm;background:#f0f6f2}
+  #product .pp-over {font-size:8pt;margin:0 0 .6mm}
+  #product .pp-boxo h3 {font-size:14pt;line-height:1.07}
+  #product .pp-boxo-head>p:not(.pp-over),#product .pp-review>div>p {font-size:8pt;line-height:1.23;margin-top:1mm}
+  #product .pp-release {padding:1.1mm;border-radius:1mm}
+  #product .pp-methods {gap:.4mm}
+  #product .pp-methods li {padding:0 0 0 2mm}
+  #product .pp-methods li::before {top:1.8mm;width:1.2mm}
+  #product .pp-methods h4,#product .pp-checks b,#product .pp-func h4,#product .pp-next b {font-size:9pt;line-height:1.15}
+  #product .pp-methods p,#product .pp-func p,#product .pp-checks span,#product .pp-next span,#product .pp-kpi p {font-size:8pt;line-height:1.2}
+  #product .pp-methods p,#product .pp-func p,#product .pp-checks span {margin-top:.6mm}
+  #product .pp-review {grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5mm 3mm}
+  #product .pp-review h3,#product .pp-table h3 {font-size:11pt;margin:0}
+  #product .pp-checks {grid-template-columns:1fr 1fr;gap:1mm}
+  #product .pp-checks li,#product .pp-func,#product .pp-next li,#product .pp-kpi {padding:1mm;border-radius:1mm}
+  #product .pp-review-out {gap:2mm;padding:1mm 1.5mm;border-radius:1mm;font-size:8pt;line-height:1.22}
+  #product .pp-table-head {gap:1mm;margin-bottom:1mm}
+  #product .pp-table-head p {font-size:8pt}
+  #product .pp-funcs {grid-template-columns:repeat(3,minmax(0,1fr));gap:1mm}
+  #product .pp-st {font-size:7pt;gap:1mm;line-height:1.05}
+  #product .pp-st svg,#product .pp-st.wip i {width:2mm;height:2mm}
+  #product .pp-st.wip {color:#855c24}
+  #product .pp-st.wip i {border-width:1px;border-color:#946829;border-right-color:transparent}
+  #product .pp-func h4 {margin:.7mm 0 0}
+  #product .pp-kpis {grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:1mm}
+  #product .pp-kpi {gap:.8mm}
+  #product .pp-kpi.big {grid-column:auto;background:#eaf3ee}
+  #product .pp-num,#product .pp-kpi.big .pp-num {font-size:17pt;gap:1.4mm}
+  #product .pp-kpi small {font-size:7.5pt;margin-top:.3mm}
+  #product .pp-next {grid-template-columns:repeat(4,minmax(0,1fr));gap:1mm}
+  #product .pp-next li {gap:1mm}
+  #product .pp-next li::before {display:none}
+  #product .pp-value {grid-template-columns:auto 1fr;gap:2mm;margin:0;padding:1mm 1.5mm;border-radius:1mm;background:#d8ede0;color:#123c27}
+  #product .pp-value span {font-size:7pt;padding:.5mm 1mm}
+  #product .pp-value p {font-size:8.5pt;line-height:1.2}
+}
+/* Форматы и программа Product Fest */
+#community .fc-lead {margin-top:16px;max-width:70ch;color:var(--muted);font-size:17px;line-height:1.5}
+#community .fc-block {margin-top:44px}
+#community .fc-block>h3 {font-size:clamp(23px,2.8vw,31px);letter-spacing:-.025em;line-height:1.15;margin:0}
+#community .fc-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0;list-style:none;padding:0}
+#community .fc-metrics li {padding:18px;border-radius:18px;background:var(--surf);border:1px solid var(--line)}
+#community .fc-metrics li.key {border-color:rgba(56,255,212,.3);background:linear-gradient(135deg,rgba(56,255,212,.12),rgba(2,177,64,.05)),var(--surf)}
+#community .fc-metrics b {display:block;font-size:16.5px;line-height:1.3}
+#community .fc-metrics span {display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.42}
+#community .fest-program {margin-top:20px;background:radial-gradient(100% 90% at 5% 0%,rgba(67,152,112,.21),transparent 70%),radial-gradient(55% 140% at 100% 100%,rgba(48,99,102,.22),transparent 75%),var(--surf)}
+#community .fest-intro .eb {font-size:12px}
+#community .fest-intro h3 {font-size:clamp(26px,3.6vw,40px)}
+#community .fest-intro p {margin-top:10px}
+#community .fest-topics span {font-size:15px}
+@media screen and (max-width:719px) {
+  #community .fc-metrics,#community .fest-program {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  #community .fc-lead {font-size:9.5pt;line-height:1.3;margin-top:1.5mm}
+  #community .fc-block,#community .fest-program {margin-top:3mm;break-inside:avoid}
+  #community .fc-block>h3,#community .fest-intro h3 {font-size:13pt;line-height:1.15}
+  #community .fc-metrics {margin-top:1.5mm;gap:2mm}
+  #community .fc-metrics li {padding:2mm 2.5mm;border-radius:1.5mm}
+  #community .fc-metrics li.key {background:#ecf6ef;border-color:#a8c5b4}
+  #community .fc-metrics b,#community .fest-topics strong {font-size:9.5pt}
+  #community .fc-metrics span,#community .fest-topics span,#community .fest-intro p {font-size:8.5pt;line-height:1.25}
+  #community .fest-program {grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:5mm;padding:3mm}
+  #community .fest-intro .eb {font-size:7.5pt}
+  #community .fest-intro h3 {margin:1.2mm 0}
+  #community .fest-intro p,#community .fc-metrics span {margin-top:1mm}
+  #community .fest-topics li {padding-bottom:1.5mm}
+  #community .fest-topics li:last-child {padding-bottom:0}
+  #community .fest-topics strong {margin:0}
 }
 </style>
 </head>
@@ -1501,11 +1674,13 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 
 <main id="brief">
 <header class="part" id="pl"><div class="wrap">
-  <div class="intro-meta"><p class="no">Freedom SuperApp</p><p class="release-plan">Запуск платформы по плану <strong>в январе 2027</strong></p></div>
-  <h1>Product <span class="gt">Layer</span></h1>
-  <div class="intro-copy">
-    <p class="definition">Платформа для запуска и развития сервисов в Freedom SuperApp. В одном кабинете партнёр сможет пройти согласования с банком и холдингом, подключить сервис через Boxo и получить доступ к дизайн-системе, аналитике и кампаниям во Freedom Profile.</p>
-    <aside class="main-task" aria-label="Главная задача"><strong>Главная задача</strong><p>Сократить путь до первого запуска и дать партнёру возможность самому выпускать обновления.</p></aside>
+  <p class="no">FREEDOM SUPERAPP</p>
+  <h1>Product <span class="gt">Layer</span> <span class="platform-type">Self-service платформа</span></h1>
+  <div class="platform-status">
+    <span class="pill"><i aria-hidden="true"></i>Плановый запуск — январь 2027</span>
+  </div>
+  <div class="pl-hero">
+    <p>Product Layer&nbsp;— <em>единая платформа интеграции и&nbsp;развития партнёрских продуктов</em> во&nbsp;Freedom SuperApp, которая объединяет <b>требования</b>, <b>доступы</b>, <b>дизайн-систему</b>, <b>аналитику</b> и&nbsp;<b>инструменты роста</b> в&nbsp;<em>одном окне</em> для бизнесов Холдинга. Цель платформы&nbsp;— дать партнёрам возможность <em>самостоятельно запускать и&nbsp;развивать сервисы</em> без ручного сопровождения банковской команды, <em>ускоряя выход на&nbsp;рынок</em> и&nbsp;сохраняя качество, единый клиентский опыт и&nbsp;коммерческую эффективность.</p>
   </div>
 </div></header>
 
@@ -1693,26 +1868,72 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 <header class="product-intro"><div class="wrap">
   <div class="direction-number">Направление 1 из 5</div>
   <h2 id="product-title" class="direction-title"><span>Продуктовый подход</span> <span class="gt">и развитие сервиса</span></h2>
-  <p class="lead" id="quality">После подключения через Boxo партнёр может выпускать обновления своего мини-приложения независимо от нативных релизов SuperApp.</p>
+  <p class="lead"><b class="pp-strong">Наш вклад:</b> партнёру не нужно строить банковские функции с нуля и выяснять требования каждого подразделения. Техническую основу даёт шина Boxo, единый стандарт и процесс — Product Layer, а продуктовое ревью подтверждает, что сервис готов к запуску.</p>
 </div></header>
 
-<div class="wrap product-details">
-  <h3 id="product-done-title">Что сделано</h3>
-  <ol class="boxo-path" aria-label="Как работает подключение через Boxo">
-    <li><strong>Мини-приложение</strong><span>Партнёр подключает единый JS SDK.</span></li>
-    <li><strong>Шина Boxo</strong><span>Связывает мини-приложение с банковскими сервисами SuperApp.</span></li>
-    <li><strong>Вход, оплата и события</strong><span>Партнёр проверяет нужные функции в тестовой среде.</span></li>
-  </ol>
-  <div class="launch-checklist">
-    <p><strong>4 этапа · 20 шагов</strong> в маршруте нового партнёра от заявки до запуска.</p>
-    <p>Партнёр получает шаблоны договоров, чек-лист техаудита и инструкции для контакт-центра. Команда проверяет путь клиента перед первым запуском. Для самостоятельных обновлений готов отдельный чек-лист.</p>
+<div class="wrap pp">
+
+  <div class="pp-label" id="product-done-title"><span>01</span>Что сделали</div>
+
+  <article class="pp-boxo">
+    <div class="pp-boxo-head">
+      <p class="pp-over">Интеграция мини-приложения</p>
+      <h3>Банковские функции через&nbsp;<span class="gt">Boxo</span></h3>
+      <p>Шина уже встроена в SuperApp. Партнёр подключает один SDK и получает готовые вход, оплату и аналитику, без отдельных интеграций с каждой системой банка.</p>
+      <p class="pp-release"><b>Релизы без очереди.</b> Обновления мини-приложения выходят независимо от нативных релизов SuperApp.</p>
+    </div>
+    <ul class="pp-methods" aria-label="Что даёт шина">
+      <li><h4>Вход без регистрации</h4><p>Клиент открывает сервис со своей учётной записью SuperApp.</p></li>
+      <li><h4>Оплата внутри SuperApp</h4><p>Платёж проходит в SuperApp, результат сразу возвращается в сервис.</p></li>
+      <li><h4>Связь с SuperApp</h4><p>Сервис обменивается событиями с приложением, например, чтобы обновить статус заказа.</p></li>
+      <li><h4>Аналитика заказов</h4><p>Сумма, валюта и состав заказа попадают в аналитику банка.</p></li>
+    </ul>
+  </article>
+
+  <article class="pp-review" id="quality">
+    <div>
+      <h3>Продуктовое ревью перед запуском</h3>
+      <p>Каждый сервис проходит ревью по единому чек-листу. Так мы заранее находим то, что раньше всплывало перед релизом, и сохраняем единый опыт SuperApp.</p>
+    </div>
+    <ul class="pp-checks">
+      <li><b>Путь клиента (CJM)</b><span>Сценарий понятен и проходит без тупиков</span></li>
+      <li><b>Ценность для клиента</b><span>Сервис решает задачу пользователя SuperApp</span></li>
+      <li><b>Метрики успеха</b><span>Цели и события размечены до релиза</span></li>
+      <li><b>Готовность к выпуску</b><span>Дизайн, безопасность и поддержка согласованы</span></li>
+    </ul>
+    <p class="pp-review-out"><b>На выходе</b> партнёр получает решение о готовности к запуску или список доработок с ответственными.</p>
+  </article>
+
+  <div class="pp-table">
+    <div class="pp-table-head"><h3>Системы, к которым подключается партнёр</h3><p><b>4</b> из 6 подключены · <b>2</b> в процессе</p></div>
+    <div class="pp-funcs">
+        <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Шина SuperApp (Boxo)</h4><p>Авторизация, платежи и обмен событиями через один SDK. Push-уведомления — после доступа к контуру банка.</p></div>
+        <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Аналитика</h4><p>DWH Банка, Amplitude по таксономии SuperApp, AppsFlyer для мини-аппов</p></div>
+        <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>CVM</h4><p>Freedom Profile, маркетинговый календарь, события через Kafka Accelera</p></div>
+        <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Поддержка</h4><p>Обучение колл-центра банка, передача обращений между CRM-системами</p></div>
+        <div class="pp-func wip"><span class="pp-st wip"><i aria-hidden="true"></i>В процессе</span><h4>Безопасность</h4><p>ДИБ банка и техаудит холдинга, сетевое подключение (туннель)</p></div>
+        <div class="pp-func wip"><span class="pp-st wip"><i aria-hidden="true"></i>В процессе</span><h4>Лояльность</h4><p>Условия и процент кешбэка согласуют с Freedom Loyalty. Быстрое подключение через шину в разработке.</p></div>
+    </div>
   </div>
 
-  <h3 class="work-title">В работе</h3>
-  <dl class="product-delivery">
-    <div><dt>Кабинет партнёра</dt><dd>Прототип показывает этапы интеграции, ответственных и статусы проверок. Команда готовит первую версию кабинета к запуску.</dd><dd class="delivery-date">План запуска платформы<strong>Январь 2027</strong></dd></div>
-    <div><dt>Кешбэк через Boxo</dt><dd>Freedom Loyalty подключают к шине. Пока партнёр согласует условия кешбэка и подключает программу отдельно.</dd><dd class="delivery-date">Срок подключения<strong>Уточняется</strong></dd></div>
-  </dl>
+  <div class="pp-label"><span>02</span>Ожидаемый эффект</div>
+  <div class="pp-kpis">
+    <div class="pp-kpi big"><div class="pp-num"><s>3–4 мес</s><span class="gt">≈1 мес</span></div><p>типовая интеграция партнёра<small>Целевой срок после запуска платформы</small></p></div>
+    <div class="pp-kpi"><div class="pp-num"><span class="gt">1</span></div><p>точка входа<small>и единый стандарт для всех подразделений</small></p></div>
+    <div class="pp-kpi"><div class="pp-num"><span class="gt">1</span></div><p>SDK вместо отдельных интеграций для входа, оплаты, событий и аналитики</p></div>
+    <div class="pp-kpi"><div class="pp-num"><span class="gt">0</span></div><p>нативных релизов SuperApp, чтобы обновить мини-приложение</p></div>
+  </div>
+
+  <div class="pp-label"><span>03</span>Дальше</div>
+  <ol class="pp-next">
+    <li><b>MVP платформы</b><span>Февраль 2027: партнёры проходят интеграцию через Product Layer</span></li>
+    <li><b>Безопасность и лояльность</b><span>Завершаем подключение ДИБ, техаудита и Freedom Loyalty</span></li>
+    <li><b>Ревью для всех сервисов</b><span>Каждый новый сервис проходит продуктовое ревью до релиза</span></li>
+    <li><b>Кабинет партнёра</b><span>Заявки на доступы и статусы этапов интеграции в одном месте</span></li>
+  </ol>
+
+  <div class="pp-value"><span>Ценность</span><p>Партнёр запускает сервис по единому стандарту, а банк получает предсказуемые сроки и качество каждого запуска.</p></div>
+
 </div></section>
 
 <header class="part" id="ds"><div class="wrap">
@@ -1723,27 +1944,24 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 </div></header>
 
 <section class="design-details"><div class="wrap">
-  <div class="eb">Как это работает</div>
-  <h2>Экран собирается из готовых частей, как конструктор</h2>
-  <ol class="kit" aria-label="Как собирается экран">
-    <li><div class="kit-art" aria-hidden="true"><div class="fr loose"><div class="lz z1"><div class="fr-search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Поиск товаров</span></div></div><div class="lz z2"><div class="fr-pc"><div class="fr-media"><span class="fr-tag">−20%</span><svg viewBox="0 0 64 64" width="70" height="70"><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#3a3a3c" stroke-width="4" stroke-linecap="round"/><rect x="9" y="36" width="12" height="18" rx="5" fill="#3a3a3c"/><rect x="43" y="36" width="12" height="18" rx="5" fill="#3a3a3c"/></svg><span class="fr-add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="fr-info"><b class="fr-price sale">24 990 ₸</b><s>31 240 ₸</s><span>Беспроводные наушники</span></div></div></div><div class="lz z3"><span class="fr-tag">−20%</span></div><div class="lz z4"><div class="fr-chips"><span class="on">Наушники</span></div></div><div class="lz z5"><div class="fr-lg"><div class="fr-li"><span class="fr-asset"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></svg></span><span class="fr-ct"><b>Доставка завтра</b><span>Бесплатно от 10 000 ₸</span></span><span class="fr-chev"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></div></div></div><div class="lz z6"><div class="fr-btn">Перейти в корзину</div></div></div></div><b>Готовые детали</b><span>Кнопки, карточки и списки уже нарисованы и проверены.</span></li>
-    <li><div class="kit-art" aria-hidden="true"><div class="fr fr-phone"><div class="fr-scr build"><div class="fr-sb"><b>9:41</b><i></i></div><div class="fr-nav"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg><h4>Электроника</h4></div><div class="fr-body"><div class="fr-p"><div class="fr-search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Поиск товаров</span></div></div><div class="fr-p"><div class="fr-chips"><span class="on">Наушники</span><span>Часы</span><span>Колонки</span><span>Ноутбуки</span></div></div><div class="fr-p"><div class="fr-cont"><div class="fr-title"><b>Хиты недели</b><span>Все</span></div><div class="fr-row"><div class="fr-pc"><div class="fr-media"><span class="fr-tag">−20%</span><svg viewBox="0 0 64 64" width="70" height="70"><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#3a3a3c" stroke-width="4" stroke-linecap="round"/><rect x="9" y="36" width="12" height="18" rx="5" fill="#3a3a3c"/><rect x="43" y="36" width="12" height="18" rx="5" fill="#3a3a3c"/></svg><span class="fr-add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="fr-info"><b class="fr-price sale">24 990 ₸</b><s>31 240 ₸</s><span>Беспроводные наушники</span></div></div><div class="fr-pc"><div class="fr-media"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="24" y="6" width="16" height="52" rx="6" fill="#aeaeb2"/><rect x="16" y="17" width="32" height="30" rx="9" fill="#1a1a1a"/><rect x="20" y="21" width="24" height="22" rx="6" fill="#4ebc73" opacity=".9"/></svg><span class="fr-add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="fr-info"><b class="fr-price">39 990 ₸</b><span>Умные часы</span></div></div><div class="fr-pc"><div class="fr-media"><span class="fr-tag">−20%</span><svg viewBox="0 0 64 64" width="64" height="64"><rect x="18" y="8" width="28" height="48" rx="8" fill="#636366"/><circle cx="32" cy="38" r="9" fill="#2a2a2a"/><circle cx="32" cy="20" r="4" fill="#2a2a2a"/></svg><span class="fr-add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="fr-info"><b class="fr-price sale">17 490 ₸</b><s>21 860 ₸</s><span>Портативная колонка</span></div></div></div></div></div><div class="fr-p"><div class="fr-lg"><div class="fr-li"><span class="fr-asset"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></svg></span><span class="fr-ct"><b>Доставка завтра</b><span>Бесплатно от 10 000 ₸</span></span><span class="fr-chev"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></div></div></div></div><div class="fr-bottom"><div class="fr-p"><div class="fr-btn">Перейти в корзину</div></div></div></div></div></div><b>Сборка экрана</b><span>Партнёр складывает из них экран своего сервиса.</span></li>
-    <li><div class="kit-art" aria-hidden="true"><div class="fr fr-phone"><div class="fr-scr"><div class="fr-sb"><b>9:41</b><i></i></div><div class="fr-nav"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m6-6-6 6 6 6"/></svg><h4>Электроника</h4></div><div class="fr-body"><div class="fr-p"><div class="fr-search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Поиск товаров</span></div></div><div class="fr-p"><div class="fr-chips"><span class="on">Наушники</span><span>Часы</span><span>Колонки</span><span>Ноутбуки</span></div></div><div class="fr-p"><div class="fr-cont"><div class="fr-title"><b>Хиты недели</b><span>Все</span></div><div class="fr-row"><div class="fr-pc"><div class="fr-media"><span class="fr-tag">−20%</span><svg viewBox="0 0 64 64" width="70" height="70"><path d="M14 38v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#3a3a3c" stroke-width="4" stroke-linecap="round"/><rect x="9" y="36" width="12" height="18" rx="5" fill="#3a3a3c"/><rect x="43" y="36" width="12" height="18" rx="5" fill="#3a3a3c"/></svg><span class="fr-add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="fr-info"><b class="fr-price sale">24 990 ₸</b><s>31 240 ₸</s><span>Беспроводные наушники</span></div></div><div class="fr-pc"><div class="fr-media"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="24" y="6" width="16" height="52" rx="6" fill="#aeaeb2"/><rect x="16" y="17" width="32" height="30" rx="9" fill="#1a1a1a"/><rect x="20" y="21" width="24" height="22" rx="6" fill="#4ebc73" opacity=".9"/></svg><span class="fr-add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="fr-info"><b class="fr-price">39 990 ₸</b><span>Умные часы</span></div></div><div class="fr-pc"><div class="fr-media"><span class="fr-tag">−20%</span><svg viewBox="0 0 64 64" width="64" height="64"><rect x="18" y="8" width="28" height="48" rx="8" fill="#636366"/><circle cx="32" cy="38" r="9" fill="#2a2a2a"/><circle cx="32" cy="20" r="4" fill="#2a2a2a"/></svg><span class="fr-add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="fr-info"><b class="fr-price sale">17 490 ₸</b><s>21 860 ₸</s><span>Портативная колонка</span></div></div></div></div></div><div class="fr-p"><div class="fr-lg"><div class="fr-li"><span class="fr-asset"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></svg></span><span class="fr-ct"><b>Доставка завтра</b><span>Бесплатно от 10 000 ₸</span></span><span class="fr-chev"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></div></div></div></div><div class="fr-bottom"><div class="fr-p"><div class="fr-btn">Перейти в корзину</div></div></div></div></div></div><b>В приложении</b><span>Клиент видит привычный интерфейс SuperApp.</span></li>
-  </ol>
   <div class="ds7">
-    <div class="ds-assembly"><div><h3>Что даст дизайн-система</h3>
-    <ol class="ds7-layers ds7-goals" aria-label="Что даст дизайн-система">
-      <li><b>Единые экраны</b><span>Все новые экраны партнёров собираются из компонентов библиотеки.</span></li>
-      <li><b>Экран сразу в коде</b><span>Дизайнер отдаёт экран кодом, а не картинкой. Фронтенду остаётся подключить логику.</span></li>
-      <li><b>Меньше ручной работы</b><span>Готовые компоненты под типовые сценарии и одинаковые названия в Figma и в коде. Меньше вёрстки и правок перед релизом.</span></li>
-    </ol>
-    </div><div><h3>Как ускоряется разработка</h3>
+    <h3>Чего ожидаем</h3>
+    <ol class="ex" aria-label="Чего ожидаем от дизайн-системы"><li><span class="ex-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M16.5 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7"/></svg></span><b>Меньше расходов на разработку</b><span>Типовые экраны партнёр берёт готовыми, поэтому фронтенду нужно меньше людей.</span></li><li><span class="ex-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span><b>Быстрее запуск</b><span>Типовой экран — около 2 дней вместо нескольких недель. Цель после переноса компонентов в код.</span></li><li><span class="ex-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Единые экраны</b><span>Все новые экраны собираются из общей библиотеки, клиент видит привычный интерфейс.</span></li><li><span class="ex-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>Меньше правок</b><span>Стандарты уже заложены в компоненты: меньше вёрстки, багов и согласований.</span></li></ol>
+    <h3>Как дизайн-система оптимизирует работу</h3>
     <div class="ds7-race" aria-label="Последовательность работ при подготовке типового экрана">
-      <div><b>Вручную</b><ol class="ds7-lane manual"><li>Отрисовка</li><li>Согласование</li><li>Вёрстка</li><li>Правки</li></ol></div>
-      <div><b>С библиотекой кода</b><ol class="ds7-lane reuse"><li>Сборка из компонентов</li><li>Подключение бизнес-логики</li></ol></div>
+      <div><b>Сейчас</b><ol class="ds7-lane manual"><li>Отрисовка</li><li>Согласование</li><li>Вёрстка</li><li>Правки</li></ol></div>
+      <div><b>С дизайн-системой</b><ol class="ds7-lane reuse"><li>Сборка из компонентов</li><li>Подключение бизнес-логики</li></ol></div>
     </div>
     <p class="ds7-role">Дизайнер отвечает за путь клиента, разработчик — за данные и поведение экрана. Полосы показывают последовательность работ.</p>
-    </div></div><h3>Как переходим от макета к коду</h3>
+
+    <div class="pbox old"><h3>Как сейчас проходит путь партнёра</h3>
+    <p class="ds7-sub"><span class="pcount bad">8 шагов</span>Путь работает, но шесть этапов из восьми держатся на ручной работе.</p>
+    <ol class="po" aria-label="Путь партнёра сейчас"><li><i>01</i><b>Приходит бизнес</b><span>Новый сервис для SuperApp</span></li><li class="pain"><i>02</i><b>Запрашивает макеты</b><span>Пишет команде SuperApp и ждёт</span><em>Ожидание</em></li><li class="pain"><i>03</i><b>Получает файлы Figma</b><span>Макеты пересылают вручную</span><em>Разные версии</em></li><li class="pain"><i>04</i><b>Рисует экраны</b><span>Повторяет то, что уже нарисовано</span><em>Двойная работа</em></li><li class="pain"><i>05</i><b>Согласует дизайн</b><span>Несколько кругов замечаний</span><em>Круги правок</em></li><li class="pain"><i>06</i><b>Верстает каждый экран</b><span>Фронтенд пишет код с нуля</span><em>Код с нуля</em></li><li class="pain"><i>07</i><b>Исправляет расхождения</b><span>Экран не совпадает с макетом</span><em>Баги и переделки</em></li><li class="end"><i>08</i><b>Запуск</b><span>Сервис выходит в SuperApp</span></li></ol></div>
+    <div class="pbox new"><h3>Новый путь партнёра</h3>
+    <p class="ds7-sub"><span class="pcount good">4 шага</span>Партнёр подключается к готовой системе и сразу собирает сервис.</p>
+    <ol class="pp" aria-label="Новый путь партнёра"><li><span class="pp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></span><b>Приходит бизнес</b><span>Новый сервис или партнёр, который запускается в SuperApp.</span></li><li><span class="pp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Подключается к дизайн-системе</b><span>Получает своё пространство в Figma с общей библиотекой экранов.</span></li><li><span class="pp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4m8-8 5 4-5 4M14 5l-4 14"/></svg></span><b>Получает доступ к репозиторию</b><span>Компоненты в коде, инструкции и гайды, как с ними работать.</span></li><li><span class="pp-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2m3-3 6.5-6.5a3.5 3.5 0 0 0-5-5L6 10l-3 1 4 4 1 3 3-3z"/><circle cx="15" cy="9" r="1.3"/></svg></span><b>Собирает и запускает</b><span>Дизайнер собирает экран из готовых частей, разработчик подключает логику сервиса.</span></li></ol></div>
+
+    <h3>Как переходим от макета к коду</h3>
     <ol class="rm" aria-label="Роадмап дизайн-системы">
       <li class="done"><div class="rm-dot"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
         <div class="rm-card"><div class="rm-top"><span class="rm-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span class="rm-st">Готово</span></div><b>Единая библиотека</b><span>Собрали UI kit: компоненты, токены, иконки, шаблоны и гайды для светлой и тёмной тем. Партнёры уже собирают на них макеты.</span></div></li>
@@ -1964,13 +2182,37 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
     <div class="direction-number">Направление 5 из 5 · Продуктовое сообщество</div>
     <h2 id="community-title" class="direction-title">Product <span class="gt">Fest</span></h2>
     <p class="psub">Развиваем продуктовый подход во всём SuperApp, чтобы компании становились самостоятельнее</p>
+    <p class="fc-lead">Product Fest объединяет продуктовые команды партнёров SuperApp: они делятся опытом запусков, разбирают кейсы и узнают о новых возможностях платформы.</p>
   </div></header>
   <div class="wrap">
-    <ol class="grid g3" aria-label="Программа Product Fest">
+    <ol class="grid g3" aria-label="Что делает сообщество">
       <li class="card dir"><span class="n" aria-hidden="true">1</span><div><h3>Лучшие практики</h3><p>Собираем лучшие use cases и решения партнёров и публикуем их в платформе для всех</p></div></li>
       <li class="card dir"><span class="n" aria-hidden="true">2</span><div><h3>Регулярные встречи</h3><p>Проводим ретро, рассказываем об изменениях SuperApp, лучших кейсах и решениях</p></div></li>
       <li class="card dir"><span class="n" aria-hidden="true">3</span><div><h3>Обмен опытом</h3><p>Консолидируем знания и делимся ими, чтобы команды учились друг у друга</p></div></li>
     </ol>
+
+    <div class="fc-block">
+      <h3>Форматы</h3>
+      <ul class="fc-metrics fc-3">
+        <li><b>Встречи сообщества</b><span>Ретро запусков и новости SuperApp</span></li>
+        <li class="key"><b>Product Fest</b><span>Разборы кейсов и мастер-классы экспертов банка</span></li>
+        <li><b>База знаний</b><span>Кейсы и плейбуки партнёров в Product Layer</span></li>
+      </ul>
+    </div>
+
+    <div class="fest-program">
+      <div class="fest-intro">
+        <div class="eb">Программа Product Fest</div>
+        <h3>Темы по направлениям Product Layer</h3>
+        <p>Каждое направление платформы становится отдельным блоком программы.</p>
+      </div>
+      <ul class="fest-topics">
+        <li><strong>Продуктовый подход и развитие сервиса</strong><span>Интеграция, ревью и запуск сервиса</span></li>
+        <li><strong>Дизайн-система</strong><span>Экраны из готовых компонентов</span></li>
+        <li><strong>CVM и персонализация</strong><span>Кампании и их эффект</span></li>
+        <li><strong>Продуктовая аналитика</strong><span>События, воронки и данные банка</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 

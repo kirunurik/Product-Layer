@@ -2705,7 +2705,7 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 </div></section>
 
 </main><footer>Freedom SuperApp · Product Layer · 3 декабря 2026</footer>
-<dialog aria-labelledby="image-title">
+<dialog id="report-image-dialog" aria-labelledby="image-title">
   <form method="dialog">
     <b id="image-title"></b>
     <div class="image-tools">
@@ -2715,7 +2715,7 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   </form>
   <div class="image-viewport"><img alt=""></div>
 </dialog><script>
-const dialog = document.querySelector('dialog');
+const dialog = document.getElementById('report-image-dialog');
 const imageSize = dialog.querySelector('.image-size');
 const viewport = dialog.querySelector('.image-viewport');
 

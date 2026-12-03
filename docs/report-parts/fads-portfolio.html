@@ -1,19 +1,17 @@
-<section class="fads-book" id="fads-portfolio" aria-labelledby="fads-book-title">
+<dialog class="fads-book" id="fads-case-viewer" aria-labelledby="fads-book-title" aria-describedby="fads-book-instructions">
   <div class="fads-book-heading">
-    <h3 id="fads-book-title">Портфолио FADS</h3>
-    <a class="fads-book-download" href="fads-assets/fads-portfolio.pdf" download="FADS-portfolio.pdf">Скачать PDF <span>· 10 МБ</span></a>
+    <h3 id="fads-book-title">Работы FADS</h3>
+    <button type="button" class="fads-book-close">Закрыть <span aria-hidden="true">×</span></button>
   </div>
-  <p class="fads-book-intro">32 страницы с пакетами услуг и работами команды. Листайте портфолио внутри окна или выберите проект по названию.</p>
-  <div class="fads-book-shell">
-    <div class="fads-book-tools" hidden>
-      <label class="fads-book-choose" for="fads-book-select">Страница <select id="fads-book-select" aria-controls="fads-book-viewport"></select></label>
-      <div class="fads-book-actions">
-        <button type="button" class="fads-book-prev" aria-label="Предыдущая страница портфолио" aria-controls="fads-book-viewport" title="Предыдущая страница">←</button>
-        <button type="button" class="fads-book-next" aria-label="Следующая страница портфолио" aria-controls="fads-book-viewport" title="Следующая страница">→</button>
-        <button type="button" class="fads-book-zoom" aria-pressed="false" aria-controls="fads-book-viewport">Крупнее</button>
-      </div>
+  <div class="fads-book-tools">
+    <label class="fads-book-choose" for="fads-book-select">Страница <select id="fads-book-select" aria-controls="fads-book-viewport"></select></label>
+    <div class="fads-book-actions">
+      <button type="button" class="fads-book-prev" aria-label="Предыдущая страница" aria-controls="fads-book-viewport" title="Предыдущая страница">←</button>
+      <button type="button" class="fads-book-next" aria-label="Следующая страница" aria-controls="fads-book-viewport" title="Следующая страница">→</button>
+      <button type="button" class="fads-book-zoom" aria-pressed="false" aria-controls="fads-book-viewport">Крупнее</button>
     </div>
-    <div class="fads-book-viewport" id="fads-book-viewport" role="region" aria-label="Прокручиваемые страницы портфолио FADS" tabindex="0">
+  </div>
+  <div class="fads-book-viewport" id="fads-book-viewport" role="region" aria-label="Страницы проектов FADS" tabindex="0" autofocus>
       <figure class="fads-book-page" id="fads-page-1">
         <img src="fads-assets/portfolio-01.webp" width="1600" height="900" alt="Зелёный знак Freedom и название агентства FADS." loading="lazy" decoding="async">
         <figcaption><span>01 / 32</span> <b>Обложка</b></figcaption>
@@ -142,6 +140,6 @@
         <img src="fads-assets/portfolio-32.webp" width="1600" height="900" alt="Развёртка и визуализация подарочной коробки с новогодним оформлением." loading="lazy" decoding="async">
         <figcaption><span>32 / 32</span> <b>Упаковка ёлочных игрушек</b></figcaption>
       </figure>
-    </div>
   </div>
-</section>
+  <p id="fads-book-instructions">Листайте работы вверх и вниз или выберите страницу из списка.</p>
+</dialog>

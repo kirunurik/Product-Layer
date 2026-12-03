@@ -25,6 +25,10 @@
 }
 #communications .comm-zoom:hover::after,#communications .comm-zoom:focus-visible::after {background:#205447}
 #communications .comm-zoom:focus-visible {outline:2px solid var(--mint);outline-offset:3px}
+#communications .comm-defer {display:flex;flex-direction:column}
+#communications .comm-defer .comm-gallery {flex:1}
+#communications .comm-defer .comm-zoom {flex:0 1 216px}
+#communications .comm-defer .comm-zoom img {width:100%;max-height:none}
 #communications .comm-shot-wide {flex:1 0 100%}
 #communications .comm-shot-wide img {max-height:158px}
 #communications .comm-wide {grid-column:1/-1}

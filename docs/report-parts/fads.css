@@ -20,6 +20,11 @@
 #fads .fads-description {margin-top:14px;max-width:52ch}
 #fads .fads-cover-case,#fads .fads-project-case {
   display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--fads-rule);
@@ -27,9 +32,15 @@
   background: var(--fads-panel);
 }
 #fads .fads-cover-case img,#fads .fads-project-case img {display:block;width:100%;height:auto}
-#fads .fads-cover-case figcaption,#fads .fads-project-case figcaption {
+#fads .fads-case-caption {
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 14px;
   padding:10px 14px;color:var(--ink);font-size:14px;font-weight:600;
 }
+#fads .fads-case-action {color:var(--fads-accent);font-size:13px;white-space:nowrap}
+#fads .fads-case-action::after {content:"";display:inline-block;width:.42em;height:.42em;margin-left:.32em;vertical-align:.1em;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
+#fads [data-fads-page]:hover,#fads [data-fads-page]:focus-visible {border-color:var(--fads-accent)}
+#fads [data-fads-page]:focus-visible {outline:2px solid var(--fads-accent);outline-offset:3px}
+#fads [data-fads-page]:hover .fads-case-action {text-decoration:underline;text-underline-offset:3px}
 #fads .fads-metrics {
   display:grid;grid-template-columns:.7fr 1.15fr 1fr;
   margin:clamp(20px,3.2vw,38px) 0 0;padding:clamp(16px,2.3vw,27px) 0;
@@ -115,6 +126,7 @@
   #fads .fads-projects dd {margin-top:3px}
 }
 @media print {
+  #fads .fads-case-action {display:none}
   #fads {--ink:#17251e;--muted:#34483e;--fads-accent:#186247;--fads-rule:#c0cec5;--fads-panel:white;--fads-bar:#348263;color:var(--ink);background:white;break-before:page;padding:0}
   #fads .fads-cover {grid-template-columns:1.12fr 1fr;gap:4mm}
   #fads .fads-cover h2 {font-size:38pt;margin:1mm 0}
@@ -123,7 +135,7 @@
   #fads .fads-description,#fads .fads-lead,#fads .fads-workload {font-size:9pt;margin-top:2mm;max-width:none;line-height:1.33}
   #fads .fads-cover-case,#fads .fads-project-case {border-radius:2mm}
   #fads .fads-cover-case img {max-height:34mm;object-fit:cover}
-  #fads .fads-cover-case figcaption,#fads .fads-project-case figcaption {padding:1mm 2mm;font-size:8pt}
+  #fads .fads-case-caption {padding:1mm 2mm;font-size:8pt}
   #fads .fads-metrics {margin:3mm 0 0;padding:2mm 0}
   #fads .fads-metrics > div {padding-inline:3mm}
   #fads .fads-metrics dd {font-size:21pt}

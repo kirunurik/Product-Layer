@@ -8,6 +8,7 @@
   #communications .comm-gallery {gap:1.5mm;margin-top:2mm}
   #communications .comm-zoom img {max-height:31mm;border-radius:1mm}
   #communications .comm-shot-wide img {max-height:15mm}
+  #communications .comm-defer .comm-zoom {flex-basis:23mm}
   #communications .comm-zoom::after {display:none}
   #communications .comm-case.comm-wide {display:grid;gap:0 4mm}
   #communications .comm-wide .comm-gallery {margin:0}

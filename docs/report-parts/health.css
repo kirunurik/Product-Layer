@@ -135,7 +135,6 @@
 #health .ah-widget img {width:100%;height:auto;display:block}
 #health .ht4 ol {grid-template-columns:repeat(4,minmax(0,1fr))}
 #health .health-idoctor .health-trend {margin-top:12px}
-#health .health-todo p {padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--health-line);border-radius:10px}
 #health .health-other {padding:18px 0;border-top:1px solid var(--health-line)}
 #health .health-other header p {color:var(--muted)}
 #health .hp .health-shot {border-radius:12px;overflow:hidden;margin-bottom:8px}
@@ -147,4 +146,82 @@
 }
 @media (max-width:600px) {
   #health .hstats {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#health .idoc-dynamics {
+  margin-top:20px;padding:clamp(14px,2.5vw,28px);border:1px solid var(--health-line);border-radius:18px;
+  background:linear-gradient(145deg,rgba(210,148,207,.06),transparent 60%),var(--health-panel);
+}
+#health .idoc-head {display:flex;align-items:baseline;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;margin-bottom:18px}
+#health .idoc-head h5 {margin:0;font-size:clamp(20px,2.3vw,27px);letter-spacing:-.035em;line-height:1.15}
+#health .idoc-head p,#health .idoc-note {margin:0;color:var(--muted);font-size:13px}
+#health .idoc-plots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,42px)}
+#health .idoc-pane {position:relative;min-width:0;margin:0;padding:13px 0 0;border:0;border-top:1px solid var(--health-line)}
+#health .idoc-pane h6 {margin:0;font-size:17px;line-height:1.3;letter-spacing:-.015em}
+#health .idoc-unit,#health .idoc-switch {min-height:34px;margin:5px 0 11px;display:flex;align-items:center;flex-wrap:wrap}
+#health .idoc-unit {font-size:13px;color:var(--muted)}
+#health .idoc-switch {gap:4px}
+#health .idoc-switch label {
+  cursor:pointer;padding:4px 10px;border:1px solid transparent;border-radius:20px;font-size:13px;
+  line-height:1.25;font-weight:600;color:var(--muted);
+}
+#health .idoc-switch label:hover {color:var(--ink)}
+#idoc-count:checked ~ .idoc-switch label[for="idoc-count"],
+#idoc-clients:checked ~ .idoc-switch label[for="idoc-clients"],
+#idoc-sum:checked ~ .idoc-switch label[for="idoc-sum"] {
+  border-color:var(--health-line);background:rgba(225,171,212,.1);color:var(--health-accent);
+}
+#idoc-count:focus-visible ~ .idoc-switch label[for="idoc-count"],
+#idoc-clients:focus-visible ~ .idoc-switch label[for="idoc-clients"],
+#idoc-sum:focus-visible ~ .idoc-switch label[for="idoc-sum"] {outline:2px solid var(--health-accent);outline-offset:1px}
+#health .idoc-sr,#health .idoc-series figcaption {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  padding:0;border:0;
+}
+#health .idoc-purchases .idoc-series {display:none}
+#health #idoc-count:checked ~ .idoc-orders,#health #idoc-clients:checked ~ .idoc-buyers,#health #idoc-sum:checked ~ .idoc-amount {display:block}
+#health .idoc-series {--bar:#e7b2dc;--bar-start:#a976b0;--digits:5.5ch}
+#health .idoc-visitors {--bar:#88ddc5;--bar-start:#529f9d}
+#health .idoc-amount {--digits:9ch}
+#health .idoc-series ol {list-style:none;padding:0;margin:0;font-variant-numeric:tabular-nums}
+#health .idoc-series li {
+  display:grid;grid-template-columns:4.9em minmax(0,1fr) var(--digits);gap:9px;align-items:center;
+  min-height:27px;font-size:13px;line-height:1.3;
+}
+#health .idoc-series li span {color:var(--muted)}
+#health .idoc-series li b {font-weight:600;text-align:right;white-space:nowrap;color:var(--ink)}
+#health .idoc-series li i {height:7px;background:rgba(175,181,195,.08);border-radius:4px}
+#health .idoc-series li i::before {
+  content:"";display:block;box-sizing:border-box;height:100%;min-width:1px;width:calc(100% * var(--n) / var(--peak));
+  background:linear-gradient(90deg,var(--bar-start),var(--bar));border-radius:inherit;
+}
+#health .idoc-series .idoc-partial {margin-top:3px;border-top:1px dashed var(--health-line);padding-top:4px}
+#health .idoc-series .idoc-partial i::before {border:1px solid var(--bar);background:repeating-linear-gradient(120deg,transparent 0 3px,var(--bar) 3px 4px)}
+#health .idoc-note {margin-top:14px}
+#health details.idoc-earlier {margin:12px 0 0;padding:0;border:0;border-radius:0;background:transparent}
+#health .idoc-earlier summary {font-size:14px;color:var(--muted)}
+@media (max-width:720px) {
+  #health .idoc-plots {grid-template-columns:1fr}
+  #health .idoc-head {margin-bottom:13px}
+  #health .idoc-unit {min-height:0;margin:3px 0 9px}
+  #health .idoc-switch label {padding-block:7px}
+}
+@media print {
+  #health .idoc-dynamics {margin-top:2mm;padding:2mm 3mm;border-radius:2mm;background:white;break-inside:avoid}
+  #health .idoc-head {margin-bottom:1.5mm}
+  #health .idoc-head h5 {font-size:13pt}
+  #health .idoc-head p,#health .idoc-note {font-size:8pt}
+  #health .idoc-plots {grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 7mm}
+  #health .idoc-pane {display:contents}
+  #health .idoc-pane h6,#health .idoc-unit,#health .idoc-switch {display:none}
+  #health .idoc-purchases .idoc-series {display:block}
+  #health .idoc-series {--bar:#81517c;--bar-start:#bb92b4}
+  #health .idoc-visitors {--bar:#377b69;--bar-start:#82b9a7}
+  #health .idoc-series figcaption {
+    position:static;clip-path:none;width:auto;height:auto;white-space:normal;
+    padding:.9mm 0;font-size:9pt;font-weight:700;border-top:1px solid var(--health-line);
+  }
+  #health .idoc-series li {font-size:8pt;min-height:3.8mm;gap:2mm}
+  #health .idoc-series li i {height:1.2mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #health .idoc-note {margin-top:1.5mm}
 }

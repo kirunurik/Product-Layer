@@ -126,7 +126,8 @@
 
 #auto .auto-state {margin-top:22px}
 @media (min-width:761px) {
-  #auto .auto-gallery figure:nth-child(n) {grid-column:span 3}
+  #auto .auto-gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #auto .auto-gallery figure:nth-child(n) {grid-column:auto}
   #auto .auto-gallery figure .auto-shot {height:clamp(140px,15vw,190px)}
 }
 #auto .auto-sto {border-left-color:#f2c35b}
@@ -152,4 +153,28 @@
 #auto .sto-pentest p {margin-top:6px;font-size:15px;line-height:1.5;color:var(--muted)}
 @media (max-width:760px) {
   #auto .sto-feats {grid-template-columns:1fr}
+}
+
+#auto .auto-gallery .gov-tiles {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  align-content:center;min-height:min-content;padding:14px;background:#f6f6f7;container-type:inline-size;
+}
+#auto .auto-gov-tile {
+  display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;align-items:center;
+  padding:8px 10px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.08);
+}
+#auto .auto-gov-tile .gi {grid-row:span 2}
+#auto .auto-gov-tile img {display:block;width:40px;height:40px;border-radius:10px}
+#auto .auto-gov-tile b {font-size:13px;line-height:1.15;color:#111827}
+#auto .auto-gov-tile small {font-size:11px;line-height:1.2;color:#6b7280}
+@container (max-width:315px) {
+  #auto .auto-gov-tile {grid-template-columns:24px minmax(0,1fr);column-gap:4px;padding:6px}
+  #auto .auto-gov-tile img {width:24px;height:24px;border-radius:6px}
+}
+@container (max-width:245px) {
+  #auto .auto-gov-tile {grid-template-columns:1fr;gap:2px}
+  #auto .auto-gov-tile .gi {grid-row:auto}
+}
+@media screen and (max-width:500px) {
+  #auto .auto-gallery figure:has(.gov-tiles) {grid-template-columns:1fr}
 }

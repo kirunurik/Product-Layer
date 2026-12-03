@@ -3,7 +3,7 @@
     <div><p class="eb">Сервисы SuperApp · с апреля 2026 года</p>
       <h2 id="health-title">Моё здоровье</h2>
       <p class="health-lead">Запись к врачу, анализы, ДНК-тест, результаты и показатели здоровья — в одном разделе SuperApp. Раздел построила команда SuperApp, медицинские услуги оказывают партнёры.</p>
-      <div class="hstats"><div><b>Апрель 2026</b><span>запуск раздела</span></div><div class="hl"><b>120 тыс.+</b><span>созданных профилей</span></div><div><b>29 350</b><span>MAU</span></div><div><b>1 118</b><span>DAU</span></div><div><b>2 579</b><span>оплаченных заказов iDoctor</span></div><div><b>343</b><span>оплаты ДНК и анализов с 17.11</span></div></div><p class="hstats-note">MAU и DAU раздела — на 28 октября 2026</p>
+      <div class="hstats"><div><b>Апрель 2026</b><span>запуск раздела</span></div><div class="hl"><b>120 тыс.+</b><span>созданных профилей</span></div><div><b>29 350</b><span>MAU</span></div><div><b>1 118</b><span>DAU</span></div><div><b>7 566</b><span>покупок в iDoctor за ноябрь</span></div><div><b>343</b><span>оплаты ДНК и анализов с 17.11</span></div></div><p class="hstats-note">MAU и DAU раздела — на 28 октября 2026</p>
     </div>
     <figure>
 <button type="button" class="calendar-zoom report-screen-zoom" data-caption="Главная «Моё здоровье» с профилем, показателями активности, услугами и ближайшими записями." aria-label="Увеличить изображение. Главная «Моё здоровье» с профилем, показателями активности, услугами и ближайшими записями."><img width="560" height="1217" src="health-images/overview.webp" alt="Главная «Моё здоровье» с профилем, показателями активности, услугами и ближайшими записями." loading="lazy" decoding="async"></button>
@@ -22,15 +22,98 @@
   <div class="health-results"><h3>Партнёры в бою</h3>
     <article class="health-idoctor">
       <header><h4>iDoctor</h4><p>Запись к врачу с апреля 2026 года: 204 медицинские точки в 15 городах.</p></header>
-      <dl class="health-stats">
-        <div><dt>Клиентов оплатили</dt><dd>2 110</dd></div>
-        <div><dt>Оплаченных заказов</dt><dd>2 579</dd></div>
-        <div><dt>Сумма оплат с учётом возвратов</dt><dd>22 854 174 ₸</dd></div>
-        <div><dt>Покупатели в октябре к июлю</dt><dd>×10</dd></div>
-      </dl>
-      <figure class="health-trend ht4"><figcaption><b>Переходы в iDoctor по месяцам</b><span>* декабрь — по 3 декабря</span></figcaption><ol><li><b>16 331</b><i aria-hidden="true" style="--health-height:49.90%"></i><span>Сентябрь</span></li><li><b>22 380</b><i aria-hidden="true" style="--health-height:68.39%"></i><span>Октябрь</span></li><li><b>32 725</b><i aria-hidden="true" style="--health-height:100.00%"></i><span>Ноябрь</span></li><li><b>4 365</b><i aria-hidden="true" style="--health-height:13.34%"></i><span>Декабрь*</span></li></ol></figure>
-      <figure class="health-trend health-todo"><figcaption><b>Оплаты iDoctor по дням</b><span>Данные партнёр пришлёт отдельно</span></figcaption><p>[график оплат по дням]</p></figure>
-      <p class="health-foot">MAU iDoctor в октябре — 35 636 (+54,9%).</p>
+      <section class="idoc-dynamics" aria-labelledby="idoctor-dynamics">
+        <header class="idoc-head">
+          <h5 id="idoctor-dynamics">Переходы и покупки</h5>
+          <p>Апрель — декабрь 2026</p>
+        </header>
+        <div class="idoc-plots">
+          <div class="idoc-pane idoc-traffic">
+            <h6>Переходы в iDoctor</h6>
+            <p class="idoc-unit">Клиенты, перешедшие в сервис за месяц</p>
+            <figure class="idoc-series idoc-visitors" style="--peak:30735">
+              <figcaption>Клиенты, перешедшие в iDoctor</figcaption>
+              <ol>
+                <li><span>Апрель</span><i aria-hidden="true" style="--n:5900"></i><b>5 900</b></li>
+                <li><span>Май</span><i aria-hidden="true" style="--n:4129"></i><b>4 129</b></li>
+                <li><span>Июнь</span><i aria-hidden="true" style="--n:4087"></i><b>4 087</b></li>
+                <li><span>Июль</span><i aria-hidden="true" style="--n:5572"></i><b>5 572</b></li>
+                <li><span>Август</span><i aria-hidden="true" style="--n:6906"></i><b>6 906</b></li>
+                <li><span>Сентябрь</span><i aria-hidden="true" style="--n:14968"></i><b>14 968</b></li>
+                <li><span>Октябрь</span><i aria-hidden="true" style="--n:20895"></i><b>20 895</b></li>
+                <li><span>Ноябрь</span><i aria-hidden="true" style="--n:30735"></i><b>30 735</b></li>
+                <li class="idoc-partial"><span>Декабрь*</span><i aria-hidden="true" style="--n:3463"></i><b>3 463</b></li>
+              </ol>
+            </figure>
+          </div>
+          <fieldset class="idoc-pane idoc-purchases">
+            <legend class="idoc-sr">Показатель покупок в iDoctor</legend>
+            <h6>Покупки в iDoctor</h6>
+            <input class="idoc-sr" type="radio" name="idoc-metric" id="idoc-count" checked>
+            <input class="idoc-sr" type="radio" name="idoc-metric" id="idoc-clients">
+            <input class="idoc-sr" type="radio" name="idoc-metric" id="idoc-sum">
+            <div class="idoc-switch">
+              <label for="idoc-count">Покупки</label>
+              <label for="idoc-clients">Покупатели</label>
+              <label for="idoc-sum">Сумма, ₸</label>
+            </div>
+            <figure class="idoc-series idoc-orders" style="--peak:7566">
+              <figcaption>Количество покупок</figcaption>
+              <ol>
+                <li><span>Апрель</span><i aria-hidden="true" style="--n:94"></i><b>94</b></li>
+                <li><span>Май</span><i aria-hidden="true" style="--n:57"></i><b>57</b></li>
+                <li><span>Июнь</span><i aria-hidden="true" style="--n:111"></i><b>111</b></li>
+                <li><span>Июль</span><i aria-hidden="true" style="--n:512"></i><b>512</b></li>
+                <li><span>Август</span><i aria-hidden="true" style="--n:1254"></i><b>1 254</b></li>
+                <li><span>Сентябрь</span><i aria-hidden="true" style="--n:2607"></i><b>2 607</b></li>
+                <li><span>Октябрь</span><i aria-hidden="true" style="--n:5387"></i><b>5 387</b></li>
+                <li><span>Ноябрь</span><i aria-hidden="true" style="--n:7566"></i><b>7 566</b></li>
+                <li class="idoc-partial"><span>Декабрь*</span><i aria-hidden="true" style="--n:615"></i><b>615</b></li>
+              </ol>
+            </figure>
+            <figure class="idoc-series idoc-buyers" style="--peak:5703">
+              <figcaption>Клиенты, совершившие покупку</figcaption>
+              <ol>
+                <li><span>Апрель</span><i aria-hidden="true" style="--n:23"></i><b>23</b></li>
+                <li><span>Май</span><i aria-hidden="true" style="--n:25"></i><b>25</b></li>
+                <li><span>Июнь</span><i aria-hidden="true" style="--n:74"></i><b>74</b></li>
+                <li><span>Июль</span><i aria-hidden="true" style="--n:428"></i><b>428</b></li>
+                <li><span>Август</span><i aria-hidden="true" style="--n:997"></i><b>997</b></li>
+                <li><span>Сентябрь</span><i aria-hidden="true" style="--n:2101"></i><b>2 101</b></li>
+                <li><span>Октябрь</span><i aria-hidden="true" style="--n:4271"></i><b>4 271</b></li>
+                <li><span>Ноябрь</span><i aria-hidden="true" style="--n:5703"></i><b>5 703</b></li>
+                <li class="idoc-partial"><span>Декабрь*</span><i aria-hidden="true" style="--n:536"></i><b>536</b></li>
+              </ol>
+            </figure>
+            <figure class="idoc-series idoc-amount" style="--peak:66015489">
+              <figcaption>Сумма покупок, ₸</figcaption>
+              <ol>
+                <li><span>Апрель</span><i aria-hidden="true" style="--n:280580"></i><b>280 580</b></li>
+                <li><span>Май</span><i aria-hidden="true" style="--n:529808"></i><b>529 808</b></li>
+                <li><span>Июнь</span><i aria-hidden="true" style="--n:1026351"></i><b>1 026 351</b></li>
+                <li><span>Июль</span><i aria-hidden="true" style="--n:4445941"></i><b>4 445 941</b></li>
+                <li><span>Август</span><i aria-hidden="true" style="--n:11610443"></i><b>11 610 443</b></li>
+                <li><span>Сентябрь</span><i aria-hidden="true" style="--n:21053536"></i><b>21 053 536</b></li>
+                <li><span>Октябрь</span><i aria-hidden="true" style="--n:45786980"></i><b>45 786 980</b></li>
+                <li><span>Ноябрь</span><i aria-hidden="true" style="--n:66015489"></i><b>66 015 489</b></li>
+                <li class="idoc-partial"><span>Декабрь*</span><i aria-hidden="true" style="--n:5948989"></i><b>5 948 989</b></li>
+              </ol>
+            </figure>
+          </fieldset>
+        </div>
+        <p class="idoc-note">* Декабрь — данные за неполный месяц.</p>
+      </section>
+      <details class="idoc-earlier">
+        <summary>Предыдущая сводка iDoctor</summary>
+        <dl class="health-stats">
+          <div><dt>Клиентов оплатили</dt><dd>2 110</dd></div>
+          <div><dt>Оплаченных заказов</dt><dd>2 579</dd></div>
+          <div><dt>Сумма оплат с учётом возвратов</dt><dd>22 854 174 ₸</dd></div>
+          <div><dt>Покупатели в октябре к июлю</dt><dd>×10</dd></div>
+        </dl>
+        <figure class="health-trend ht4"><figcaption><b>Переходы в iDoctor по месяцам</b><span>* декабрь — по 3 декабря</span></figcaption><ol><li><b>16 331</b><i aria-hidden="true" style="--health-height:49.90%"></i><span>Сентябрь</span></li><li><b>22 380</b><i aria-hidden="true" style="--health-height:68.39%"></i><span>Октябрь</span></li><li><b>32 725</b><i aria-hidden="true" style="--health-height:100.00%"></i><span>Ноябрь</span></li><li><b>4 365</b><i aria-hidden="true" style="--health-height:13.34%"></i><span>Декабрь*</span></li></ol></figure>
+        <p class="health-foot">MAU iDoctor в октябре — 35 636 (+54,9%).</p>
+      </details>
     </article>
     <article class="health-labs"><header><h4>Лабораторные анализы и ДНК</h4><p>С 17 ноября по 1 декабря 2026 года — <b>343 оплаты на 7 095 500 ₸</b> по данным партнёров.</p></header>
       <div class="health-labgrid">

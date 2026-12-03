@@ -812,6 +812,52 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 }
 .access-baseline {margin:8px 0 0;max-width:45ch;font-size:15px;line-height:1.4;color:var(--muted)}
 @media print{.access-baseline {font-size:9pt;line-height:1.25;margin-top:1mm}}
+#analytics .tracking-plan {margin-block:clamp(32px,5vw,56px)}
+.tracking-plan h3 {font-size:clamp(25px,3.4vw,39px);line-height:1.12;letter-spacing:-.035em}
+.tracking-manual {margin:18px 0 0;padding:13px 0;border-block:1px solid var(--line2)}
+.tracking-manual header {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.tracking-plan h4 {margin:0;font-size:17px;line-height:1.3}
+.tracking-manual header p {font-size:14px;color:var(--muted)}
+.tracking-manual ol {display:flex;flex-wrap:wrap;gap:5px 12px;margin:8px 0 0;color:var(--muted);font-size:15px}
+.tracking-manual li {display:inline-flex;align-items:center;gap:12px}
+.tracking-manual li+li::before {content:"";width:6px;height:6px;border:solid var(--dim);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.tracking-future {margin-top:16px;padding:clamp(16px,2.6vw,28px);border:1px solid var(--line2);border-radius:18px;background:linear-gradient(120deg,var(--tint),transparent 75%),var(--surf)}
+.tracking-layout {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(20px,4vw,50px)}
+.tracking-input h4 {font-size:clamp(19px,2.2vw,25px);letter-spacing:-.02em}
+.tracking-input p,.tracking-check {color:var(--muted);font-size:15px;line-height:1.45}
+.tracking-input p {margin:7px 0 0}
+.tracking-sample {min-width:0;margin:0}
+.tracking-sample figcaption {font-size:14px;font-weight:650;color:var(--mint)}
+.tracking-sample dl {margin:6px 0 0}
+.tracking-sample dl>div {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:8px 14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tracking-sample dt,.tracking-sample dd {margin:0;font-size:14px}
+.tracking-sample code {font-family:ui-monospace,monospace;font-size:.95em}
+.tracking-sample small {display:block;color:var(--muted);font-size:12px}
+.tracking-check {margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.tracking-check strong {color:var(--ink)}
+@media screen and (max-width:760px) {
+  .tracking-layout {grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media screen and (max-width:480px) {
+  .tracking-manual ol {flex-direction:column;gap:0;margin-top:10px}
+  .tracking-manual li {position:relative;padding:3px 0 3px 17px;border-left:1px solid var(--line2)}
+  .tracking-manual li::before,.tracking-manual li+li::before {content:"";position:absolute;left:-3px;top:50%;width:5px;height:5px;border:0;border-radius:50%;transform:translateY(-50%);background:var(--dim)}
+}
+@media print {
+  #analytics .tracking-plan {margin:5mm 0;break-inside:avoid}
+  .tracking-plan h3 {font-size:15pt}
+  .tracking-manual {margin-top:2mm;padding:2mm 0}
+  .tracking-plan h4,.tracking-input h4 {font-size:10pt}
+  .tracking-manual header p,.tracking-manual ol,.tracking-input p,.tracking-check,.tracking-sample figcaption,.tracking-sample dt,.tracking-sample dd {font-size:9pt;line-height:1.3}
+  .tracking-manual ol {gap:1mm 2mm;margin-top:1mm}
+  .tracking-manual li {gap:2mm}
+  .tracking-future {margin-top:2mm;padding:3mm;border-radius:2mm;background:var(--surf)}
+  .tracking-layout {gap:6mm}
+  .tracking-sample dl,.tracking-input p {margin-top:1mm}
+  .tracking-sample dl>div {padding:1mm 0}
+  .tracking-sample small {font-size:8pt}
+  .tracking-check {margin-top:2mm;padding-top:1.5mm}
+}
 #analytics .audience-block{margin-block:clamp(30px,5vw,58px)}
 #analytics .audience-block>h3{margin:0;font-size:clamp(25px,3.4vw,39px);line-height:1.12;letter-spacing:-.035em}
 #analytics .profile-intro{max-width:78ch;margin:11px 0 21px;color:var(--muted);line-height:1.5}
@@ -853,7 +899,7 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 @media(max-width:760px){.fp-layout{grid-template-columns:minmax(0,1fr)}.fp-segments h4 strong{display:inline;margin-right:4px}}
 @media(max-width:400px){.fp-screen-head{flex-wrap:wrap}.fp-context{text-align:left}.fp-kpis{gap:8px}.fp-kpis>div+div{padding-left:8px}.fp-kpis dt{font-size:13px}.fp-kpis dd{font-size:clamp(22px,7vw,28px)}}
 @media print{
-  #analytics .audience-block{margin-block:1mm}
+  #analytics .audience-block{margin-block:1mm;break-before:page;break-inside:avoid}
   #analytics .audience-block>h3{font-size:15pt}
   #analytics .profile-intro{margin:1mm 0 2mm;max-width:none;font-size:9pt;line-height:1.3}
   .fp-layout{grid-template-columns:1.75fr .85fr;gap:4mm;break-inside:avoid}
@@ -1267,7 +1313,7 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 }
 
 #analytics .analytics-coverage h3 {font-size:clamp(21px,2.6vw,29px);letter-spacing:-.025em;line-height:1.2}
-.analytics-coverage dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,28px);margin:16px 0 0}
+.analytics-coverage dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,28px);margin:16px 0 0}
 .analytics-coverage dl>div {border-top:2px solid #395f56;padding-top:10px}
 .analytics-coverage dt {font-size:16px;font-weight:700;line-height:1.25}
 .analytics-coverage dd {margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
@@ -2130,6 +2176,33 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   <p class="access-network"><strong>Сетевой туннель обязателен.</strong> Раньше только на координацию сетевых команд уходило 2–3 недели. Инструкцию и контакты сетевых специалистов партнёр получит прямо в заявке.</p>
 </div>
 
+<div class="tracking-plan" role="region" aria-labelledby="tracking-plan-title">
+  <p class="access-stage">Планируем в Product Layer</p>
+  <h3 id="tracking-plan-title">Авторазметка событий Amplitude по макету Figma</h3>
+  <div class="tracking-manual">
+    <header><h4>Сегодня</h4><p>Около двух недель на разработку и тестирование меток</p></header>
+    <ol aria-label="Ручная подготовка разметки">
+      <li>Инструкция от SuperApp</li><li>Ручная разметка партнёром</li><li>Тест с аналитиком</li><li>Исправления</li><li>Релиз</li>
+    </ol>
+  </div>
+  <div class="tracking-future">
+    <div class="tracking-layout">
+      <div class="tracking-input">
+        <h4>Готовая разметка для партнёра</h4>
+        <p>Партнёр загрузит макет мини-приложения из Figma. Product Layer определит, какие события отслеживать на каждом экране, и автоматически подберёт их названия и параметры по стандартам SuperApp.</p>
+      </div>
+      <figure class="tracking-sample">
+        <figcaption>Пример разметки мини-магазина</figcaption>
+        <dl>
+          <div><dt>Клиент открыл каталог</dt><dd><code>shop_screen_open</code><small>screen_id = catalog</small></dd></div>
+          <div><dt>Нажал «В корзину»</dt><dd><code>shop_button_click</code><small>button_id = add_to_cart</small></dd></div>
+        </dl>
+      </figure>
+    </div>
+    <p class="tracking-check"><strong>После согласования с аналитиком</strong> разработчик партнёра встроит готовый код по инструкции. До релиза команда проверит в тестовой среде, что события поступают в Amplitude.</p>
+  </div>
+</div>
+
 <div class="audience-block">
   <h3 id="profile-analysis-title">Самостоятельная аналитика в Product Layer</h3>
   <p class="profile-intro">В Product Layer переносим модель Freedom Profile, где партнёр уже собирает аудиторию по заданным условиям. На странице «Мои показатели» он сможет добавить метрики своего сервиса к готовым показателям SuperApp.</p>
@@ -2234,7 +2307,6 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   <h3>Что ещё партнёр сможет делать в Product Layer</h3>
   <dl>
     <div><dt>Передавать данные в DWH</dt><dd>Загружать таблицы по общему шаблону и проверять поля до передачи в банк.</dd></div>
-    <div><dt>Размечать события в Amplitude</dt><dd>Получать по макету Figma список событий и код для проверки до релиза.</dd></div>
     <div><dt>Сравнивать каналы привлечения</dt><dd>Видеть в одном дашборде, сколько клиентов пришло из каждого канала и сколько из них покупают.</dd></div>
   </dl>
 </div>

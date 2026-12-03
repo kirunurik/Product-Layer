@@ -19,3 +19,8 @@
   #communications .comm-post-results dd {font-size:9pt;margin:0}
   #communications .comm-film {width:32mm;margin:2mm auto 0}
 }
+@media print {
+  #communications .comm-stories {container-type:normal}
+  #communications .comm-stories-media {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #communications .comm-stories-media .comm-film {max-width:17mm}
+}

@@ -18,15 +18,17 @@ def part(filename):
 def embed_media(match):
     attribute, filename = match.groups()
     path = PARTS / filename
+    if attribute == "href" and path.suffix.lower() != ".pdf":
+        return match.group(0)
     media_type, _ = guess_type(path.name)
-    if not media_type or not (media_type.startswith(("image/", "video/")) or media_type == "text/vtt"):
+    if not media_type or not (media_type.startswith(("image/", "video/")) or media_type in ("text/vtt", "application/pdf")):
         raise ValueError(f"Неизвестный формат медиа {path.name}")
     encoded = b64encode(path.read_bytes()).decode("ascii")
     return f'{attribute}="data:{media_type};base64,{encoded}"'
 
 
 def inline_media(fragment):
-    return re.sub(r'(?<![\w-])(src|poster)="(?![a-zA-Z][\w+.-]*:|//)([^"]+)"', embed_media, fragment)
+    return re.sub(r'(?<![\w-])(src|poster|href)="(?![a-zA-Z][\w+.-]*:|//)([^"]+)"', embed_media, fragment)
 
 
 def build_report():
@@ -50,6 +52,7 @@ def build_report():
     communications = part("communications.html").replace(
         "<!-- LIVE COMMUNICATION FORMATS -->", part("comms-tech.html")
     ).replace("<!-- PLANNED COMMUNICATION FORMATS -->", part("comms-roadmap.html"))
+    fads = part("fads.html").replace("<!-- FADS_PORTFOLIO -->", part("fads-portfolio.html"))
     report = frame.substitute(
         head=head.strip(),
         release=part("december-release.html"),
@@ -60,6 +63,9 @@ def build_report():
         tools=document["tools"].strip(),
         communications_css="\n".join(part(f"{name}.css") for name in ("communications", "comms-tech", "comms-roadmap")),
         communications=inline_media(communications),
+        fads_css=part("fads.css") + "\n" + part("fads-portfolio.css"),
+        fads=inline_media(fads),
+        fads_portfolio_js=part("fads-portfolio.js"),
         lifestyle_css=part("lifestyle.css") + "\n" + part("lifestyle-bus.css"),
         lifestyle=inline_media(part("lifestyle.html")),
         bus=part("lifestyle-bus.html"),

@@ -49,3 +49,12 @@
   #communications .comm-zoom img {max-height:240px}
   #communications .comm-shot-wide img {max-height:154px}
 }
+
+#communications .comm-stories {container-type:inline-size}
+#communications .comm-stories-media {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(130px,1.25fr);
+}
+#communications .comm-stories-media .comm-film {width:100%;max-width:148px;margin:0 auto}
+@container (max-width:400px) {
+  #communications .comm-stories-media {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

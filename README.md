@@ -8,7 +8,7 @@
 2. [Шина Boxo](docs/shareholder-report.html#bus) — пять компонентов шины, путь запуска через SDK и девять сервисов на этапе интеграции.
 3. [Моё здоровье](docs/shareholder-report.html#health) — аудитория раздела, GMV iDoctor, Freedom DNA и лабораторных анализов, динамика переходов и покупок, цифровая клиника EmAI и паспорт здоровья MED365.
 4. [Моё авто](docs/shareholder-report.html#auto) — функции мини-аппа, госсервисы и статусы шести партнёров и ход интеграций Freedom Auto (Phaeton) и Стограмм.
-5. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 12 задач по карточным и депозитным продуктам, платежам, переводам и экосистемным интеграциям, включая KYC для Freedom Telecom при регистрации SIM-карт.
+5. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 11 задач по карточным и депозитным продуктам, платежам, переводам и экосистемным интеграциям, включая KYC для Freedom Telecom при регистрации SIM-карт.
 6. [eSIM](docs/shareholder-report.html#esim) — результаты двух версий с ноября 2025 года, возможности единой eSIM, предложение Freedom Travel и пять функций в разработке.
 7. [Product Layer](docs/shareholder-report.html#pl) — пять направлений, [демонстрации Freedom Profile](docs/shareholder-report.html#freedom-profile-guide) и [ссылка на интерактивный прототип дизайн-системы](docs/shareholder-report.html#ds).
 8. [Коммуникации](docs/shareholder-report.html#communications) — показатели SuperApp, действующие и плановые форматы, видео со съёмок «Рестарта» в Stories, пример трейлера и автоматизация кампаний через Freedom Profile и Accelera.

@@ -29,6 +29,9 @@
 #december-release .dec-tasks summary:hover,#december-release .dec-tasks summary:focus-visible {color:var(--dec-accent)}
 #december-release .dec-tasks summary:focus-visible {outline:1px solid var(--dec-accent);outline-offset:1px}
 #december-release .dec-tasks p {margin:0 0 10px 17px;color:var(--muted);font-size:14px;line-height:1.45}
+@media screen and (min-width:1000px) {
+  #december-release .dec-groups {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:719px) {
   #december-release .dec-cover {display:block}
   #december-release .dec-cover h2 {font-size:clamp(32px,8.6vw,46px)}

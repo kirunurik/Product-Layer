@@ -48,7 +48,6 @@
 #fads .fads-metrics dt {font-size:clamp(14px,1.7vw,18px);line-height:1.3}
 #fads .fads-workload {max-width:78ch;margin:16px 0 0}
 #fads .fads-workload strong {color:var(--ink);font-weight:650}
-#fads .fads-lead a,#fads .fads-workload a {color:var(--fads-accent);font-size:.82em;text-underline-offset:3px}
 #fads .fads-block {margin-top:clamp(36px,5.2vw,66px)}
 #fads .fads-block h3 {margin:0;font-size:clamp(28px,3.9vw,43px);line-height:1.1;letter-spacing:-.044em;text-wrap:balance}
 #fads .fads-lead {max-width:75ch;margin:10px 0 0}
@@ -77,9 +76,9 @@
 #fads .fads-volume > div {display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
 #fads .fads-volume dd {grid-column:1;grid-row:1;margin:0;white-space:nowrap;color:var(--fads-accent);font-weight:700;letter-spacing:-.025em}
 #fads .fads-volume dt {grid-column:2;font-size:14px;line-height:1.34}
-#fads .fads-package .fads-price {display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;padding-top:10px;border-top:1px solid var(--fads-rule)}
-#fads .fads-price strong {font-size:clamp(19px,2vw,24px);letter-spacing:-.035em;color:var(--fads-accent);white-space:nowrap}
-#fads .fads-price span {font-size:13px}
+#fads .fads-package .fads-hours {line-height:1.3;padding-top:10px;border-top:1px solid var(--fads-rule)}
+#fads .fads-hours strong {font-size:clamp(19px,2vw,24px);letter-spacing:-.035em;color:var(--fads-accent);white-space:nowrap}
+
 #fads .fads-plans,#fads .fads-projects {display:grid;gap:0 clamp(16px,2.6vw,30px);margin:16px 0 0}
 #fads .fads-plans {grid-template-columns:repeat(3,minmax(0,1fr))}
 #fads .fads-plans > div {border-top:2px solid #49866e;padding-top:13px}
@@ -98,7 +97,7 @@
   #fads .fads-on-demand .fads-package {grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;grid-row:auto;align-items:start;column-gap:20px}
   #fads .fads-on-demand .fads-package > div {grid-column:2;grid-row:1/4}
   #fads .fads-on-demand .fads-package > p {grid-column:1}
-  #fads .fads-on-demand .fads-price {align-self:end}
+  #fads .fads-on-demand .fads-hours {align-self:end}
   #fads .fads-projects > div {display:block}
   #fads .fads-projects dd {margin-top:3px}
 }
@@ -131,7 +130,7 @@
   #fads .fads-cover-case,#fads .fads-project-case {border-radius:2mm}
   #fads .fads-cover-case img {max-height:34mm;object-fit:cover}
   #fads .fads-cover-case span,#fads .fads-project-case span {padding:1mm 2mm;font-size:8pt}
-  #fads .fads-cover-case i,#fads .fads-project-case i,#fads .fads-lead a,#fads .fads-workload a {display:none}
+  #fads .fads-cover-case i,#fads .fads-project-case i {display:none}
   #fads .fads-metrics {margin:3mm 0 0;padding:2mm 0}
   #fads .fads-metrics > div {padding-inline:3mm}
   #fads .fads-metrics dd {font-size:21pt}
@@ -151,9 +150,9 @@
   #fads .fads-roles > div {gap:.5mm;padding-bottom:1mm}
   #fads .fads-roles > div::after,#fads .fads-roles > div::before {height:.4mm}
   #fads .fads-volume > div {gap:1mm}
-  #fads .fads-package .fads-price {padding-top:1mm;margin-top:auto;align-self:stretch}
-  #fads .fads-price strong {font-size:11pt}
-  #fads .fads-price span {font-size:7pt}
+  #fads .fads-package .fads-hours {padding-top:1mm;margin-top:auto;align-self:stretch}
+  #fads .fads-hours strong {font-size:11pt}
+
   #fads .fads-plans {grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-top:2mm;break-inside:avoid}
   #fads .fads-plans > div {padding-top:1mm}
   #fads .fads-plans dt,#fads .fads-projects dt {font-size:9pt}

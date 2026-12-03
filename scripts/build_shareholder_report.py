@@ -1,4 +1,4 @@
-"""Собирает общий автономный HTML из справки Product Layer и главы Freedom Broker."""
+"""Собирает общий HTML Freedom SuperApp с релизом, Product Layer и главой Freedom Broker."""
 
 from base64 import b64encode
 from mimetypes import guess_type
@@ -41,6 +41,8 @@ def build_report():
     invest = (PARTS / "invest.html").read_text(encoding="utf-8").strip()
     report = frame.substitute(
         head=head.strip(),
+        release=(PARTS / "december-release.html").read_text(encoding="utf-8").strip(),
+        release_css=(PARTS / "december-release.css").read_text(encoding="utf-8").strip(),
         layer=chapter.strip(),
         tools=document["tools"].strip(),
         invest_css=(PARTS / "invest.css").read_text(encoding="utf-8").strip(),

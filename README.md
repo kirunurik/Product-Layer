@@ -37,7 +37,7 @@
 | Направление | Автор | Редактируемая справка | Оригинал |
 | --- | --- | --- | --- |
 | Дизайн-система | Никита (предыдущая редакция) | [Глава справки акционеру](docs/shareholder-brief.html#ds) | [Редакция 321](docs/sources/shareholder-321-2026-12-02.html#ds) · [Предыдущая редакция Никиты](docs/sources/nikita-shareholder-brief-2026-12-02.html#ds) |
-| CVM и персонализация | Майя | [Глава справки акционеру](docs/shareholder-brief.html#cvm) · [Подробно о планировании кампаний и оценке эффекта](docs/cvm.md) | [Глава от 3 декабря 2026 года](docs/sources/maya-cvm-2026-12-03.html) · [Предыдущая редакция](docs/sources/maya-cvm-personalizaciya-2026-12-02.html) · [Подробная справка](docs/sources/cvm.html) |
+| CVM и персонализация | Майя | [Глава справки акционеру](docs/shareholder-brief.html#cvm) · [Подробно о планировании кампаний и оценке эффекта](docs/cvm.md) | [Редакция с ноябрьскими кампаниями](docs/sources/maya-cvm-2026-12-03-v2.html) · [Первая редакция от 3 декабря](docs/sources/maya-cvm-2026-12-03.html) · [Версия от 2 декабря](docs/sources/maya-cvm-personalizaciya-2026-12-02.html) · [Подробная справка](docs/sources/cvm.html) |
 | Продуктовая аналитика | Алишер | [Доступы, передача данных, разметка Amplitude и самостоятельная аналитика](docs/analytics.md) | [HTML](docs/sources/analytics.html) |
 | Продуктовый подход и развитие сервиса | Айсауле | [Продуктовое ревью и интеграции](docs/shareholder-brief.html#product) | [HTML от 2 декабря 2026 года](docs/sources/aisaule-product-layer-2026-12-02.html) |
 | Продуктовое сообщество | Айсауле | [Product Fest и библиотека практик](docs/shareholder-brief.html#community) | [HTML от 2 декабря 2026 года](docs/sources/aisaule-product-layer-2026-12-02.html#fest) |

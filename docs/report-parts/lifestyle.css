@@ -20,8 +20,7 @@
 #lifestyle .lifestyle-year:last-child header h3 {color:var(--life-accent)}
 #lifestyle .lifestyle-catalog {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;list-style:none;padding:0;margin:0}
 #lifestyle .lifestyle-catalog li {display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:center;min-height:46px}
-#lifestyle .lifestyle-catalog img,#lifestyle .lifestyle-monogram {display:block;width:36px;height:36px;object-fit:contain;border-radius:9px}
-#lifestyle .lifestyle-monogram {display:grid;place-items:center;background:var(--tint2);color:var(--life-accent);font-size:20px;font-weight:750}
+#lifestyle .lifestyle-catalog img {display:block;width:36px;height:36px;object-fit:contain;border-radius:9px}
 #lifestyle .lifestyle-catalog b {display:block;font-size:15px;font-weight:650;line-height:1.17;letter-spacing:-.018em}
 #lifestyle .lifestyle-catalog small {display:block;margin-top:3px;font-size:12px;line-height:1.25;color:var(--muted)}
 @media screen and (max-width:950px) {
@@ -43,7 +42,7 @@
 @media screen and (max-width:390px) {
   #lifestyle .lifestyle-catalog {gap:13px 10px}
   #lifestyle .lifestyle-catalog li {grid-template-columns:28px minmax(0,1fr);gap:6px}
-  #lifestyle .lifestyle-catalog img,#lifestyle .lifestyle-monogram {width:28px;height:28px;border-radius:7px}
+  #lifestyle .lifestyle-catalog img {width:28px;height:28px;border-radius:7px}
   #lifestyle .lifestyle-catalog b {font-size:13px}
   #lifestyle .lifestyle-catalog small {font-size:11.5px}
 }
@@ -59,8 +58,7 @@
   #lifestyle .lifestyle-year header h3 {font-size:18pt}
   #lifestyle .lifestyle-catalog {grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm}
   #lifestyle .lifestyle-catalog li {grid-template-columns:6.5mm minmax(0,1fr);gap:1mm;min-height:7mm}
-  #lifestyle .lifestyle-catalog img,#lifestyle .lifestyle-monogram {width:6.5mm;height:6.5mm;border-radius:1.5mm}
-  #lifestyle .lifestyle-monogram {font-size:11pt}
+  #lifestyle .lifestyle-catalog img {width:6.5mm;height:6.5mm;border-radius:1.5mm}
   #lifestyle .lifestyle-catalog b {font-size:8.5pt}
   #lifestyle .lifestyle-catalog small {font-size:7.5pt;margin-top:.5mm}
 }

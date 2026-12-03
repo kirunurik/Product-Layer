@@ -1,108 +1,82 @@
 #bus {
+  --bus-accent:#83ebc7;
   --bus-line:var(--line2);
-  --bus-accent:var(--mint);
+  padding-block:clamp(36px,5.5vw,72px);
   border-top:1px solid var(--bus-line);
-  padding-block:clamp(36px,5.8vw,78px);
   background:var(--bg);
 }
-#bus h2 {font-size:clamp(36px,5.3vw,66px);letter-spacing:-.045em;line-height:1.03;margin:0;text-wrap:balance}
-#bus .life-bus-head h2 span {color:var(--bus-accent)}
-#bus h3 {font-size:clamp(21px,2.4vw,28px);line-height:1.17;letter-spacing:-.03em;margin:0}
-#bus p,#bus dd {margin:0;color:var(--muted);line-height:1.48}
-#bus .life-bus-head p {max-width:72ch;margin-top:9px}
+#bus h2 {margin:0;max-width:24ch;font-size:clamp(32px,4.3vw,52px);line-height:1.07;letter-spacing:-.04em;text-wrap:balance}
+#bus h2 span,#bus .life-bus-integrations h3 span {color:var(--bus-accent)}
 #bus .life-bus-diagram {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) minmax(0,1fr);align-items:center;
-  gap:clamp(18px,3.3vw,44px);padding:clamp(18px,3.5vw,34px) clamp(10px,3vw,40px);margin:22px 0 0;
-  border:1px solid rgba(92,213,169,.36);border-radius:18px;
-  background:radial-gradient(ellipse at 48% 110%,rgba(11,147,104,.22),transparent 75%),var(--surf);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.65fr) minmax(0,1fr);align-items:center;gap:clamp(24px,3.25vw,40px);
+  margin:clamp(19px,2.5vw,30px) 0 12px;padding:clamp(17px,2.5vw,32px) clamp(10px,2.1vw,22px);
+  border:1px solid rgba(91,179,145,.32);border-radius:20px;
+  background:radial-gradient(ellipse at 50% 100%,rgba(21,157,108,.15),transparent 80%),var(--surf);
 }
 #bus .life-bus-end {text-align:center;min-width:0}
-#bus .life-bus-end span {display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
-#bus .life-bus-end strong {font-size:clamp(16px,2.2vw,24px);line-height:1.15;display:block}
-#bus .life-bus-core {position:relative;display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;padding:18px 12px;background:var(--grad);color:#063729;border-radius:12px}
-#bus .life-bus-core strong {font-size:clamp(22px,2.6vw,31px);line-height:1.1;letter-spacing:-.04em}
-#bus .life-bus-core span {font-size:16px;border-left:1px solid #0a6d4c;padding-left:12px;font-weight:650;line-height:1}
-#bus .life-bus-core::before,#bus .life-bus-core::after {position:absolute;top:50%;transform:translateY(-50%);color:var(--bus-accent);font-size:22px;line-height:1;content:"→"}
-#bus .life-bus-core::before {right:calc(100% + 3px)}
-#bus .life-bus-core::after {left:calc(100% + 3px)}
-#bus .life-bus-functions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;margin:20px 0 0}
-#bus .life-bus-functions dt {font-size:17px;line-height:1.25;font-weight:700;margin:0 0 5px}
-#bus .life-bus-functions dd,#bus .life-bus-states dd,#bus .life-bus-pilot p {font-size:15px}
-#bus .life-bus-release,#bus .life-bus-systems,#bus .life-bus-pilot {margin-top:clamp(28px,4vw,46px)}
-#bus .life-bus-routes {margin:14px 0}
-#bus .life-bus-routes>div {display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;border-top:1px solid var(--bus-line);padding:12px 0}
-#bus .life-bus-routes dt {color:var(--ink);font-size:15px;font-weight:700}
-#bus .life-bus-routes>div+div dt {color:var(--bus-accent)}
-#bus .life-bus-routes dd {font-size:15px}
-#bus .life-bus-routes i {font-style:normal;color:var(--dim)}
-#bus .life-bus-timing {display:flex;align-items:center;gap:clamp(14px,4vw,42px);flex-wrap:wrap;background:var(--surf);border-radius:12px;padding:16px clamp(14px,3vw,30px)}
-#bus .life-bus-timing b {font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;line-height:1.15;display:block}
-#bus .life-bus-timing div:last-child b,#bus .life-time-arrow {color:var(--bus-accent)}
-#bus .life-time-arrow {font-size:25px}
-#bus .life-bus-timing div span {font-size:13px;color:var(--muted)}
-#bus p.life-bus-context {font-size:13px;margin:9px 0 0}
-#bus .life-bus-context a {text-underline-offset:3px}
-#bus .life-bus-states {display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,4vw,45px);margin-top:16px}
-#bus .life-bus-states>div {border-top:2px solid #4fa993}
-#bus .life-bus-states>.life-bus-wip {border-color:#977e52}
-#bus .life-bus-states h4 {font-size:16px;margin:11px 0;color:var(--bus-accent);line-height:1.3}
-#bus .life-bus-states h4 b {font-size:25px;letter-spacing:-.03em;margin-right:5px}
-#bus .life-bus-states .life-bus-wip h4 {color:#ecc98c}
-#bus .life-bus-states dl {margin:0}
-#bus .life-bus-states dl>div {display:grid;grid-template-columns:minmax(95px,.85fr) minmax(0,1.5fr);gap:8px;border-top:1px solid var(--bus-line);padding:8px 0}
-#bus .life-bus-states dt {font-size:15px;font-weight:650;line-height:1.42}
-#bus .life-bus-pilot {display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(16px,4vw,45px);padding:clamp(18px,2.8vw,28px);background:var(--surf);border:1px solid var(--bus-line);border-radius:16px}
-#bus .life-bus-pilot h3 {font-size:clamp(21px,2.4vw,26px)}
-#bus .life-bus-pilot h4 {font-size:17px;margin:0}
-#bus .life-bus-pilot p {margin-top:6px}
-@media (max-width:740px) {
-  #bus .life-bus-functions {grid-template-columns:repeat(2,minmax(0,1fr))}
-  #bus .life-bus-states dl>div {display:block}
+#bus .life-bus-end span {display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+#bus .life-bus-end strong {font-size:clamp(16px,2vw,24px);line-height:1.15;display:block}
+#bus .life-bus-core {
+  position:relative;text-align:center;color:#082e22;padding:clamp(15px,2vw,24px) clamp(10px,1.8vw,22px);
+  border-radius:18px;background:linear-gradient(112deg,#8df6d9 0%,#7bdfac 45%,#5cba64 100%);
 }
-@media (max-width:560px) {
-  #bus .life-bus-diagram {grid-template-columns:1fr;gap:23px}
-  #bus .life-bus-core {width:min(220px,100%);justify-self:center;padding:12px}
-  #bus .life-bus-core::before,#bus .life-bus-core::after {left:50%;right:auto;transform:translateX(-50%);content:"↓";font-size:17px}
-  #bus .life-bus-core::before {top:auto;bottom:calc(100% + 3px)}
-  #bus .life-bus-core::after {top:calc(100% + 3px)}
-  #bus .life-bus-end span {margin:0}
-  #bus .life-bus-routes>div {grid-template-columns:1fr;gap:3px}
-  #bus .life-bus-states,#bus .life-bus-pilot {grid-template-columns:1fr}
-  #bus .life-bus-timing {display:grid;grid-template-columns:1fr;gap:10px}
-  #bus .life-time-arrow {display:none}
-  #bus .life-bus-pilot>div+div {border-top:1px solid var(--bus-line);padding-top:12px}
+#bus .life-bus-core::before,#bus .life-bus-core::after {content:"→";position:absolute;top:50%;transform:translateY(-50%);color:var(--bus-accent);font-size:23px;line-height:1}
+#bus .life-bus-core::before {right:calc(100% + 2px)}
+#bus .life-bus-core::after {left:calc(100% + 2px)}
+#bus .life-bus-bolt {display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.1}
+#bus .life-bus-core strong {display:block;margin:5px 0 12px;font-size:clamp(23px,2.6vw,31px);letter-spacing:-.035em;line-height:1.1}
+#bus .life-bus-core ul,#bus .life-bus-integrations ul {display:flex;justify-content:center;flex-wrap:wrap;gap:6px 7px;list-style:none;margin:0;padding:0}
+#bus .life-bus-core li {padding:5px 10px;border-radius:999px;background:rgba(13,84,47,.14);font-weight:680;font-size:clamp(13px,1.4vw,16px);line-height:1.3}
+#bus .life-bus-intro {max-width:75ch;color:var(--muted);margin:0;font-size:16px;line-height:1.5}
+#bus .life-bus-kpis {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+#bus .life-bus-kpis>div {display:flex;flex-direction:column-reverse;justify-content:end;gap:5px;padding:15px 18px;border:1px solid rgba(94,199,155,.28);border-radius:14px;background:rgba(80,185,141,.06)}
+#bus .life-bus-kpis dt {font-size:14px;line-height:1.36;color:var(--ink);font-weight:550}
+#bus .life-bus-kpis dd {font-size:clamp(24px,3vw,34px);line-height:1.05;font-weight:750;letter-spacing:-.035em;color:var(--bus-accent);margin:0}
+#bus .life-bus-routes>div {display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}
+#bus .life-bus-routes h3 {margin:0;color:var(--muted);font-size:15px}
+#bus .life-bus-routes>div+div h3 {color:var(--bus-accent)}
+#bus .life-bus-routes ol {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0;padding:0;list-style:none}
+#bus .life-bus-routes li {display:grid;place-items:center;padding:10px 6px;background:var(--surf2);color:var(--ink);border-radius:8px;text-align:center;font-size:14px;line-height:1.3;font-weight:600}
+#bus .life-bus-routes>div+div li {background:linear-gradient(115deg,#a0eacc,#63c595);color:#103926}
+#bus .life-bus-integrations {margin-top:clamp(22px,3vw,36px);padding-top:18px;border-top:1px solid var(--bus-line)}
+#bus .life-bus-integrations h3 {font-size:clamp(20px,2.2vw,27px);line-height:1.2;letter-spacing:-.025em;margin:0;max-width:42ch}
+#bus .life-bus-integrations ul {justify-content:flex-start;margin-top:12px}
+#bus .life-bus-integrations li {padding:5px 11px;font-size:14px;line-height:1.35;border:1px solid rgba(89,180,142,.3);border-radius:999px;background:rgba(52,159,108,.06)}
+@media screen and (max-width:700px) {
+  #bus .life-bus-diagram {grid-template-columns:1fr;gap:24px}
+  #bus .life-bus-core {width:min(100%,460px);justify-self:center}
+  #bus .life-bus-core::before,#bus .life-bus-core::after {left:50%;right:auto;transform:translateX(-50%);content:"↓";font-size:19px}
+  #bus .life-bus-core::before {top:auto;bottom:calc(100% + 2px)}
+  #bus .life-bus-core::after {top:calc(100% + 2px)}
+  #bus .life-bus-routes>div {grid-template-columns:1fr;gap:5px}
 }
-@media (max-width:385px) {
-  #bus .life-bus-functions {grid-template-columns:1fr}
+@media screen and (max-width:520px) {
+  #bus .life-bus-kpis {grid-template-columns:1fr;gap:6px}
+  #bus .life-bus-kpis>div {display:grid;grid-template-columns:minmax(80px,.65fr) minmax(0,1.35fr);align-items:center;gap:8px;padding:10px 13px}
+  #bus .life-bus-kpis dd {grid-area:1/1}
+  #bus .life-bus-kpis dt {grid-area:1/2}
+  #bus .life-bus-routes ol {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media print {
-  #bus {--bus-line:#becbc5;--bus-accent:#146448;--surf:#eef4f1;--ink:#15251d;--muted:#344b40;break-before:page;border:0;margin:0;padding:0;background:white}
-  #bus h2 {font-size:25pt}
-  #bus h3 {font-size:13pt}
-  #bus :is(p,dd,dt),#bus .life-bus-states :is(dt,dd),#bus .life-bus-pilot p {font-size:9pt;line-height:1.28}
-  #bus .life-bus-head p {margin-top:1mm}
-  #bus .life-bus-diagram {margin:3mm 0 0;padding:2mm 4mm;background:#eff6f1;break-inside:avoid}
-  #bus .life-bus-core {padding:3mm;background:#b2e8ce}
-  #bus .life-bus-core strong {font-size:14pt}
-  #bus .life-bus-end strong {font-size:11pt}
-  #bus .life-bus-end span,#bus .life-bus-core span {font-size:9pt}
-  #bus .life-bus-functions {margin:2.5mm 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}
-  #bus .life-bus-functions dt {font-size:10pt;margin:0 0 1mm}
-  #bus .life-bus-functions dd,#bus .life-bus-routes dd {font-size:9pt}
-  #bus .life-bus-release,#bus .life-bus-systems,#bus .life-bus-pilot {margin-top:4mm}
-  #bus .life-bus-routes {margin:2mm 0}
-  #bus .life-bus-routes>div {padding:1.5mm 0}
-  #bus .life-bus-timing {padding:2mm 4mm}
-  #bus .life-bus-timing b {font-size:15pt}
-  #bus .life-bus-timing div span,#bus p.life-bus-context {font-size:8pt}
-  #bus p.life-bus-context {margin-top:1mm}
-  #bus .life-bus-states {gap:4mm;margin-top:2mm}
-  #bus .life-bus-states h4 {font-size:10pt;margin:1mm 0;color:#15583e}
-  #bus .life-bus-states h4 b {font-size:14pt}
-  #bus .life-bus-states .life-bus-wip h4 {color:#72531e}
-  #bus .life-bus-states dl>div {padding:1mm 0}
-  #bus .life-bus-pilot {padding:3mm;break-inside:avoid}
-  #bus .life-bus-pilot h3 {font-size:12pt}
-  #bus .life-bus-pilot h4 {font-size:10pt}
-  #bus .life-bus-pilot p {margin-top:1mm}
+  #bus {--bus-line:#b7c8bf;--bus-accent:#186046;--ink:#182a21;--muted:#355244;--surf:#f2f7f4;--surf2:#eaf1ec;break-before:page;padding:0;border:0;background:white}
+  #bus h2 {font-size:23pt}
+  #bus .life-bus-diagram {margin:4mm 0 2mm;padding:4mm;gap:6mm;break-inside:avoid;background:#f4f8f5}
+  #bus .life-bus-end strong {font-size:12pt}
+  #bus .life-bus-end span,#bus .life-bus-core li {font-size:9pt}
+  #bus .life-bus-core {padding:3mm}
+  #bus .life-bus-core strong {font-size:16pt;margin:1mm 0 2mm}
+  #bus .life-bus-bolt {font-size:16pt}
+  #bus .life-bus-core ul {gap:1mm}
+  #bus .life-bus-core li {padding:1mm 2mm}
+  #bus .life-bus-intro {font-size:10pt}
+  #bus .life-bus-kpis {gap:2mm;margin:4mm 0}
+  #bus .life-bus-kpis>div {padding:3mm}
+  #bus .life-bus-kpis dd {font-size:17pt}
+  #bus .life-bus-kpis dt,#bus .life-bus-routes li,#bus .life-bus-integrations li {font-size:9pt}
+  #bus .life-bus-routes h3 {font-size:10pt}
+  #bus .life-bus-routes li {padding:2mm}
+  #bus .life-bus-integrations {margin-top:4mm;padding-top:3mm}
+  #bus .life-bus-integrations h3 {font-size:14pt}
+  #bus .life-bus-integrations ul {margin-top:2mm}
+  #bus .life-bus-integrations li {padding:1mm 2mm}
 }

@@ -4,8 +4,8 @@
 
 [Общий отчёт Freedom SuperApp от 3 декабря 2026 года](docs/shareholder-report.html) открывается одним HTML-файлом. Разделы идут в следующем порядке:
 
-1. [Лайфстайл](docs/shareholder-report.html#lifestyle) — 26 запусков сервисов за 2025–2026 годы.
-2. [Шина Boxo](docs/shareholder-report.html#bus) — подключение партнёров через SDK, готовность систем и тестирование.
+1. [Лайфстайл](docs/shareholder-report.html#lifestyle) — 24 запуска сервисов за 2025–2026 годы.
+2. [Шина Boxo](docs/shareholder-report.html#bus) — пять компонентов шины, путь запуска через SDK и девять сервисов на этапе интеграции.
 3. [Моё здоровье](docs/shareholder-report.html#health) — возможности сервиса, аудитория, результаты медицинских партнёров и следующие подключения.
 4. [Моё авто](docs/shareholder-report.html#auto) — возможности мини-приложения, подключённые сервисы и ход интеграций.
 5. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 20 задач.

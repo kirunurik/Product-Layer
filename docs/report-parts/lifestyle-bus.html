@@ -1,57 +1,37 @@
 <section id="bus" aria-labelledby="lifestyle-bus-title"><div class="wrap">
-  <header class="life-bus-head">
-    <h2 id="lifestyle-bus-title">Шина <span>Boxo</span></h2>
-    <p>Шина встроена в SuperApp. Партнёр подключает к мини-приложению один SDK и получает готовые функции банка.</p>
-  </header>
+  <h2 id="lifestyle-bus-title">Как партнёр подключает сервис через <span>Boxo</span></h2>
 
-  <div class="life-bus-diagram" role="group" aria-label="Путь подключения через шину">
+  <div class="life-bus-diagram" role="group" aria-label="Подключение мини-приложения к Freedom SuperApp через шину">
     <div class="life-bus-end"><span>Мини-приложение</span><strong>Партнёр</strong></div>
-    <div class="life-bus-core"><strong>Шина Boxo</strong><span>1 SDK</span></div>
-    <div class="life-bus-end"><span>Клиенты банка</span><strong>Freedom SuperApp</strong></div>
+    <div class="life-bus-core">
+      <span class="life-bus-bolt" aria-hidden="true">⚡</span>
+      <strong>Шина Boxo</strong>
+      <ul aria-label="Компоненты шины">
+        <li><span aria-hidden="true">🔐</span> Кросс-авторизация</li>
+        <li><span aria-hidden="true">💳</span> Платежи и возвраты</li>
+        <li><span aria-hidden="true">🔀</span> Переходы и события</li>
+        <li><span aria-hidden="true">📊</span> Аналитика</li>
+        <li><span aria-hidden="true">🔔</span> Пуши</li>
+      </ul>
+    </div>
+    <div class="life-bus-end"><strong>Freedom SuperApp</strong></div>
   </div>
-  <dl class="life-bus-functions">
-    <div><dt>Вход</dt><dd>Клиент открывает сервис со своей учётной записью SuperApp, без повторной регистрации.</dd></div>
-    <div><dt>Платежи и возвраты</dt><dd>Клиент платит в SuperApp. Сервис сразу получает результат платежа и может оформить возврат.</dd></div>
-    <div><dt>Переходы и события</dt><dd>Шина поддерживает переходы между экранами и обмен событиями, например передачу статуса заказа.</dd></div>
-    <div><dt>Аналитика заказа</dt><dd>Банк получает сумму, валюту и состав заказа.</dd></div>
+  <p class="life-bus-intro">Шина подключена к SuperApp через SDK. Партнёр интегрирует своё мини-приложение и получает готовые функции банка.</p>
+
+  <dl class="life-bus-kpis">
+    <div><dt>Нативных доработок для подключения готовых функций</dt><dd>0</dd></div>
+    <div><dt>Релизы партнёра без очереди</dt><dd>24/7</dd></div>
+    <div><dt>Цель для первого запуска при текущем сроке 2–3 месяца</dt><dd>≈ 1 месяц</dd></div>
   </dl>
-
-  <div class="life-bus-release">
-    <h3>Что меняется в выпуске сервиса</h3>
-    <dl class="life-bus-routes">
-      <div><dt>Без шины</dt><dd>Заявка в бэклог SuperApp <i>→</i> ожидание спринта <i>→</i> доработки iOS и Android под партнёра <i>→</i> выпуск изменений по графику SuperApp.</dd></div>
-      <div><dt>С шиной</dt><dd>Партнёр проходит единый чек-лист из четырёх этапов, подключает SDK и запускает мини-приложение. Готовые банковские функции не требуют отдельной нативной разработки. Партнёр может выпускать обновления сам, 24/7, без очереди на релиз SuperApp.</dd></div>
-    </dl>
-    <div class="life-bus-timing">
-      <div><b>2–3 месяца</b><span>Текущая оценка команды Лайфстайла</span></div>
-      <span class="life-time-arrow" aria-hidden="true">→</span>
-      <div><b>Около месяца</b><span>Цель для первого запуска через шину</span></div>
-    </div>
-    <p class="life-bus-context">В <a href="#asis">главе Product Layer</a> для полного маршрута от заявки до запуска принята оценка 3–4 месяца.</p>
+  <div class="life-bus-routes" role="group" aria-label="Этапы запуска">
+    <div><h3>Без шины</h3><ol><li>Бэклог</li><li>Спринт</li><li>Нативная доработка</li><li>Релиз SuperApp</li></ol></div>
+    <div><h3>С шиной</h3><ol><li>Интеграция с SDK</li><li>Запуск</li></ol></div>
   </div>
 
-  <div class="life-bus-systems">
-    <h3>Что уже подключено для партнёра</h3>
-    <div class="life-bus-states">
-      <div><h4><b>4 из 6</b> подключены</h4>
-        <dl>
-          <div><dt>Шина SuperApp (Boxo)</dt><dd>Авторизация, платежи и события через один SDK.</dd></div>
-          <div><dt>Аналитика</dt><dd>DWH банка, Amplitude и AppsFlyer.</dd></div>
-          <div><dt>CVM</dt><dd>Freedom Profile и маркетинговый календарь.</dd></div>
-          <div><dt>Поддержка</dt><dd>Обучение колл-центра и передача обращений между CRM-системами.</dd></div>
-        </dl>
-      </div>
-      <div class="life-bus-wip"><h4><b>2 из 6</b> в работе</h4>
-        <dl>
-          <div><dt>Безопасность</dt><dd>Сетевое подключение, проверка ДИБ банка и технический аудит холдинга.</dd></div>
-          <div><dt>Лояльность</dt><dd>Быстрое подключение кешбэка Freedom Loyalty через шину.</dd></div>
-        </dl>
-      </div>
-    </div>
+  <div class="life-bus-integrations">
+    <h3 id="lifestyle-test-title"><span>9 сервисов</span> на этапе интеграции с платформой шины</h3>
+    <ul aria-labelledby="lifestyle-test-title">
+      <li>Моё авто</li><li>Freedom Авто</li><li>Стограмм</li><li>Маркетплейс авто</li><li>INVIVO</li><li>Freedom DNA</li><li>EmAI</li><li>Freedom Рестораны</li><li>BI Group</li>
+    </ul>
   </div>
-  <aside class="life-bus-pilot" aria-labelledby="lifestyle-test-title">
-    <div><h3 id="lifestyle-test-title">12 сервисов на тесте шины</h3>
-      <p>Среди них «Моё авто», Freedom Авто, Стограмм, Маркетплейс авто, INVIVO, Freedom DNA, EmAI, Freedom Рестораны и BI Group.</p></div>
-    <div><h4>Следующий шаг</h4><p>Новые партнёры подключаются по единому чек-листу. Действующих партнёров, которые ещё работают по прежней схеме, переводят на шину.</p></div>
-  </aside>
 </div></section>

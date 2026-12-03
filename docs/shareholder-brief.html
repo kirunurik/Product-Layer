@@ -1397,65 +1397,53 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   #asis .route-release {margin:1mm 0 0;font-size:8pt;line-height:1.2}
 }
 
-/* Единая точка входа после текущих маршрутов */
+/* Статическая схема единого пути интеграции */
 #asis .launch-hub {
-  padding:clamp(16px,2.6vw,30px); margin-top:24px; border:1px solid #376e5f; border-radius:22px;
-  background:linear-gradient(118deg,rgba(46,141,120,.16),rgba(32,116,88,.06)),var(--surf);
+  max-width:700px; margin:24px auto 0; padding:clamp(18px,3.3vw,34px);
+  border:1px solid #356b60; border-radius:22px;
+  background:linear-gradient(150deg,#17312f 0%,#142624 52%,#121f20 100%);
 }
-#asis .launch-hub h3 {margin:0 0 15px;color:var(--mint);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-#asis .launch-hub-layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(24px,4vw,50px);align-items:center}
+#asis .launch-hub-kicker {margin:0;color:var(--mint);font-size:13px;line-height:1.25;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+#asis .launch-hub h3 {margin:8px 0 18px;font-size:clamp(23px,2.5vw,32px);line-height:1.13;letter-spacing:-.035em;color:var(--ink)}
 #asis .launch-hub-flow {list-style:none;margin:0;padding:0;text-align:center}
 #asis .launch-hub-flow>li {display:flex;flex-direction:column;align-items:center}
-#asis .launch-hub-flow>li+li::before {
-  content:"";width:10px;height:18px;margin:4px 0;background:var(--mint);
-  clip-path:polygon(42% 0,58% 0,58% 66%,100% 66%,50% 100%,0 66%,42% 66%);
-}
-#asis .launch-hub-node {padding:6px 16px;border:1px solid var(--line2);border-radius:9px;background:var(--surf2);color:var(--ink);font-weight:650;font-size:15px}
-#asis .launch-hub-end {border-color:#418a73;background:#1b4339;color:#dcfff1}
-#asis .launch-hub-label {margin-bottom:6px;color:var(--mint);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
-#asis .launch-hub-core {width:100%;padding:8px;border:1px solid #459e87;border-radius:14px;background:rgba(41,113,91,.13);container-type:inline-size}
-#asis .launch-hub-name {display:block;padding:7px 10px;border-radius:8px;background:var(--grad);color:#09291e;font-size:clamp(20px,2.1vw,26px);line-height:1.15}
-#asis .launch-hub-tools {display:grid;grid-template-columns:.65fr 1.8fr 1.22fr 1fr;gap:5px;margin-top:7px}
-#asis .launch-hub-tools a {
-  display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:4px 6px;
-  border:1px solid #3e6056;border-radius:6px;background:#1a302b;color:#e0f3ec;
-  text-decoration:none;font-size:12px;font-weight:600;line-height:1.25;
-}
-#asis .launch-hub-tools a::after {
-  content:"";flex:none;width:5px;height:5px;border:solid var(--mint);border-width:1.3px 1.3px 0 0;transform:rotate(45deg);
-}
-#asis .launch-hub-tools a:hover,#asis .launch-hub-tools a:focus-visible {background:#26453a;border-color:var(--mint)}
-#asis .launch-hub-tools a:focus-visible {outline:2px solid var(--mint);outline-offset:2px}
-#asis .launch-hub-brief>p {margin:0;color:var(--muted);font-size:clamp(15px,1.35vw,17px);line-height:1.5}
-#asis .launch-hub-brief .launch-hub-target {margin-top:16px;padding-top:12px;border-top:1px solid var(--line2)}
-#asis .launch-hub-target strong {display:block;color:var(--mint);font-size:clamp(27px,3.1vw,39px);letter-spacing:-.045em;line-height:1.12}
-#asis .launch-hub-target span {display:block;margin-top:4px;font-size:13px}
-@container (max-width:460px) {
-  #asis .launch-hub-tools {grid-template-columns:1fr 1fr}
-  #asis .launch-hub-tools a {min-height:38px}
-}
-@media screen and (max-width:730px) {
-  #asis .launch-hub-layout {grid-template-columns:minmax(0,1fr);gap:18px}
-  #asis .launch-hub h3 {margin-bottom:12px}
-  #asis .launch-hub-brief .launch-hub-target {margin-top:10px;padding-top:10px}
+#asis .launch-hub-flow>li+li::before {content:"";width:2px;height:14px;background:#65d5b5}
+#asis .launch-hub-node {padding:6px 18px;border:1px solid #405153;border-radius:10px;background:#19262d;color:#d0dbdc;font-size:16px;font-weight:650;line-height:1.35}
+#asis .launch-hub-end {color:#e1f8ee;background:#1d4039;border-color:#3d806e}
+#asis .launch-hub-core {width:100%;padding:clamp(9px,1.7vw,15px);border:1px solid #3c9982;border-radius:15px;background:rgba(51,141,115,.07)}
+#asis .launch-hub-name {display:block;padding:9px;border-radius:9px;background:var(--grad);color:#09291e;font-size:clamp(21px,2.2vw,28px);font-weight:750;line-height:1.15}
+#asis .launch-hub-areas {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:5px 19px;max-width:500px;margin:11px auto 0;padding:0;list-style:none}
+#asis .launch-hub-areas li {font-size:15px;font-weight:550;line-height:1.45;color:#d2e6de;white-space:nowrap}
+#asis .launch-hub-areas small {font-size:.86em;font-weight:450;color:#a6c2b7}
+#asis .launch-hub-results {display:grid;gap:5px;margin:18px 0 0;padding:0;list-style:none}
+#asis .launch-hub-results li {position:relative;padding-left:15px;font-size:15px;line-height:1.42;color:#bbcfc8}
+#asis .launch-hub-results li::before {content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--mint)}
+#asis .launch-hub-target {margin:16px 0 0;border-top:1px solid #38514c;padding-top:12px}
+#asis .launch-hub-target strong {display:block;color:var(--mint);font-size:clamp(29px,3.2vw,41px);line-height:1.08;letter-spacing:-.04em}
+#asis .launch-hub-target span {display:block;margin-top:4px;color:var(--muted);font-size:14px;line-height:1.35}
+@media screen and (max-width:500px) {
+  #asis .launch-hub {padding:16px}
+  #asis .launch-hub-areas {gap:5px 13px}
+  #asis .launch-hub-areas li {font-size:14px}
+  #asis .launch-hub-results li {font-size:14px}
 }
 @media print {
-  #asis .launch-hub {margin-top:2mm;padding:2.5mm 3mm;border-color:#8cb5a4;border-radius:2mm;background:#f2f7f3;break-inside:avoid}
-  #asis .launch-hub h3 {margin:0 0 1.2mm;font-size:8pt}
-  #asis .launch-hub-layout {grid-template-columns:1.75fr 1fr;gap:5mm}
-  #asis .launch-hub-flow>li+li::before {height:2.5mm;width:1.6mm;margin:.5mm 0}
-  #asis .launch-hub-node {font-size:8.3pt;padding:.7mm 2mm}
-  #asis .launch-hub-end {color:#1a4938;background:#e3f1e9;border-color:#84a694}
-  #asis .launch-hub-label {font-size:7pt;margin-bottom:.7mm}
-  #asis .launch-hub-core {padding:1mm;container-type:normal;border-radius:2mm;background:#f1f6f2}
-  #asis .launch-hub-name {font-size:12pt;padding:.8mm;background:#cfeee0;border-radius:1mm}
-  #asis .launch-hub-tools {grid-template-columns:.65fr 1.8fr 1.2fr 1fr;gap:1mm;margin-top:1mm}
-  #asis .launch-hub-tools a {font-size:7pt;min-height:0;padding:.7mm;color:#224837;background:white;border-color:#b9cdc0}
-  #asis .launch-hub-tools a::after {display:none}
-  #asis .launch-hub-brief>p {font-size:8pt;line-height:1.3}
-  #asis .launch-hub-brief .launch-hub-target {margin-top:2mm;padding-top:2mm}
-  #asis .launch-hub-target strong {font-size:16pt}
-  #asis .launch-hub-target span {font-size:7.5pt;margin-top:.5mm}
+  #asis .launch-hub {max-width:none;margin:1mm 0 0;padding:1.4mm 3mm;border-color:#9ab5a7;border-radius:2mm;background:#f3f7f4;break-inside:avoid}
+  #asis .launch-hub-kicker {font-size:7pt}
+  #asis .launch-hub h3 {font-size:11pt;margin:0 0 .5mm}
+  #asis .launch-hub-flow {max-width:115mm;margin-inline:auto}
+  #asis .launch-hub-flow>li+li::before {height:1.2mm;background:#46917b}
+  #asis .launch-hub-node {font-size:8pt;line-height:1.15;padding:.5mm 2mm;border-color:#9ab3a6;background:white;color:#25483a}
+  #asis .launch-hub-core {padding:1mm;border-color:#85aa99;border-radius:2mm;background:#edf5ef}
+  #asis .launch-hub-name {padding:.7mm;border-radius:1mm;background:#cfeee0;color:#153f2e;font-size:11pt}
+  #asis .launch-hub-areas {gap:.3mm 3mm;max-width:none;margin:.55mm 0 0}
+  #asis .launch-hub-areas li,#asis .launch-hub-areas small {font-size:7.5pt;line-height:1.1;color:#234a37}
+  #asis .launch-hub-results {margin:.6mm 0 0;gap:.3mm}
+  #asis .launch-hub-results li {padding-left:2mm;font-size:7.5pt;line-height:1.13;color:#324b41}
+  #asis .launch-hub-results li::before {width:1mm;height:1mm;top:.42em}
+  #asis .launch-hub-target {display:flex;align-items:baseline;gap:3mm;margin:1mm 0 0;padding-top:.8mm;border-color:#bbcdc2}
+  #asis .launch-hub-target strong {font-size:13pt}
+  #asis .launch-hub-target span {font-size:7.5pt;margin:0}
 }
 
 /* Отчёт продуктового направления */
@@ -1661,29 +1649,27 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
     <p class="route-release"><strong>Перед запуском</strong> партнёр готовит контакт-центр, проходит закрытое тестирование и согласует выпуск с комитетом.</p>
   </div>
   <article class="launch-hub" aria-labelledby="launch-hub-title">
-    <h3 id="launch-hub-title">С Product Layer</h3>
-    <div class="launch-hub-layout">
-      <ol class="launch-hub-flow" aria-label="Путь партнёра через платформу">
-        <li><span class="launch-hub-node">Партнёр</span></li>
-        <li>
-          <span class="launch-hub-label">Одна точка входа</span>
-          <div class="launch-hub-core">
-            <strong class="launch-hub-name">Product Layer</strong>
-            <nav class="launch-hub-tools" aria-label="Инструменты Product Layer">
-              <a href="#product">Boxo</a>
-              <a href="#ds">Система дизайна и контента</a>
-              <a href="#cvm">Freedom Profile</a>
-              <a href="#analytics">Аналитика</a>
-            </nav>
-          </div>
-        </li>
-        <li><span class="launch-hub-node launch-hub-end">Запуск в SuperApp</span></li>
-      </ol>
-      <div class="launch-hub-brief">
-        <p>В кабинете партнёр получит требования и доступы, подключит сервис и согласует запуск с банком и холдингом.</p>
-        <p class="launch-hub-target"><strong>Около месяца</strong><span>Целевой срок типовой интеграции через платформу</span></p>
-      </div>
-    </div>
+    <p class="launch-hub-kicker">С Product Layer</p>
+    <h3 id="launch-hub-title">Единый путь интеграции</h3>
+    <ol class="launch-hub-flow" aria-label="Путь партнёра через платформу">
+      <li><span class="launch-hub-node">Партнёр</span></li>
+      <li>
+        <div class="launch-hub-core">
+          <strong class="launch-hub-name">Product Layer</strong>
+          <ul class="launch-hub-areas" aria-label="Направления внутри платформы">
+            <li>Дизайн</li><li>Контент</li><li>CVM <small>(Freedom Profile)</small></li><li>Юристы</li>
+            <li>ДИБ</li><li>Техаудит</li><li>Доступы</li><li>Интеграции <small>(Boxo)</small></li><li>Аналитика</li>
+          </ul>
+        </div>
+      </li>
+      <li><span class="launch-hub-node launch-hub-end">Запуск в SuperApp</span></li>
+    </ol>
+    <ul class="launch-hub-results" aria-label="Что партнёр получит в одном кабинете">
+      <li>Одна заявка на доступ к четырём системам</li>
+      <li>Общие стандарты и готовые компоненты для экранов SuperApp</li>
+      <li>Согласования с банком и холдингом в одном кабинете</li>
+    </ul>
+    <p class="launch-hub-target"><strong>≈ 1 месяц</strong><span>Целевой срок типовой интеграции через Product Layer</span></p>
   </article>
 </div></section>
 

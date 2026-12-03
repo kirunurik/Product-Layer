@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+$head
+<title>Freedom SuperApp — отчёт по проектам</title>
+<style>
+.report-index {position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line2)}
+.report-index .wrap {display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:54px;padding-block:7px}
+.report-index h1 {margin:0;font-size:17px;line-height:1.2;letter-spacing:-.02em}
+.report-index nav {display:flex;gap:20px;align-items:center}
+.report-index a,.report-footer a {font-size:14px;color:var(--ink);text-decoration-color:var(--dim);text-underline-offset:4px}
+.report-index a:hover,.report-footer a:hover {color:var(--mint)}
+html {scroll-padding-top:65px}
+#pl .report-layer-title {margin:9px 0 0;font-size:44px;line-height:1.02;letter-spacing:-.025em;font-weight:800}
+.report-footer .wrap {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media (min-width:720px) {#pl .report-layer-title {font-size:60px}}
+@media (max-width:560px) {
+  .report-index .wrap {align-items:start;flex-direction:column;gap:4px;padding-block:8px}
+  .report-index h1 {font-size:15px}
+  html {scroll-padding-top:75px}
+}
+@media print {
+  .report-index {display:none}
+  #pl .report-layer-title {font-size:24pt;margin:1mm 0}
+  .report-footer a {display:none}
+}
+$invest_css
+</style>
+</head>
+<body>
+<header class="report-index" id="report-start"><div class="wrap">
+  <h1>Проекты Freedom SuperApp</h1>
+  <nav aria-label="Проекты в отчёте"><a href="#pl">Product Layer</a><a href="#invest">Инвест-раздел</a></nav>
+</div></header>
+<main id="brief">
+<article aria-label="Product Layer">
+$layer
+</article>
+$invest
+</main>
+<footer class="report-footer"><div class="wrap"><span>Freedom SuperApp · Справка акционеру · 3 декабря 2026</span><a href="#pl">К началу отчёта ↑</a></div></footer>
+$tools
+<script>
+for (const image of document.querySelectorAll('#invest figure img')) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'invest-zoom';
+  button.setAttribute('aria-label', 'Увеличить макет. ' + image.alt);
+  image.replaceWith(button);
+  button.append(image);
+  button.addEventListener('click', () => openImage(image, image.alt));
+}
+</script>
+</body>
+</html>

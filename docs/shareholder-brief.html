@@ -1738,6 +1738,134 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
   #community .fest-topics strong {margin:0}
 }
 </style>
+<style>
+#mvp{border-top:1px solid var(--line);background:radial-gradient(70% 90% at 0% 0%,rgba(2,177,64,.16),transparent 60%),var(--bg)}
+#mvp h2{font-size:clamp(32px,4.5vw,52px);letter-spacing:-.035em;line-height:1.08}
+#mvp .pill{margin-top:0}
+.mvp-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#mvp .pill.wip{background:rgba(245,196,107,.1);border-color:rgba(245,196,107,.35);color:#F5C46B}
+#mvp .pill.wip i{background:#F5C46B}
+#product .pp-table-sub{margin:-4px 0 16px;max-width:78ch;color:var(--muted);font-size:15px;line-height:1.5}
+.mvp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;list-style:none;padding:0}
+.mvp-grid li{display:grid;align-content:start;gap:8px;padding:22px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
+.mvp-grid li.hl{border-color:rgba(56,255,212,.35);background:linear-gradient(135deg,rgba(56,255,212,.12),rgba(2,177,64,.05)),var(--surf)}
+.mvp-n{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--tint2);color:var(--mint);font-weight:800}
+.mvp-grid li.hl .mvp-n{background:var(--grad);color:#04241A}
+.mvp-grid b{font-size:18px;line-height:1.25;margin-top:4px}
+.mvp-grid li>span:last-child{font-size:14.5px;color:var(--muted);line-height:1.45}
+@media (max-width:900px){.mvp-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:719px){.mvp-grid{grid-template-columns:1fr}}
+/* Направление 5: уровни экспертизы */
+#community .lv-block,#community .rh-block{margin-top:44px}
+#community .lv-block>h3,#community .rh-block>h3{font-size:clamp(23px,2.8vw,31px);letter-spacing:-.025em;line-height:1.15;margin:0}
+#community .lv-block>p,#community .rh-block>p{color:var(--muted);font-size:15.5px;margin-top:8px;max-width:72ch}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr);gap:14px;align-items:stretch;margin-top:20px}
+.lv-panel{display:flex;flex-direction:column;padding:20px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
+.lv-panel.was{background:linear-gradient(160deg,rgba(240,150,110,.07),transparent 60%),var(--surf);border-color:rgba(240,160,120,.22)}
+.lv-panel.now{border-color:rgba(56,255,212,.32);background:radial-gradient(100% 120% at 100% 0,rgba(56,255,212,.12),rgba(2,177,64,.04) 55%,transparent 80%),var(--surf)}
+.lv-tag{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f0b38a}
+.lv-panel.now .lv-tag{color:var(--mint)}
+.lv-head b{display:block;margin-top:4px;font-size:18px;line-height:1.25}
+.lv-grid{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px 7px;align-items:center;margin-top:16px}
+.lv-col{font:inherit;font-size:12.5px;font-weight:650;color:var(--muted);background:none;border:0;border-bottom:1px solid var(--line2);padding:0 0 5px;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-col:hover,.lv-col[aria-pressed="true"]{color:var(--mint);border-color:var(--mint)}
+.lv-n{font-size:13px;color:var(--muted);white-space:nowrap;padding-right:6px}
+.lv-cell{height:14px;border-radius:7px;background:var(--surf2);overflow:hidden}
+.lv-cell i{display:block;height:100%;border-radius:inherit;width:calc(var(--b) * 1%);transition:width 1s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.lv-cell i.lo{background:#d98a5f}.lv-cell i.mid{background:#3aa98c}.lv-cell i.hi{background:var(--grad)}
+.lv-panel.now .lv-cell i{width:calc(var(--a) * 1%)}
+.lv.pre .lv-panel.now .lv-cell i{width:calc(var(--b) * 1%)}
+.lv[data-focus="1"] .lv-cell:not([data-col="1"]) i,.lv[data-focus="2"] .lv-cell:not([data-col="2"]) i,.lv[data-focus="3"] .lv-cell:not([data-col="3"]) i,.lv[data-focus="4"] .lv-cell:not([data-col="4"]) i{opacity:.18}
+.lv-sum{margin-top:auto;padding-top:18px}
+.lv-range{position:relative;height:10px;border-radius:5px;background:var(--surf2);margin-top:4px}
+.lv-range .r{position:absolute;top:0;bottom:0;border-radius:5px;left:calc(var(--lo) * 1%);width:calc((var(--hi) - var(--lo)) * 1%);background:linear-gradient(90deg,#d98a5f,#3aa98c 50%,#38FFD4);opacity:.55;transition:left 1s cubic-bezier(.2,.7,.2,1),width 1s cubic-bezier(.2,.7,.2,1)}
+.lv-range .m{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;left:calc(var(--m) * 1%);background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line2);transition:left 1s cubic-bezier(.2,.7,.2,1)}
+.lv-panel.now .lv-range .r{left:calc(var(--lo2) * 1%);width:calc((var(--hi2) - var(--lo2)) * 1%);background:var(--grad);opacity:.8}
+.lv-panel.now .lv-range .m{left:calc(var(--m2) * 1%);background:var(--mint)}
+.lv.pre .lv-panel.now .lv-range .r{left:calc(var(--lo) * 1%);width:calc((var(--hi) - var(--lo)) * 1%)}
+.lv.pre .lv-panel.now .lv-range .m{left:calc(var(--m) * 1%)}
+.lv-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;color:var(--dim)}
+.lv-sum dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.lv-sum dt{font-size:12.5px;color:var(--muted)}
+.lv-sum dd{margin:2px 0 0;font-size:17px;font-weight:700}
+.lv-sum dd.warn{color:#f0b38a}.lv-sum dd.up{color:var(--mint)}
+.lv-bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.lv-arrow{width:100%;height:16px;background:linear-gradient(90deg,rgba(56,255,212,.15),var(--mint));clip-path:polygon(0 40%,84% 40%,84% 0,100% 50%,84% 100%,84% 60%,0 60%)}
+.lv-bridge b{font-size:17px;line-height:1.2}
+.lv-bridge ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;width:100%}
+.lv-bridge li{font-size:12.5px;font-weight:600;padding:5px 8px;border-radius:999px;background:var(--tint);border:1px solid rgba(56,255,212,.22);color:#BFFBEB}
+.lv-replay{font:inherit;font-size:12.5px;font-weight:650;color:var(--mint);background:none;border:1px solid var(--line2);border-radius:999px;padding:6px 10px;cursor:pointer}
+.lv-replay:hover{border-color:var(--mint)}
+.lv-hint{margin-top:10px;font-size:13px;color:var(--dim)}
+/* Направление 5: ритм форматов */
+.rh{list-style:none;margin:20px 0 0;padding:8px 22px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
+.rh>li{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.5fr);gap:24px;align-items:center}
+.rh-axis{padding:8px 0 4px}
+.rh-axis div{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.rh-row{padding:14px 0;border-top:1px solid var(--line);transition:opacity .2s;outline:0}
+.rh:hover .rh-row:not(:hover),.rh:focus-within .rh-row:not(:focus){opacity:.45}
+.rh-row:focus-visible{box-shadow:inset 3px 0 0 var(--mint)}
+.rh-lbl b{display:flex;align-items:center;gap:10px;font-size:16.5px;line-height:1.25}
+.rh-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--tint2);color:var(--mint);font-style:normal;font-size:14px}
+.rh-row.key .rh-ic{background:var(--grad);color:#04241A}
+.rh-lbl span{display:block;margin:4px 0 0 38px;font-size:14px;color:var(--muted);line-height:1.42}
+.rh-track{position:relative;height:44px}
+.rh-track:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2)}
+.rh-track i,.rh-track em{position:absolute;top:50%;left:calc(var(--x) * 1%);transform:translate(-50%,-50%);font-style:normal}
+.t-retro i{width:14px;height:14px;border-radius:50%;background:var(--surf);border:3px solid #3aa98c}
+.t-fest em{padding:7px 14px;border-radius:999px;background:var(--grad);color:#04241A;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 0 0 6px rgba(56,255,212,.12),0 0 26px rgba(56,255,212,.35)}
+.t-game:before{height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--mint) 0 8px,transparent 8px 14px);opacity:.6}
+.t-game i{padding:2px 7px;border-radius:6px;background:var(--surf2);border:1px solid rgba(56,255,212,.35);color:var(--mint);font-size:11.5px;font-weight:700}
+.t-kb:before{display:none}
+.t-kb .wedge{position:absolute;inset:4px 0;background:linear-gradient(90deg,rgba(56,255,212,.15),rgba(56,255,212,.55));clip-path:polygon(0 44%,100% 0,100% 100%,0 56%)}
+.t-kb i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.t-kb i.big{width:11px;height:11px}
+.t-kb small{position:absolute;left:0;bottom:-6px;font-size:11.5px;color:var(--dim)}
+@media (max-width:1040px){.lv{grid-template-columns:minmax(0,1fr)}.lv-bridge{flex-direction:row;flex-wrap:wrap;gap:8px}.lv-arrow{width:16px;height:28px;clip-path:polygon(40% 0,60% 0,60% 72%,100% 72%,50% 100%,0 72%,40% 72%);background:linear-gradient(180deg,rgba(56,255,212,.15),var(--mint))}.lv-bridge ul{display:flex;flex-wrap:wrap;width:auto}}
+@media (max-width:719px){.rh{padding:4px 16px}.rh>li{grid-template-columns:1fr;gap:8px}.rh-axis{display:none!important}.rh-lbl span{margin-left:0}.lv-panel{padding:16px}.lv-col{font-size:11.5px}.lv-n{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.lv-cell i,.lv-range .r,.lv-range .m{transition:none}}
+@media print{
+  .lv.pre .lv-panel.now .lv-cell i{width:calc(var(--a) * 1%)}
+  .lv.pre .lv-panel.now .lv-range .r{left:calc(var(--lo2) * 1%);width:calc((var(--hi2) - var(--lo2)) * 1%)}
+  .lv.pre .lv-panel.now .lv-range .m{left:calc(var(--m2) * 1%)}
+  .lv-cell i,.lv-range .r,.lv-range .m{transition:none}
+  .lv-replay,.lv-hint{display:none}
+  #community .lv-block,#community .rh-block{margin-top:4mm;break-inside:avoid}
+  #community .lv-block>h3,#community .rh-block>h3{font-size:13pt}
+  #community .lv-block>p,#community .rh-block>p{font-size:9pt;margin-top:1mm}
+  .lv{grid-template-columns:1fr 22mm 1fr;gap:3mm;margin-top:2mm}
+  .lv-panel{padding:2.5mm;border-radius:2mm;background:#f5f8f7!important}
+  .lv-head b{font-size:10.5pt}.lv-tag{color:#9a5a33}.lv-panel.now .lv-tag{color:#006e4f}
+  .lv-grid{gap:1.2mm;margin-top:2mm}.lv-col,.lv-n{font-size:8pt}.lv-cell{height:2.5mm}
+  .lv-cell i.hi{background:#0c8a63}.lv-cell i.mid{background:#6fb59e}.lv-cell i.lo{background:#d9926a}
+  .lv-sum dd{font-size:10pt}.lv-sum dt,.lv-scale{font-size:7.5pt}
+  .lv-bridge b{font-size:10pt}.lv-bridge li{font-size:7.5pt;padding:.6mm 1.5mm;color:#14513e;background:#e4f1ea}
+  .rh{padding:1mm 3mm;margin-top:2mm;border-radius:2mm}.rh>li{gap:4mm}.rh-row{padding:2mm 0}
+  .rh-lbl b{font-size:10pt}.rh-lbl span{font-size:8.5pt}.rh-ic{width:5mm;height:5mm;font-size:8pt}
+  .rh-track{height:8mm}.t-fest em{font-size:8pt;padding:1mm 2.5mm;color:#04241A;background:#a8e6cf;box-shadow:none}
+  .t-game i{font-size:7.5pt;color:#006e4f}.t-kb small{font-size:7pt}
+}
+@media print{#mvp{break-before:page;background:none;padding:3mm 0!important}.mvp-grid{grid-template-columns:repeat(3,1fr);gap:2mm;margin-top:3mm}.mvp-grid li{padding:2.5mm;break-inside:avoid}.mvp-grid b{font-size:10.5pt}.mvp-grid li>span:last-child{font-size:9pt}}
+#mvp #outcome { padding:0; border:0; background:none }
+@media screen and (max-width:440px) {
+  .lv-panel {padding:13px}
+  .lv-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .lv-grid>span:first-child {display:none}
+  .lv-grid .lv-n {grid-column:1 / -1;margin-top:5px}
+  .lv-grid .lv-col {font-size:11px}
+}
+@media print {
+  #product .pp-table-sub {margin:0 0 2mm;font-size:8.5pt;line-height:1.3}
+  #community .lv-sum {padding-top:2mm}
+  #community .lv-sum dl {margin-top:1.5mm;padding-top:1.5mm}
+  #community .rh>li {grid-template-columns:1.1fr 1fr;gap:3mm}
+  #community .rh-lbl span {margin:1mm 0 0 7mm;line-height:1.22}
+  #community .rh-row {padding:1.5mm 0}
+  #community .rh .rh-row {opacity:1}
+  #community .lv-block,#community .rh-block {margin-top:3mm}
+}
+
+</style>
 </head>
 <body>
 
@@ -1959,24 +2087,11 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
     </ul>
   </article>
 
-  <article class="pp-review" id="quality">
-    <div>
-      <h3>Продуктовое ревью перед запуском</h3>
-      <p>Каждый сервис проходит ревью по единому чек-листу. Так мы заранее находим то, что раньше всплывало перед релизом, и сохраняем единый опыт SuperApp.</p>
-    </div>
-    <ul class="pp-checks">
-      <li><b>Путь клиента (CJM)</b><span>Сценарий понятен и проходит без тупиков</span></li>
-      <li><b>Ценность для клиента</b><span>Сервис решает задачу пользователя SuperApp</span></li>
-      <li><b>Метрики успеха</b><span>Цели и события размечены до релиза</span></li>
-      <li><b>Готовность к выпуску</b><span>Дизайн, безопасность и поддержка согласованы</span></li>
-    </ul>
-    <p class="pp-review-out"><b>На выходе</b> партнёр получает решение о готовности к запуску или список доработок с ответственными.</p>
-  </article>
-
   <div class="pp-table">
     <div class="pp-table-head"><h3>Системы, к которым подключается партнёр</h3><p><b>4</b> из 6 подключены · <b>2</b> в процессе</p></div>
+    <p class="pp-table-sub">Product Layer собрал продуктовые стандарты в единую базу знаний. С ней партнёр формулирует ценность продукта для клиента SuperApp, проходит процесс запуска и выводит сервис на рынок.</p>
     <div class="pp-funcs">
-        <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Шина SuperApp (Boxo)</h4><p>Авторизация, платежи и обмен событиями через один SDK. Push-уведомления — после доступа к контуру банка.</p></div>
+        <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Шина SuperApp (Boxo)</h4><p>Авторизация, платежи и обмен событиями через один SDK.</p></div>
         <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Аналитика</h4><p>DWH Банка, Amplitude по таксономии SuperApp, AppsFlyer для мини-аппов</p></div>
         <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>CVM</h4><p>Freedom Profile, маркетинговый календарь, события через Kafka Accelera</p></div>
         <div class="pp-func done"><span class="pp-st done"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="6" fill="#38FFD4"/><path d="M3.3 6.2 5.1 8 8.7 4.2" fill="none" stroke="#062A1C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Подключено</span><h4>Поддержка</h4><p>Обучение колл-центра банка, передача обращений между CRM-системами</p></div>
@@ -1995,13 +2110,13 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
 
   <div class="pp-label"><span>03</span>Дальше</div>
   <ol class="pp-next">
-    <li><b>MVP платформы</b><span>Февраль 2027: партнёры проходят интеграцию через Product Layer</span></li>
+    <li><b>MVP платформы</b><span>Январь 2027: партнёры проходят интеграцию через Product Layer</span></li>
     <li><b>Безопасность и лояльность</b><span>Завершаем подключение ДИБ, техаудита и Freedom Loyalty</span></li>
-    <li><b>Ревью для всех сервисов</b><span>Каждый новый сервис проходит продуктовое ревью до релиза</span></li>
-    <li><b>Кабинет партнёра</b><span>Заявки на доступы и статусы этапов интеграции в одном месте</span></li>
+    <li><b id="quality">Регулярное продуктовое ревью</b><span>Периодически сверяем развитие сервиса с целями SuperApp и заранее подсказываем, куда двигаться</span></li>
+    <li><b>Кабинет партнёра</b><span>Заявки на новый функционал в одном месте</span></li>
   </ol>
 
-  <div class="pp-value"><span>Ценность</span><p>Партнёр запускает сервис по единому стандарту, а банк получает предсказуемые сроки и качество каждого запуска.</p></div>
+  <div class="pp-value"><span>Ценность</span><p>Партнёр запускает сервис по единому стандарту, а SuperApp получает предсказуемые сроки и качество каждого запуска.</p></div>
 
 </div></section>
 
@@ -2317,7 +2432,6 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
     <div class="direction-number">Направление 5 из 5 · Продуктовое сообщество</div>
     <h2 id="community-title" class="direction-title">Product <span class="gt">Fest</span></h2>
     <p class="psub">Развиваем продуктовый подход во всём SuperApp, чтобы компании становились самостоятельнее</p>
-    <p class="fc-lead">Product Fest объединяет продуктовые команды партнёров SuperApp: они делятся опытом запусков, разбирают кейсы и узнают о новых возможностях платформы.</p>
   </div></header>
   <div class="wrap">
     <ol class="grid g3" aria-label="Что делает сообщество">
@@ -2326,40 +2440,139 @@ dialog .image-size[aria-pressed="true"] {border-color:var(--mint);color:var(--mi
       <li class="card dir"><span class="n" aria-hidden="true">3</span><div><h3>Обмен опытом</h3><p>Консолидируем знания и делимся ими, чтобы команды учились друг у друга</p></div></li>
     </ol>
 
-    <div class="fc-block">
-      <h3>Форматы</h3>
-      <ul class="fc-metrics fc-3">
-        <li><b>Встречи сообщества</b><span>Ретро запусков и новости SuperApp</span></li>
-        <li class="key"><b>Product Fest</b><span>Разборы кейсов и мастер-классы экспертов банка</span></li>
-        <li><b>База знаний</b><span>Кейсы и плейбуки партнёров в Product Layer</span></li>
-      </ul>
+    <div class="lv-block">
+      <h3>Цель: выровнять и поднять уровень экспертизы</h3>
+      <p>Партнёры приходят с разной экспертизой по продукту, дизайну, CVM и аналитике. Product Fest подтягивает слабые направления у каждого и поднимает средний уровень по всем.</p>
+      <div class="lv" id="lv">
+        <div class="lv-panel was">
+          <div class="lv-head"><span class="lv-tag">Сейчас</span><b>Каждый партнёр на своём уровне</b></div>
+          <div class="lv-grid">
+          <span></span>
+          <button type="button" class="lv-col" data-col="1" aria-pressed="false">Продукт</button>
+          <button type="button" class="lv-col" data-col="2" aria-pressed="false">Дизайн</button>
+          <button type="button" class="lv-col" data-col="3" aria-pressed="false">CVM</button>
+          <button type="button" class="lv-col" data-col="4" aria-pressed="false">Аналитика</button>
+          <span class="lv-n">Партнёр A</span>
+          <span class="lv-cell" data-col="1"><i class="hi" style="--b:85;--a:88"></i></span>
+          <span class="lv-cell" data-col="2"><i class="lo" style="--b:30;--a:72"></i></span>
+          <span class="lv-cell" data-col="3"><i class="lo" style="--b:20;--a:70"></i></span>
+          <span class="lv-cell" data-col="4"><i class="mid" style="--b:60;--a:78"></i></span>
+          <span class="lv-n">Партнёр B</span>
+          <span class="lv-cell" data-col="1"><i class="mid" style="--b:40;--a:75"></i></span>
+          <span class="lv-cell" data-col="2"><i class="hi" style="--b:80;--a:85"></i></span>
+          <span class="lv-cell" data-col="3"><i class="lo" style="--b:15;--a:68"></i></span>
+          <span class="lv-cell" data-col="4"><i class="lo" style="--b:35;--a:72"></i></span>
+          <span class="lv-n">Партнёр C</span>
+          <span class="lv-cell" data-col="1"><i class="lo" style="--b:25;--a:70"></i></span>
+          <span class="lv-cell" data-col="2"><i class="mid" style="--b:45;--a:74"></i></span>
+          <span class="lv-cell" data-col="3"><i class="hi" style="--b:70;--a:80"></i></span>
+          <span class="lv-cell" data-col="4"><i class="lo" style="--b:20;--a:70"></i></span>
+          <span class="lv-n">Партнёр D</span>
+          <span class="lv-cell" data-col="1"><i class="mid" style="--b:60;--a:80"></i></span>
+          <span class="lv-cell" data-col="2"><i class="lo" style="--b:20;--a:70"></i></span>
+          <span class="lv-cell" data-col="3"><i class="lo" style="--b:35;--a:72"></i></span>
+          <span class="lv-cell" data-col="4"><i class="hi" style="--b:80;--a:86"></i></span>
+          <span class="lv-n">Партнёр E</span>
+          <span class="lv-cell" data-col="1"><i class="lo" style="--b:15;--a:68"></i></span>
+          <span class="lv-cell" data-col="2"><i class="mid" style="--b:55;--a:76"></i></span>
+          <span class="lv-cell" data-col="3"><i class="mid" style="--b:40;--a:74"></i></span>
+          <span class="lv-cell" data-col="4"><i class="lo" style="--b:25;--a:70"></i></span>
+          </div>
+          <div class="lv-sum">
+          <div class="lv-range" style="--lo:15;--hi:85;--m:43;--lo2:68;--hi2:88;--m2:75" aria-hidden="true"><span class="r"></span><span class="m"></span></div>
+          <div class="lv-scale" aria-hidden="true"><span>низкая экспертиза</span><span>высокая</span></div>
+          <dl><div><dt>Средний уровень</dt><dd>ниже нужного</dd></div><div><dt>Разброс</dt><dd class="warn">большой</dd></div></dl>
+        </div>
+        </div>
+        <div class="lv-bridge">
+          <span class="lv-arrow" aria-hidden="true"></span>
+          <b>Product Fest</b>
+          <ul><li>Ретро</li><li>Разборы</li><li>ИИ-челленджи</li><li>База знаний</li></ul>
+          <button type="button" class="lv-replay" id="lv-replay">↻ Показать эффект</button>
+        </div>
+        <div class="lv-panel now">
+          <div class="lv-head"><span class="lv-tag">С Product Fest</span><b>Все партнёры на высоком уровне</b></div>
+          <div class="lv-grid">
+          <span></span>
+          <button type="button" class="lv-col" data-col="1" aria-pressed="false">Продукт</button>
+          <button type="button" class="lv-col" data-col="2" aria-pressed="false">Дизайн</button>
+          <button type="button" class="lv-col" data-col="3" aria-pressed="false">CVM</button>
+          <button type="button" class="lv-col" data-col="4" aria-pressed="false">Аналитика</button>
+          <span class="lv-n">Партнёр A</span>
+          <span class="lv-cell" data-col="1"><i class="hi" style="--b:85;--a:88"></i></span>
+          <span class="lv-cell" data-col="2"><i class="hi" style="--b:30;--a:72"></i></span>
+          <span class="lv-cell" data-col="3"><i class="hi" style="--b:20;--a:70"></i></span>
+          <span class="lv-cell" data-col="4"><i class="hi" style="--b:60;--a:78"></i></span>
+          <span class="lv-n">Партнёр B</span>
+          <span class="lv-cell" data-col="1"><i class="hi" style="--b:40;--a:75"></i></span>
+          <span class="lv-cell" data-col="2"><i class="hi" style="--b:80;--a:85"></i></span>
+          <span class="lv-cell" data-col="3"><i class="hi" style="--b:15;--a:68"></i></span>
+          <span class="lv-cell" data-col="4"><i class="hi" style="--b:35;--a:72"></i></span>
+          <span class="lv-n">Партнёр C</span>
+          <span class="lv-cell" data-col="1"><i class="hi" style="--b:25;--a:70"></i></span>
+          <span class="lv-cell" data-col="2"><i class="hi" style="--b:45;--a:74"></i></span>
+          <span class="lv-cell" data-col="3"><i class="hi" style="--b:70;--a:80"></i></span>
+          <span class="lv-cell" data-col="4"><i class="hi" style="--b:20;--a:70"></i></span>
+          <span class="lv-n">Партнёр D</span>
+          <span class="lv-cell" data-col="1"><i class="hi" style="--b:60;--a:80"></i></span>
+          <span class="lv-cell" data-col="2"><i class="hi" style="--b:20;--a:70"></i></span>
+          <span class="lv-cell" data-col="3"><i class="hi" style="--b:35;--a:72"></i></span>
+          <span class="lv-cell" data-col="4"><i class="hi" style="--b:80;--a:86"></i></span>
+          <span class="lv-n">Партнёр E</span>
+          <span class="lv-cell" data-col="1"><i class="hi" style="--b:15;--a:68"></i></span>
+          <span class="lv-cell" data-col="2"><i class="hi" style="--b:55;--a:76"></i></span>
+          <span class="lv-cell" data-col="3"><i class="hi" style="--b:40;--a:74"></i></span>
+          <span class="lv-cell" data-col="4"><i class="hi" style="--b:25;--a:70"></i></span>
+          </div>
+          <div class="lv-sum">
+          <div class="lv-range" style="--lo:15;--hi:85;--m:43;--lo2:68;--hi2:88;--m2:75" aria-hidden="true"><span class="r"></span><span class="m"></span></div>
+          <div class="lv-scale" aria-hidden="true"><span>низкая экспертиза</span><span>высокая</span></div>
+          <dl><div><dt>Средний уровень</dt><dd class="up">выше&nbsp;↑</dd></div><div><dt>Разброс</dt><dd class="up">узкий</dd></div></dl>
+        </div>
+        </div>
+      </div>
+      <p class="lv-hint">Нажмите на направление, чтобы сравнить его у всех партнёров.</p>
     </div>
 
-    <div class="fest-program">
-      <div class="fest-intro">
-        <div class="eb">Программа Product Fest</div>
-        <h3>Темы по направлениям Product Layer</h3>
-        <p>Каждое направление платформы становится отдельным блоком программы.</p>
-      </div>
-      <ul class="fest-topics">
-        <li><strong>Продуктовый подход и развитие сервиса</strong><span>Интеграция, ревью и запуск сервиса</span></li>
-        <li><strong>Дизайн-система</strong><span>Экраны из готовых компонентов</span></li>
-        <li><strong>CVM и персонализация</strong><span>Кампании и их эффект</span></li>
-        <li><strong>Продуктовая аналитика</strong><span>События, воронки и данные банка</span></li>
-      </ul>
+    <div class="rh-block">
+      <h3>Предварительные форматы</h3>
+      <p>Регулярные встречи и фестиваль дают новые знания, ИИ-механики удерживают вовлечённость, а база знаний сохраняет всё для повторного обучения.</p>
+      <ol class="rh" aria-label="Ритм сообщества">
+        <li class="rh-axis" aria-hidden="true"><span></span><div><span>Старт сообщества</span><span>время →</span></div></li>
+        <li class="rh-row" tabindex="0">
+          <div class="rh-lbl"><b><i class="rh-ic">↻</i>Ретро и разборы</b><span>По регулярному графику: ретро запусков, разборы кейсов, новости SuperApp</span></div>
+          <div class="rh-track t-retro" aria-hidden="true"><i style="--x:6"></i><i style="--x:22"></i><i style="--x:38"></i><i style="--x:54"></i><i style="--x:70"></i><i style="--x:86"></i></div>
+        </li>
+        <li class="rh-row key" tabindex="0">
+          <div class="rh-lbl"><b><i class="rh-ic">★</i>Фестиваль Product Fest</b><span>Главное событие: разборы лучших кейсов и мастер-классы экспертов SuperApp и Product Layer по каждому направлению</span></div>
+          <div class="rh-track t-fest" aria-hidden="true"><em style="--x:62">Product Fest</em></div>
+        </li>
+        <li class="rh-row" tabindex="0">
+          <div class="rh-lbl"><b><i class="rh-ic">✦</i>Геймификация с ИИ</b><span>Возможность использовать ИИ-геймификацию для закрепления материала</span></div>
+          <div class="rh-track t-retro" aria-hidden="true"><i style="--x:14"></i><i style="--x:30"></i><i style="--x:46"></i><i style="--x:62"></i><i style="--x:78"></i><i style="--x:94"></i></div>
+        </li>
+        <li class="rh-row" tabindex="0">
+          <div class="rh-lbl"><b><i class="rh-ic">▤</i>База кейсов и знаний</b><span>Кейсы, плейбуки и записи встреч в Product Layer. Профильные сотрудники партнёров возвращаются к ним и учатся в своём темпе</span></div>
+          <div class="rh-track t-kb" aria-hidden="true"><span class="wedge"></span><i style="--x:6"></i><i style="--x:22"></i><i style="--x:38"></i><i style="--x:54"></i><i class="big" style="--x:62"></i><i style="--x:70"></i><i style="--x:86"></i><small>растёт после каждого события</small></div>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section id="outcome" aria-labelledby="outcome-title"><div class="wrap">
-  <div class="eb">Итог</div>
-  <h2 id="outcome-title">Задача Product Layer</h2>
-  <p class="quote">Дать компаниям экспертизу и инструменты, чтобы они сами быстрее развивали свои продукты в SuperApp и не зависели от команды SuperApp.</p>
-  <dl class="grid g3">
-    <div class="card"><dt class="kicker">Сейчас</dt><dd>При запуске нового сервиса партнёры зависят от команды SuperApp.</dd></div>
-    <div class="card"><dt class="kicker">С Product Layer</dt><dd>У партнёров появится инструмент, в котором они смогут сами создавать и запускать проекты.</dd></div>
-    <div class="card"><dt class="kicker">Эффект</dt><dd>Цель — сократить типовую интеграцию с 3–4 месяцев примерно до месяца, уменьшить число ошибок и объём ручной работы.</dd></div>
-  </dl>
+<section id="mvp" aria-labelledby="mvp-title"><div class="wrap">
+  <div class="eb" id="outcome">MVP платформы</div>
+  <h2 id="mvp-title">Что войдёт в <span class="gt" id="outcome-title">MVP Product Layer</span></h2>
+  <div class="mvp-pills"><span class="pill"><i aria-hidden="true"></i>Срок — январь 2027</span><span class="pill wip"><i aria-hidden="true"></i>Статус — в разработке</span></div>
+  <ol class="mvp-grid">
+    <li class="hl"><span class="mvp-n">1</span><b>Self-service платформа</b><span>Партнёр сам проходит путь от заявки до запуска, без ручного сопровождения команды банка</span></li>
+    <li><span class="mvp-n">2</span><b>Документация по направлениям</b><span>Требования, гайды и чек-листы по продукту, дизайну, CVM, аналитике и безопасности в одном месте</span></li>
+    <li><span class="mvp-n">3</span><b>Заявка нового партнёра</b><span>Подача заявки на подключение к SuperApp прямо в платформе</span></li>
+    <li><span class="mvp-n">4</span><b>Автоматизация ревью</b><span>Проверки по единым чек-листам проходят в платформе, а не в переписке</span></li>
+    <li><span class="mvp-n">5</span><b>Кросс-авторизация с Freedom Profile</b><span>Один вход для Product Layer и Freedom Profile</span></li>
+    <li><span class="mvp-n">6</span><b>Статусная страница партнёра</b><span>Действующий партнёр видит статус своего сервиса, заявок и подключений</span></li>
+    <li><span class="mvp-n">7</span><b>Заявка действующего партнёра на новый функционал</b><span>Партнёр, который уже работает в SuperApp, запрашивает подключение нового функционала прямо в платформе</span></li>
+  </ol>
 </div></section>
 
 </main><footer>Freedom SuperApp · Product Layer · 3 декабря 2026</footer>
@@ -2533,6 +2746,24 @@ dialog.addEventListener('click', event => {
     screenState = undefined;
   });
 }
+</script>
+<script>
+(function(){
+  var lv=document.getElementById('lv');if(!lv)return;
+  var cols=lv.querySelectorAll('.lv-col');
+  function focusCol(n){
+    if(lv.dataset.focus===n){delete lv.dataset.focus;n=null}else{lv.dataset.focus=n}
+    cols.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.col===n?'true':'false')});
+  }
+  cols.forEach(function(b){b.addEventListener('click',function(){focusCol(b.dataset.col)})});
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(){lv.classList.add('pre');void lv.offsetWidth;setTimeout(function(){lv.classList.remove('pre')},350)}
+  document.getElementById('lv-replay').addEventListener('click',play);
+  if(still||!('IntersectionObserver' in window))return;
+  lv.classList.add('pre');
+  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(function(){lv.classList.remove('pre')},400)}},{threshold:.05});
+  io.observe(lv);
+})();
 </script>
 </body>
 </html>

@@ -1,8 +1,10 @@
 # База знаний Product Layer
 
-Здесь собраны материалы о партнёрской платформе Freedom SuperApp.
+Здесь собраны общий отчёт по проектам Freedom SuperApp и материалы партнёрской платформы Product Layer.
 
-[Справка акционеру от 3 декабря 2026 года](docs/shareholder-brief.html) — лендинг о платформе, сроках партнёрской интеграции и результатах по пяти направлениям. HTML открывается отдельно, в том числе на телефоне.
+[Общий отчёт акционеру от 3 декабря 2026 года](docs/shareholder-report.html) открывается одним HTML-файлом, в том числе офлайн. Сначала идёт Product Layer, затем [инвест-раздел Freedom Broker](docs/shareholder-report.html#invest) с составом первого релиза и макетами из [презентации партнёра](docs/sources/invest-mvp1-2026-12-03.pdf).
+
+[Отдельная справка Product Layer](docs/shareholder-brief.html) — ядро раздела о платформе, сроках интеграции и пяти направлениях. При обновлении меняйте эту справку или [главу Freedom Broker](docs/report-parts/invest.html). Порядок проектов и навигация заданы в [шаблоне отчёта](docs/report-parts/frame.html). Команда `python3 scripts/build_shareholder_report.py` пересобирает общий HTML и встраивает иллюстрации.
 
 [Интерактивный ролик о Product Layer](docs/video/product-layer-interactive.html) открывается в браузере и работает офлайн. Можно посмотреть весь процесс с женской озвучкой или самому перенести товар в макет, поставить кампанию в календарь и переключить выборку покупателей. Длительность — 4 минуты 1 секунда. [Скачать видео в MP4](docs/video/product-layer-motion.mp4) · [Русские субтитры](docs/video/product-layer-motion.ru.srt)
 
@@ -39,7 +41,7 @@
 | Дизайн-система | Никита (предыдущая редакция) | [Глава справки акционеру](docs/shareholder-brief.html#ds) | [Редакция DSKA](docs/sources/dska-2026-12-03.html#ds) · [Редакция 321](docs/sources/shareholder-321-2026-12-02.html#ds) · [Предыдущая редакция Никиты](docs/sources/nikita-shareholder-brief-2026-12-02.html#ds) |
 | CVM и персонализация | Майя | [Глава справки акционеру](docs/shareholder-brief.html#cvm) · [Подробно о планировании кампаний и оценке эффекта](docs/cvm.md) | [Редакция с ноябрьскими кампаниями](docs/sources/maya-cvm-2026-12-03-v2.html) · [Первая редакция от 3 декабря](docs/sources/maya-cvm-2026-12-03.html) · [Версия от 2 декабря](docs/sources/maya-cvm-personalizaciya-2026-12-02.html) · [Подробная справка](docs/sources/cvm.html) |
 | Продуктовая аналитика | Алишер | [Доступы, передача данных, разметка Amplitude и самостоятельная аналитика](docs/analytics.md) | [HTML](docs/sources/analytics.html) |
-| Продуктовый подход и развитие сервиса | Айсауле | [Продуктовое ревью и интеграции](docs/shareholder-brief.html#product) | [Редакция от 3 декабря](docs/sources/product-layer-directions-1-and-5-2026-12-03.html#product) · [HTML от 2 декабря](docs/sources/aisaule-product-layer-2026-12-02.html) |
-| Продуктовое сообщество | Айсауле | [Product Fest и библиотека практик](docs/shareholder-brief.html#community) | [Редакция от 3 декабря](docs/sources/product-layer-directions-1-and-5-2026-12-03.html#community) · [HTML от 2 декабря](docs/sources/aisaule-product-layer-2026-12-02.html#fest) |
+| Продуктовый подход и развитие сервиса | Айсауле | [Продуктовое ревью и интеграции](docs/shareholder-brief.html#product) | [Редакция с финальным блоком MVP](docs/sources/layer-product-fest-mvp-2026-12-03.html#product) · [Предыдущая редакция](docs/sources/product-layer-directions-1-and-5-2026-12-03.html#product) · [HTML от 2 декабря](docs/sources/aisaule-product-layer-2026-12-02.html) |
+| Продуктовое сообщество | Айсауле | [Product Fest и библиотека практик](docs/shareholder-brief.html#community) | [Редакция с программой Product Fest](docs/sources/layer-product-fest-mvp-2026-12-03.html#community) · [Предыдущая редакция](docs/sources/product-layer-directions-1-and-5-2026-12-03.html#community) · [HTML от 2 декабря](docs/sources/aisaule-product-layer-2026-12-02.html#fest) |
 
 [Правила работы](AGENTS.md) · [История изменений](CHANGELOG.md)

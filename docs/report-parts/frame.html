@@ -16,16 +16,17 @@ html {scroll-behavior:auto;scroll-padding-top:65px}
 #pl .report-layer-title {margin:9px 0 0;font-size:44px;line-height:1.02;letter-spacing:-.025em;font-weight:800}
 .report-footer .wrap {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 @media (min-width:720px) {#pl .report-layer-title {font-size:60px}}
-@media (min-width:600px) and (max-width:960px) {
+@media (min-width:600px) and (max-width:1030px) {
   .report-index .wrap {flex-direction:column;align-items:start;gap:5px}
-  html {scroll-padding-top:83px}
+  .report-index nav {flex-wrap:wrap;gap:3px 12px}
+  html {scroll-padding-top:88px}
 }
 @media (max-width:599px) {
   .report-index .wrap {align-items:start;flex-direction:column;gap:4px;padding-block:8px}
   .report-index h1 {font-size:15px}
   .report-index nav {display:grid;grid-template-columns:repeat(3,auto);gap:3px 14px}
   .report-index nav a {font-size:13px}
-  html {scroll-padding-top:98px}
+  html {scroll-padding-top:115px}
 }
 @media (max-width:365px) {
   .report-index nav {gap:3px 8px}
@@ -39,6 +40,7 @@ html {scroll-behavior:auto;scroll-padding-top:65px}
 }
 $release_css
 $communications_css
+$lifestyle_css
 $health_css
 $auto_css
 $invest_css
@@ -47,7 +49,7 @@ $invest_css
 <body>
 <header class="report-index" id="report-start"><div class="wrap">
   <h1>Отчёт Freedom SuperApp</h1>
-  <nav aria-label="Разделы отчёта"><a href="#december-release">Релиз декабря</a><a href="#pl">Product Layer</a><a href="#communications">Коммуникации</a><a href="#health">Моё здоровье</a><a href="#auto">Моё авто</a><a href="#invest">Инвест-раздел</a></nav>
+  <nav aria-label="Разделы отчёта"><a href="#december-release">Релиз декабря</a><a href="#pl">Product Layer</a><a href="#communications">Коммуникации</a><a href="#lifestyle">Лайфстайл</a><a href="#health">Моё здоровье</a><a href="#auto">Моё авто</a><a href="#invest">Инвест-раздел</a></nav>
 </div></header>
 <main id="brief">
 $release
@@ -55,6 +57,7 @@ $release
 $layer
 </article>
 $communications
+$lifestyle
 $health
 $auto
 $invest

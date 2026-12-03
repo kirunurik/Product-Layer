@@ -7,9 +7,10 @@
 1. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 20 задач.
 2. [Product Layer](docs/shareholder-report.html#pl) — пять направлений, [демонстрации Freedom Profile](docs/shareholder-report.html#freedom-profile-guide) и [ссылка на интерактивный прототип дизайн-системы](docs/shareholder-report.html#ds).
 3. [Коммуникации](docs/shareholder-report.html#communications) — результаты внутри SuperApp и во внешних каналах, путь кампании, сценарий путешествия, развитие форматов и видео Accelera Play.
-4. [Моё здоровье](docs/shareholder-report.html#health) — возможности сервиса, аудитория, результаты медицинских партнёров и следующие подключения.
-5. [Моё авто](docs/shareholder-report.html#auto) — возможности мини-приложения, подключённые сервисы и ход интеграций.
-6. [Инвестиции](docs/shareholder-report.html#invest) — состав и статус MVP 1, клиентские сценарии, макеты и полные изображения всех шести слайдов Freedom Broker.
+4. [Лайфстайл](docs/shareholder-report.html#lifestyle) — все 26 запусков за 2025–2026 годы, [подключение через шину Boxo](docs/shareholder-report.html#lifestyle-bus-title), готовность систем и тестирование.
+5. [Моё здоровье](docs/shareholder-report.html#health) — возможности сервиса, аудитория, результаты медицинских партнёров и следующие подключения.
+6. [Моё авто](docs/shareholder-report.html#auto) — возможности мини-приложения, подключённые сервисы и ход интеграций.
+7. [Инвестиции](docs/shareholder-report.html#invest) — состав и статус MVP 1, клиентские сценарии, макеты и полные изображения всех шести слайдов Freedom Broker.
 
 [Отдельная справка Product Layer](docs/shareholder-brief.html) служит ядром раздела о платформе. Другие главы и [навигация](docs/report-parts/frame.html) редактируются в [исходных частях отчёта](docs/report-parts). Команда `python3 scripts/build_shareholder_report.py` собирает общий HTML со встроенными изображениями и четырьмя видео.
 

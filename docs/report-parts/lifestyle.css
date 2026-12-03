@@ -1,0 +1,66 @@
+#lifestyle {
+  --life-accent:#89ebc6;
+  --life-line:rgba(159,202,184,.24);
+  padding-block:clamp(36px,5.8vw,78px);
+  border-top:1px solid var(--line2);
+  background:radial-gradient(ellipse 82% 470px at 8% 0%,#15332d,transparent 78%),var(--bg);
+}
+#lifestyle .lifestyle-intro {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,58px)}
+#lifestyle .lifestyle-intro .eb {color:var(--life-accent)}
+#lifestyle .lifestyle-intro h2 {font-size:clamp(36px,5.3vw,66px);line-height:1.03;letter-spacing:-.045em;margin:10px 0 16px;text-wrap:balance}
+#lifestyle .lifestyle-intro h2 span {color:var(--life-accent)}
+#lifestyle .lifestyle-lead {max-width:64ch;font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:var(--muted)}
+#lifestyle .lifestyle-total {border-inline-start:1px solid var(--life-line);padding-inline-start:clamp(16px,4vw,48px);margin:0}
+#lifestyle .lifestyle-total b {display:block;color:var(--life-accent);font-size:clamp(65px,8vw,102px);line-height:.95;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#lifestyle .lifestyle-total span {display:block;margin-top:6px;font-size:15px;line-height:1.35;color:var(--muted)}
+#lifestyle .lifestyle-years {margin-top:clamp(26px,4vw,50px)}
+#lifestyle .lifestyle-year {display:grid;grid-template-columns:clamp(94px,12vw,152px) minmax(0,1fr);gap:clamp(12px,2vw,28px);border-top:1px solid var(--life-line);padding-block:20px}
+#lifestyle .lifestyle-year header h3 {margin:0;font-size:clamp(28px,3.5vw,44px);line-height:1.05;letter-spacing:-.045em;color:var(--ink)}
+#lifestyle .lifestyle-year header p {margin:5px 0 0;color:var(--muted);font-size:15px;line-height:1.35}
+#lifestyle .lifestyle-year:last-child header h3 {color:var(--life-accent)}
+#lifestyle .lifestyle-catalog {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;list-style:none;padding:0;margin:0}
+#lifestyle .lifestyle-catalog li {display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:center;min-height:46px}
+#lifestyle .lifestyle-catalog img,#lifestyle .lifestyle-monogram {display:block;width:36px;height:36px;object-fit:contain;border-radius:9px}
+#lifestyle .lifestyle-monogram {display:grid;place-items:center;background:var(--tint2);color:var(--life-accent);font-size:20px;font-weight:750}
+#lifestyle .lifestyle-catalog b {display:block;font-size:15px;font-weight:650;line-height:1.17;letter-spacing:-.018em}
+#lifestyle .lifestyle-catalog small {display:block;margin-top:3px;font-size:12px;line-height:1.25;color:var(--muted)}
+@media screen and (max-width:950px) {
+  #lifestyle .lifestyle-catalog {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:740px) {
+  #lifestyle .lifestyle-year {display:block}
+  #lifestyle .lifestyle-year header {display:flex;align-items:baseline;gap:10px;margin-bottom:15px}
+  #lifestyle .lifestyle-year header p {margin:0}
+}
+@media screen and (max-width:580px) {
+  #lifestyle .lifestyle-intro {grid-template-columns:1fr;gap:16px}
+  #lifestyle .lifestyle-total {display:flex;align-items:center;gap:12px;border:0;padding:0}
+  #lifestyle .lifestyle-total b {font-size:48px}
+  #lifestyle .lifestyle-total span {margin:0;max-width:12em}
+  #lifestyle .lifestyle-total br {display:none}
+  #lifestyle .lifestyle-catalog {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px}
+}
+@media screen and (max-width:390px) {
+  #lifestyle .lifestyle-catalog {gap:13px 10px}
+  #lifestyle .lifestyle-catalog li {grid-template-columns:28px minmax(0,1fr);gap:6px}
+  #lifestyle .lifestyle-catalog img,#lifestyle .lifestyle-monogram {width:28px;height:28px;border-radius:7px}
+  #lifestyle .lifestyle-catalog b {font-size:13px}
+  #lifestyle .lifestyle-catalog small {font-size:11.5px}
+}
+@media print {
+  #lifestyle {--life-accent:#0b694d;--life-line:#bccdc6;--ink:#16291f;--muted:#3b5147;padding:0;border:0;break-before:page;background:#fff}
+  #lifestyle .lifestyle-intro {grid-template-columns:minmax(0,1fr) auto;gap:6mm;break-inside:avoid}
+  #lifestyle .lifestyle-intro h2 {font-size:27pt;margin:1mm 0 2mm}
+  #lifestyle .lifestyle-lead,#lifestyle .lifestyle-year header p,#lifestyle .lifestyle-total span {font-size:9pt;line-height:1.3}
+  #lifestyle .lifestyle-total {padding-inline-start:4mm}
+  #lifestyle .lifestyle-total b {font-size:35pt}
+  #lifestyle .lifestyle-years {margin-top:5mm}
+  #lifestyle .lifestyle-year {grid-template-columns:21mm minmax(0,1fr);gap:3mm;padding:3mm 0;break-inside:avoid}
+  #lifestyle .lifestyle-year header h3 {font-size:18pt}
+  #lifestyle .lifestyle-catalog {grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm}
+  #lifestyle .lifestyle-catalog li {grid-template-columns:6.5mm minmax(0,1fr);gap:1mm;min-height:7mm}
+  #lifestyle .lifestyle-catalog img,#lifestyle .lifestyle-monogram {width:6.5mm;height:6.5mm;border-radius:1.5mm}
+  #lifestyle .lifestyle-monogram {font-size:11pt}
+  #lifestyle .lifestyle-catalog b {font-size:8.5pt}
+  #lifestyle .lifestyle-catalog small {font-size:7.5pt;margin-top:.5mm}
+}

@@ -9,7 +9,7 @@
 3. [Моё здоровье](docs/shareholder-report.html#health) — возможности сервиса, аудитория, результаты медицинских партнёров и следующие подключения.
 4. [Моё авто](docs/shareholder-report.html#auto) — возможности мини-приложения, подключённые сервисы и ход интеграций.
 5. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 20 задач.
-6. [E-Sim](docs/shareholder-report.html#esim) — ожидаются материалы.
+6. [eSIM](docs/shareholder-report.html#esim) — результаты двух версий с ноября 2025 года, возможности единой eSIM, предложение Freedom Travel и пять функций в разработке.
 7. [Product Layer](docs/shareholder-report.html#pl) — пять направлений, [демонстрации Freedom Profile](docs/shareholder-report.html#freedom-profile-guide) и [ссылка на интерактивный прототип дизайн-системы](docs/shareholder-report.html#ds).
 8. [Коммуникации](docs/shareholder-report.html#communications) — результаты внутри SuperApp и во внешних каналах, путь кампании, сценарий путешествия, развитие форматов и видео Accelera Play.
 9. [FADS](docs/shareholder-report.html#fads) — ожидаются материалы.

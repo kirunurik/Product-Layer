@@ -54,6 +54,8 @@ def build_report():
         head=head.strip(),
         release=part("december-release.html"),
         release_css=part("december-release.css"),
+        esim=inline_media(part("esim.html")),
+        esim_css=part("esim.css"),
         layer=chapter.strip(),
         tools=document["tools"].strip(),
         communications_css="\n".join(part(f"{name}.css") for name in ("communications", "comms-tech", "comms-roadmap")),

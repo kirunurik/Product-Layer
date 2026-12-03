@@ -6,7 +6,7 @@
 
 1. [Лайфстайл](docs/shareholder-report.html#lifestyle) — 24 запуска сервисов за 2025–2026 годы.
 2. [Шина Boxo](docs/shareholder-report.html#bus) — пять компонентов шины, путь запуска через SDK и девять сервисов на этапе интеграции.
-3. [Моё здоровье](docs/shareholder-report.html#health) — показатели раздела и Apple Health, функции на главной, помесячная динамика iDoctor, результаты Freedom DNA и INVIVO, аптека, SuperJournal и следующие подключения.
+3. [Моё здоровье](docs/shareholder-report.html#health) — показатели раздела и Apple Health, общий GMV и помесячная динамика iDoctor, результаты Freedom DNA и INVIVO, аптека, SuperJournal и следующие подключения.
 4. [Моё авто](docs/shareholder-report.html#auto) — функции мини-аппа, госсервисы и статусы шести партнёров и ход интеграций Freedom Auto (Phaeton) и Стограмм.
 5. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 11 задач по карточным и депозитным продуктам, платежам и переводам, экосистемным интеграциям.
 6. [eSIM](docs/shareholder-report.html#esim) — результаты двух версий с ноября 2025 года, возможности единой eSIM, предложение Freedom Travel и пять функций в разработке.
@@ -14,7 +14,8 @@
 8. [Коммуникации](docs/shareholder-report.html#communications) — показатели SuperApp и внешних каналов, действующие и плановые форматы с 22 иллюстрациями и роликом со съёмок «Рестарта».
 9. [FADS](docs/shareholder-report.html#fads) — ожидаются материалы.
 10. [Инвестиции](docs/shareholder-report.html#invest) — 17 функций MVP 1, иллюстрация с титула Freedom Broker, клиентские сценарии и 13 экранов продукта.
-11. [Подписка Friends](docs/shareholder-report.html#friends) — покупатели Arbuz в 2026 году, сравнение групп с подпиской и без неё, условия и прогноз на 2027 год.
+11. [Freedom AI](docs/shareholder-report.html#freedom-ai) — оценка Банка на 3 декабря, статус платформы и партнёров, готовность банковских методов и сравнение с другими AI-проектами Холдинга.
+12. [Подписка Friends](docs/shareholder-report.html#friends) — покупатели Arbuz в 2026 году, сравнение групп с подпиской и без неё, условия и прогноз на 2027 год.
 
 [Отдельная справка Product Layer](docs/shareholder-brief.html) служит ядром раздела о платформе. Другие главы и [навигация](docs/report-parts/frame.html) редактируются в [исходных частях отчёта](docs/report-parts). Команда `python3 scripts/build_shareholder_report.py` собирает общий HTML со встроенными изображениями и четырьмя видео.
 

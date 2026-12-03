@@ -69,6 +69,8 @@ def build_report():
         auto=inline_media(part("auto.html")),
         invest_css=part("invest.css"),
         invest=inline_media(part("invest.html")),
+        freedom_ai_css=part("freedom-ai.css"),
+        freedom_ai=inline_media(part("freedom-ai.html")),
         friends_css=part("friends.css"),
         friends=inline_media(part("friends.html")),
     )

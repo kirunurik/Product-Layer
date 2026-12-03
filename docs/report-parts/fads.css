@@ -20,22 +20,16 @@
 #fads .fads-description {margin-top:14px;max-width:52ch}
 #fads .fads-cover-case,#fads .fads-project-case {
   display: block;
-  position: relative;
+  margin: 0;
   overflow: hidden;
   border: 1px solid var(--fads-rule);
   border-radius: 18px;
   background: var(--fads-panel);
-  text-decoration: none;
 }
 #fads .fads-cover-case img,#fads .fads-project-case img {display:block;width:100%;height:auto}
-#fads .fads-cover-case span,#fads .fads-project-case span {
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
+#fads .fads-cover-case figcaption,#fads .fads-project-case figcaption {
   padding:10px 14px;color:var(--ink);font-size:14px;font-weight:600;
 }
-#fads .fads-cover-case i,#fads .fads-project-case i {position:relative;flex:none;width:11px;height:11px;margin-right:2px;border-top:2px solid var(--fads-accent);border-right:2px solid var(--fads-accent)}
-#fads .fads-cover-case i::after,#fads .fads-project-case i::after {content:"";position:absolute;width:14px;height:2px;right:-1px;top:-1px;background:var(--fads-accent);transform:rotate(-45deg);transform-origin:right center}
-#fads .fads-cover-case:hover,#fads .fads-project-case:hover {border-color:var(--fads-accent)}
-#fads a:focus-visible {outline:2px solid var(--fads-accent);outline-offset:3px}
 #fads .fads-metrics {
   display:grid;grid-template-columns:.7fr 1.15fr 1fr;
   margin:clamp(20px,3.2vw,38px) 0 0;padding:clamp(16px,2.3vw,27px) 0;
@@ -129,8 +123,7 @@
   #fads .fads-description,#fads .fads-lead,#fads .fads-workload {font-size:9pt;margin-top:2mm;max-width:none;line-height:1.33}
   #fads .fads-cover-case,#fads .fads-project-case {border-radius:2mm}
   #fads .fads-cover-case img {max-height:34mm;object-fit:cover}
-  #fads .fads-cover-case span,#fads .fads-project-case span {padding:1mm 2mm;font-size:8pt}
-  #fads .fads-cover-case i,#fads .fads-project-case i {display:none}
+  #fads .fads-cover-case figcaption,#fads .fads-project-case figcaption {padding:1mm 2mm;font-size:8pt}
   #fads .fads-metrics {margin:3mm 0 0;padding:2mm 0}
   #fads .fads-metrics > div {padding-inline:3mm}
   #fads .fads-metrics dd {font-size:21pt}

@@ -52,7 +52,6 @@ def build_report():
     communications = part("communications.html").replace(
         "<!-- LIVE COMMUNICATION FORMATS -->", part("comms-tech.html")
     ).replace("<!-- PLANNED COMMUNICATION FORMATS -->", part("comms-roadmap.html"))
-    fads = part("fads.html").replace("<!-- FADS_PORTFOLIO -->", part("fads-portfolio.html"))
     report = frame.substitute(
         head=head.strip(),
         release=part("december-release.html"),
@@ -63,9 +62,8 @@ def build_report():
         tools=document["tools"].strip(),
         communications_css="\n".join(part(f"{name}.css") for name in ("communications", "comms-tech", "comms-roadmap")),
         communications=inline_media(communications),
-        fads_css=part("fads.css") + "\n" + part("fads-portfolio.css"),
-        fads=inline_media(fads),
-        fads_portfolio_js=part("fads-portfolio.js"),
+        fads_css=part("fads.css"),
+        fads=inline_media(part("fads.html")),
         lifestyle_css=part("lifestyle.css") + "\n" + part("lifestyle-bus.css"),
         lifestyle=inline_media(part("lifestyle.html")),
         bus=part("lifestyle-bus.html"),

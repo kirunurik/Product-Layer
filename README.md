@@ -12,12 +12,12 @@
 6. [eSIM](docs/shareholder-report.html#esim) — результаты двух версий с ноября 2025 года, возможности единой eSIM, предложение Freedom Travel и пять функций в разработке.
 7. [Product Layer](docs/shareholder-report.html#pl) — пять направлений, [демонстрации Freedom Profile](docs/shareholder-report.html#freedom-profile-guide) и [ссылка на интерактивный прототип дизайн-системы](docs/shareholder-report.html#ds).
 8. [Коммуникации](docs/shareholder-report.html#communications) — показатели SuperApp и внешних каналов, действующие и плановые форматы, видео со съёмок «Рестарта» в Stories и пример трейлера в блоке «Контент из „Видео“».
-9. [FADS](docs/shareholder-report.html#fads) — команда и планы внутреннего агентства, пять пакетов услуг, работы по 14 проектам и интерактивное портфолио на 32 страницах.
+9. [FADS](docs/shareholder-report.html#fads) — команда и планы внутреннего агентства, пять пакетов услуг и работы по 14 проектам.
 10. [Инвестиции](docs/shareholder-report.html#invest) — 17 функций MVP 1, иллюстрация с титула Freedom Broker, клиентские сценарии и 13 экранов продукта.
 11. [Freedom AI](docs/shareholder-report.html#freedom-ai) — обновлённая оценка Банка по пяти пунктам, статус аудита и запуска, результаты тестирования партнёров, готовность банковских методов и другие AI-проекты Холдинга.
 12. [Подписка Friends](docs/shareholder-report.html#friends) — покупатели Arbuz в 2026 году, сравнение групп с подпиской и без неё, условия и прогноз на 2027 год.
 
-[Отдельная справка Product Layer](docs/shareholder-brief.html) служит ядром раздела о платформе. Другие главы и [навигация](docs/report-parts/frame.html) редактируются в [исходных частях отчёта](docs/report-parts). Команда `python3 scripts/build_shareholder_report.py` собирает общий HTML со встроенными изображениями, видео и портфолио FADS.
+[Отдельная справка Product Layer](docs/shareholder-brief.html) служит ядром раздела о платформе. Другие главы и [навигация](docs/report-parts/frame.html) редактируются в [исходных частях отчёта](docs/report-parts). Команда `python3 scripts/build_shareholder_report.py` собирает общий HTML со встроенными изображениями и видео.
 
 [Интерактивный ролик о Product Layer](docs/video/product-layer-interactive.html) открывается в браузере и работает офлайн. Можно посмотреть весь процесс с женской озвучкой или самому перенести товар в макет, поставить кампанию в календарь и переключить выборку покупателей. Длительность — 4 минуты 1 секунда. [Скачать видео в MP4](docs/video/product-layer-motion.mp4) · [Русские субтитры](docs/video/product-layer-motion.ru.srt)
 

@@ -2,9 +2,16 @@
 
 Здесь собраны общий отчёт по проектам Freedom SuperApp и материалы партнёрской платформы Product Layer.
 
-[Общий отчёт Freedom SuperApp от 3 декабря 2026 года](docs/shareholder-report.html) открывается одним HTML-файлом. Он начинается с [20 задач декабрьского релиза](docs/shareholder-report.html#december-release). Далее идут [Product Layer](docs/shareholder-report.html#pl) и [инвест-раздел Freedom Broker](docs/shareholder-report.html#invest). В главе CVM [обзор Freedom Profile](docs/shareholder-report.html#freedom-profile-guide) содержит три видео и четыре экрана, доступные офлайн. Из [главы дизайн-системы](docs/shareholder-report.html#ds) можно перейти в интерактивный прототип на сайте Claude.
+[Общий отчёт Freedom SuperApp от 3 декабря 2026 года](docs/shareholder-report.html) открывается одним HTML-файлом. Разделы идут в следующем порядке:
 
-[Отдельная справка Product Layer](docs/shareholder-brief.html) — ядро раздела о платформе, сроках интеграции и пяти направлениях. При обновлении меняйте эту справку, [план декабрьского релиза](docs/report-parts/december-release.html) или [главу Freedom Broker](docs/report-parts/invest.html). Порядок разделов и навигация заданы в [шаблоне отчёта](docs/report-parts/frame.html). Команда `python3 scripts/build_shareholder_report.py` пересобирает общий HTML и встраивает иллюстрации.
+1. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 20 задач.
+2. [Product Layer](docs/shareholder-report.html#pl) — пять направлений, [демонстрации Freedom Profile](docs/shareholder-report.html#freedom-profile-guide) и [ссылка на интерактивный прототип дизайн-системы](docs/shareholder-report.html#ds).
+3. [Коммуникации](docs/shareholder-report.html#communications) — результаты внутри SuperApp и во внешних каналах, путь кампании, сценарий путешествия, развитие форматов и видео Accelera Play.
+4. [Моё здоровье](docs/shareholder-report.html#health) — возможности сервиса, аудитория, результаты медицинских партнёров и следующие подключения.
+5. [Моё авто](docs/shareholder-report.html#auto) — возможности мини-приложения, подключённые сервисы и ход интеграций.
+6. [Инвестиции](docs/shareholder-report.html#invest) — состав и статус MVP 1, клиентские сценарии, макеты и полные изображения всех шести слайдов Freedom Broker.
+
+[Отдельная справка Product Layer](docs/shareholder-brief.html) служит ядром раздела о платформе. Другие главы и [навигация](docs/report-parts/frame.html) редактируются в [исходных частях отчёта](docs/report-parts). Команда `python3 scripts/build_shareholder_report.py` собирает общий HTML со встроенными изображениями и четырьмя видео.
 
 [Интерактивный ролик о Product Layer](docs/video/product-layer-interactive.html) открывается в браузере и работает офлайн. Можно посмотреть весь процесс с женской озвучкой или самому перенести товар в макет, поставить кампанию в календарь и переключить выборку покупателей. Длительность — 4 минуты 1 секунда. [Скачать видео в MP4](docs/video/product-layer-motion.mp4) · [Русские субтитры](docs/video/product-layer-motion.ru.srt)
 

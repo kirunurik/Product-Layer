@@ -1,0 +1,83 @@
+#communications .comms-roadmap {
+  --route-accent:var(--mint,#7df7cc);
+  --route-edge:var(--line2,#34453f);
+  display:grid;
+  gap:clamp(28px,4vw,48px);
+  margin-top:clamp(28px,4vw,48px)
+}
+#communications .comms-roadmap h3 {margin:0;font-size:clamp(23px,3.1vw,34px);line-height:1.13;letter-spacing:-.035em}
+#communications .comms-trip {padding:clamp(18px,3vw,30px);background:radial-gradient(ellipse at 95% 0,rgba(55,155,118,.2),transparent 68%),var(--surf,#142021);border:1px solid var(--route-edge);border-radius:20px}
+#communications .comms-road-kicker {font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--route-accent);margin:0 0 6px}
+#communications .comms-road-intro {max-width:70ch;font-size:15px;line-height:1.45;color:var(--muted);margin:9px 0 0}
+#communications .comms-trip-stages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 0;padding:0;list-style:none}
+#communications .comms-trip-stages li {position:relative;padding:20px 18px 0 0;min-width:0}
+#communications .comms-trip-stages li::before {content:"";position:absolute;inset:5px 0 auto 0;height:1px;background:var(--route-accent);opacity:.6}
+#communications .comms-trip-stages li:last-child::before {display:none}
+#communications .comms-trip-stages li::after {content:"";position:absolute;left:0;top:0;width:11px;height:11px;border:2px solid var(--route-accent);background:var(--surf,#142021);border-radius:100%;box-sizing:border-box}
+#communications .comms-trip-stages li:first-child::after {background:var(--route-accent)}
+#communications .comms-roadmap h4 {line-height:1.22;letter-spacing:-.015em;margin:0;font-size:clamp(16px,1.75vw,20px);color:var(--ink)}
+#communications .comms-trip-stages p,#communications .comms-work-stages p {font-size:14px;line-height:1.46;color:var(--muted);margin:6px 0 0}
+
+#communications .comms-work-stages {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,25px);margin-top:15px}
+#communications .comms-work-stages>div {padding-top:10px;border-top:2px solid var(--route-edge)}
+#communications .comms-work-stages>div:first-child {border-color:var(--route-accent)}
+#communications .comms-work-stages>div:nth-child(2) {border-color:#4fb59b}
+#communications .comms-work-stages p+p {margin-top:9px}
+
+#communications .comms-formats table {width:100%;table-layout:fixed;border-collapse:collapse;margin-top:15px;text-align:left;font-size:14px;line-height:1.38}
+#communications .comms-format-col {width:14%}
+#communications .comms-formats thead th {color:var(--muted);font-size:13px;font-weight:700;padding:9px 13px;background:var(--surf,#142021);border-block:1px solid var(--route-edge)}
+#communications .comms-formats thead th:nth-child(2) {color:var(--route-accent)}
+#communications .comms-formats tbody th,#communications .comms-formats td {padding:12px 13px;vertical-align:top;border-bottom:1px solid var(--route-edge);overflow-wrap:break-word}
+#communications .comms-formats tbody th {font-size:15px;color:var(--ink);text-align:left}
+#communications .comms-formats td {color:var(--muted)}
+#communications .comms-cell-state {display:none}
+
+@media screen and (max-width:730px) {
+  #communications .comms-work-stages {grid-template-columns:1fr;gap:12px}
+  #communications .comms-work-stages>div {display:grid;grid-template-columns:105px 1fr;gap:0 13px}
+  #communications .comms-work-stages h4 {grid-row:span 2}
+  #communications .comms-work-stages p:first-of-type {margin:0}
+  #communications .comms-formats table,#communications .comms-formats tbody {display:block}
+  #communications .comms-formats colgroup {display:none}
+  #communications .comms-formats thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #communications .comms-formats tr {display:grid;border:1px solid var(--route-edge);border-radius:12px;padding:12px 15px;background:var(--surf,#142021)}
+  #communications .comms-formats tr+tr {margin-top:10px}
+  #communications .comms-formats tbody th {font-size:17px;padding:0 0 8px;border:0}
+  #communications .comms-formats td {display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start;gap:10px;border:none;border-top:1px solid var(--route-edge);padding:7px 0}
+  #communications .comms-formats td:last-child {padding-bottom:0}
+  #communications .comms-cell-state {display:block;font-size:12px;line-height:1.5;color:var(--ink);font-weight:650}
+  #communications .comms-formats td:first-of-type .comms-cell-state {color:var(--route-accent)}
+}
+@media screen and (max-width:540px) {
+  #communications .comms-trip-stages {grid-template-columns:1fr;gap:0;margin-top:18px}
+  #communications .comms-trip-stages li {padding:0 0 16px 21px}
+  #communications .comms-trip-stages li:last-child {padding-bottom:0}
+  #communications .comms-trip-stages li::before {inset:6px auto -6px 5px;width:1px;height:auto}
+  #communications .comms-trip-stages li::after {top:5px}
+}
+@media screen and (max-width:390px) {
+  #communications .comms-work-stages>div {display:block}
+  #communications .comms-work-stages p:first-of-type {margin-top:5px}
+  #communications .comms-formats td {grid-template-columns:75px minmax(0,1fr);gap:6px}
+}
+@media print {
+  #communications .comms-roadmap {--route-accent:#176346;--route-edge:#b9cec2;gap:3mm;margin-top:3mm}
+  #communications .comms-trip,#communications .comms-work,#communications .comms-formats {break-inside:avoid}
+  #communications .comms-trip {background:#f3f8f5;padding:2.8mm;border-radius:2mm}
+  #communications .comms-roadmap h3 {font-size:14pt;margin:0}
+  #communications .comms-road-kicker {font-size:8pt;margin:0 0 1mm}
+  #communications .comms-road-intro,#communications .comms-trip-stages p,#communications .comms-work-stages p {font-size:9pt;line-height:1.25;color:#26372f;margin:1mm 0 0}
+  #communications .comms-trip-stages {margin:2.5mm 0 0}
+  #communications .comms-trip-stages li {padding:3.5mm 2mm 0 0}
+  #communications .comms-trip-stages li::after {width:2mm;height:2mm;border-width:.35mm}
+  #communications .comms-trip-stages li::before {top:.85mm}
+  #communications .comms-roadmap h4 {font-size:10.5pt;color:#18251c}
+  #communications .comms-work-stages {gap:3mm;margin-top:1.5mm}
+  #communications .comms-work-stages>div {padding-top:1mm}
+  #communications .comms-work-stages p+p {margin-top:1mm}
+  #communications .comms-formats table {margin-top:1.5mm;font-size:8.5pt;line-height:1.2}
+  #communications .comms-formats thead th,#communications .comms-formats tbody th,#communications .comms-formats td {padding:1.3mm 1.8mm;color:#1d3326}
+  #communications .comms-formats thead th,#communications .comms-formats tbody th {font-size:9pt}
+  #communications .comms-formats thead th {background:#edf5ee}
+}

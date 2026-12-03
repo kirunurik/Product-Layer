@@ -1,0 +1,74 @@
+#communications {
+  --comm-line:rgba(150,200,189,.21);
+  --comm-panel:#141e23;
+  background:radial-gradient(ellipse 75% 420px at 15% 0%,#17332c 0%,transparent 77%),var(--bg);
+  color:var(--ink);
+  padding-block:clamp(44px,6vw,80px);
+}
+#communications .comm-cover {max-width:900px}
+#communications .comm-cover h2 {font-size:clamp(37px,5.4vw,67px);font-weight:800;line-height:1.03;letter-spacing:-.045em;margin:12px 0 18px;text-wrap:balance}
+#communications .comm-cover p:last-child,#communications .comm-external header p,#communications .comm-content-intro {max-width:80ch;line-height:1.55;color:var(--muted);margin:8px 0 0}
+#communications :is(.comm-results,.comm-external,.comm-content) {padding:0;border:0;margin:clamp(30px,4vw,50px) 0}
+#communications :is(.comm-results,.comm-external,.comm-content) h3 {margin:0 0 12px;font-size:clamp(25px,3.1vw,38px);letter-spacing:-.035em;line-height:1.14}
+#communications :is(.comm-panel,.comm-channels) h4 {margin:0 0 5px;font-size:clamp(19px,2vw,24px);letter-spacing:-.025em;line-height:1.2}
+#communications .comm-headlines {display:grid;grid-template-columns:repeat(3,1fr);margin:17px 0 14px;gap:9px 22px}
+#communications .comm-headlines div,#communications .comm-external-metrics div {display:flex;flex-direction:column-reverse;justify-content:end;gap:4px;padding:14px 0 10px;border-top:2px solid #4e9c88}
+#communications .comm-headlines dt,#communications .comm-external-metrics dt {font-size:14px;line-height:1.35;color:var(--muted)}
+#communications .comm-headlines dd,#communications .comm-external-metrics dd {margin:0;font-variant-numeric:tabular-nums;color:var(--mint);font-size:clamp(27px,4.3vw,54px);font-weight:750;line-height:1.06;letter-spacing:-.04em;white-space:nowrap}
+#communications .comm-headlines small {font-size:.55em;letter-spacing:-.02em}
+#communications .comm-duo,#communications .comm-channels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#communications .comm-panel {border:1px solid var(--comm-line);border-radius:18px;background:var(--comm-panel);padding:clamp(18px,2.5vw,28px)}
+#communications :is(.comm-panel,.comm-channels) p {font-size:15px;color:var(--muted);line-height:1.5;margin:8px 0 15px}
+#communications .comm-panel strong,#communications .comm-content-intro strong {color:var(--ink)}
+#communications .comm-push {width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#communications .comm-push :is(th,td) {padding:6px 2px;text-align:right;border-bottom:1px solid var(--comm-line);line-height:1.35}
+#communications .comm-push th:first-child {text-align:left}
+#communications .comm-push thead th {font-size:12px;font-weight:600;color:var(--muted)}
+#communications .comm-push tbody th {font-weight:500}
+#communications .comm-push td {white-space:nowrap}
+#communications .comm-readings {margin:0}
+#communications .comm-readings div {display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--comm-line);font-size:14px;line-height:1.42}
+#communications .comm-readings dd {margin:0;font-weight:700;white-space:nowrap}
+#communications .comm-source-note {font-size:12px;color:var(--muted);margin:9px 0 0}
+#communications .comm-external-metrics {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 18px;margin:17px 0 0}
+#communications .comm-external-metrics div {border-top:1px solid var(--comm-line);justify-content:start}
+#communications .comm-external-metrics dd {font-size:clamp(25px,3vw,38px);color:var(--ink)}
+#communications .comm-channels {margin-top:19px;border:1px solid var(--comm-line);border-radius:15px;background:var(--comm-panel);gap:0}
+#communications .comm-channels>div {padding:17px 21px}
+#communications .comm-channels>div+div {border-left:1px solid var(--comm-line)}
+#communications .comm-channels h4 {font-size:18px;color:var(--mint)}
+#communications .comm-channels p {margin:5px 0 0}
+#communications .comm-editorial {margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#communications .comm-editorial dt {font-size:16px;font-weight:700}
+#communications .comm-editorial dd {margin:5px 0 0;line-height:1.5;font-size:15px;color:var(--muted)}
+@media(max-width:740px) {
+  #communications .comm-duo,#communications .comm-editorial {grid-template-columns:1fr}
+  #communications .comm-external-metrics {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px) {
+  #communications .comm-headlines {grid-template-columns:1fr;gap:0}
+  #communications .comm-headlines div {display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px;padding:9px 0;border-top:1px solid var(--comm-line)}
+  #communications .comm-headlines dd {font-size:28px}
+  #communications .comm-external-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #communications .comm-channels {grid-template-columns:1fr}
+  #communications .comm-channels>div+div {border-left:0;border-top:1px solid var(--comm-line)}
+}
+@media print {
+  #communications {padding:0;--ink:#172929;--muted:#345053;--mint:#006952;--comm-line:#c3d3cc;--comm-panel:#fff;background:white;break-before:page}
+  #communications .comm-cover h2 {font-size:27pt;margin:2mm 0}
+  #communications :is(.comm-results,.comm-external,.comm-content) {margin:4mm 0}
+  #communications :is(.comm-results,.comm-external,.comm-content) h3 {font-size:15pt;margin:0 0 2mm}
+  #communications .comm-duo,#communications .comm-channels {grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm}
+  #communications .comm-headlines,#communications .comm-editorial {grid-template-columns:repeat(3,1fr);margin:2mm 0;gap:3mm}
+  #communications .comm-external-metrics {grid-template-columns:repeat(5,1fr);margin:2mm 0}
+  #communications :is(.comm-headlines,.comm-external-metrics) div {padding:1mm 0}
+  #communications .comm-headlines dd {font-size:20pt}
+  #communications .comm-external-metrics dd {font-size:14pt}
+  #communications .comm-panel,#communications .comm-channels>div {padding:2mm;break-inside:avoid}
+  #communications .comm-channels {margin-top:2mm}
+  #communications :is(.comm-results,.comm-content) h4 {font-size:11pt}
+  #communications :is(.comm-cover,.comm-content,.comm-external header,.comm-panel) p,#communications .comm-editorial dd,#communications .comm-headlines dt,#communications .comm-external-metrics dt,#communications .comm-readings div,#communications .comm-push,#communications .comm-push thead th {font-size:9pt;line-height:1.3;margin-block:1mm}
+  #communications .comm-source-note {font-size:8pt}
+  #communications .comm-editorial dt {font-size:10pt}
+  #communications .comm-readings div,#communications .comm-push :is(th,td) {padding-block:1mm}
+}

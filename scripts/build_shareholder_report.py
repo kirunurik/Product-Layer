@@ -1,4 +1,4 @@
-"""Собирает общий HTML Freedom SuperApp с релизом, Product Layer и главой Freedom Broker."""
+"""Собирает общий HTML Freedom SuperApp из справки Product Layer и глав проектов."""
 
 from base64 import b64encode
 from mimetypes import guess_type
@@ -11,13 +11,22 @@ DOCS = Path(__file__).resolve().parents[1] / "docs"
 PARTS = DOCS / "report-parts"
 
 
-def embed_image(match):
-    path = PARTS / match[1]
+def part(filename):
+    return (PARTS / filename).read_text(encoding="utf-8").strip()
+
+
+def embed_media(match):
+    attribute, filename = match.groups()
+    path = PARTS / filename
     media_type, _ = guess_type(path.name)
-    if not media_type or not media_type.startswith("image/"):
-        raise ValueError(f"Неизвестный формат иллюстрации {path.name}")
+    if not media_type or not media_type.startswith(("image/", "video/")):
+        raise ValueError(f"Неизвестный формат медиа {path.name}")
     encoded = b64encode(path.read_bytes()).decode("ascii")
-    return f'src="data:{media_type};base64,{encoded}"'
+    return f'{attribute}="data:{media_type};base64,{encoded}"'
+
+
+def inline_media(fragment):
+    return re.sub(r'(?<![\w-])(src|poster)="(?![a-zA-Z][\w+.-]*:|//)([^"]+)"', embed_media, fragment)
 
 
 def build_report():
@@ -37,18 +46,26 @@ def build_report():
     )
     if count != 1:
         raise ValueError("В справке ожидается один главный заголовок Product Layer")
-    frame = Template((PARTS / "frame.html").read_text(encoding="utf-8"))
-    invest = (PARTS / "invest.html").read_text(encoding="utf-8").strip()
+    frame = Template(part("frame.html"))
+    communications = part("communications.html").replace(
+        "<!-- COMMUNICATION TECHNOLOGY -->", part("comms-tech.html")
+    ).replace("<!-- COMMUNICATION ROADMAP -->", part("comms-roadmap.html"))
     report = frame.substitute(
         head=head.strip(),
-        release=(PARTS / "december-release.html").read_text(encoding="utf-8").strip(),
-        release_css=(PARTS / "december-release.css").read_text(encoding="utf-8").strip(),
+        release=part("december-release.html"),
+        release_css=part("december-release.css"),
         layer=chapter.strip(),
         tools=document["tools"].strip(),
-        invest_css=(PARTS / "invest.css").read_text(encoding="utf-8").strip(),
-        invest=re.sub(r'\bsrc="([^":]+)"', embed_image, invest),
+        communications_css="\n".join(part(f"{name}.css") for name in ("communications", "comms-tech", "comms-roadmap")),
+        communications=inline_media(communications),
+        health_css=part("health.css"),
+        health=inline_media(part("health.html")),
+        auto_css=part("auto.css"),
+        auto=inline_media(part("auto.html")),
+        invest_css=part("invest.css"),
+        invest=inline_media(part("invest.html")),
     )
-    (DOCS / "shareholder-report.html").write_text(report, encoding="utf-8")
+    (DOCS / "shareholder-report.html").write_text(report + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

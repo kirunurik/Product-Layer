@@ -11,9 +11,10 @@
 5. [Декабрьский релиз](docs/shareholder-report.html#december-release) — 11 задач по карточным и депозитным продуктам, платежам и переводам, экосистемным интеграциям.
 6. [eSIM](docs/shareholder-report.html#esim) — результаты двух версий с ноября 2025 года, возможности единой eSIM, предложение Freedom Travel и пять функций в разработке.
 7. [Product Layer](docs/shareholder-report.html#pl) — пять направлений, [демонстрации Freedom Profile](docs/shareholder-report.html#freedom-profile-guide) и [ссылка на интерактивный прототип дизайн-системы](docs/shareholder-report.html#ds).
-8. [Коммуникации](docs/shareholder-report.html#communications) — результаты внутри SuperApp и во внешних каналах, путь кампании, сценарий путешествия, развитие форматов и видео Accelera Play.
+8. [Коммуникации](docs/shareholder-report.html#communications) — показатели SuperApp и внешних каналов, действующие и плановые форматы с 22 иллюстрациями и роликом со съёмок «Рестарта».
 9. [FADS](docs/shareholder-report.html#fads) — ожидаются материалы.
-10. [Инвестиции](docs/shareholder-report.html#invest) — 17 функций MVP 1, клиентские сценарии и 13 экранов продукта.
+10. [Инвестиции](docs/shareholder-report.html#invest) — 17 функций MVP 1, иллюстрация с титула Freedom Broker, клиентские сценарии и 13 экранов продукта.
+11. [Подписка Friends](docs/shareholder-report.html#friends) — покупатели Arbuz в 2026 году, сравнение групп с подпиской и без неё, условия и прогноз на 2027 год.
 
 [Отдельная справка Product Layer](docs/shareholder-brief.html) служит ядром раздела о платформе. Другие главы и [навигация](docs/report-parts/frame.html) редактируются в [исходных частях отчёта](docs/report-parts). Команда `python3 scripts/build_shareholder_report.py` собирает общий HTML со встроенными изображениями и четырьмя видео.
 

@@ -1,139 +1,51 @@
-#communications .comms-tech {
-  --com-accent:var(--mint,#74efcb);
-  --com-wire:var(--line2,rgba(255,255,255,.16));
-  --com-gap:clamp(18px,3vw,34px);
-  display:grid;
-  gap:clamp(22px,3.2vw,40px);
-  margin-block:clamp(26px,4vw,48px);
+#communications .comm-showcase {margin:clamp(32px,5vw,66px) 0 0;padding:0;border:0}
+#communications .comm-showcase h3 {
+  margin:0 0 20px;padding-top:14px;border-top:2px solid var(--comm-line);
+  font-size:clamp(26px,3.2vw,39px);line-height:1.12;letter-spacing:-.037em;
 }
-#communications .comms-tech section {padding:0;margin:0}
-#communications .comms-tech h3 {margin:0;color:var(--ink);font-size:clamp(22px,2.6vw,32px);line-height:1.13;letter-spacing:-.035em}
-#communications .comms-tech p,
-#communications .comms-tech dd,
-#communications .comms-tech li {font-size:15px;line-height:1.45}
-#communications .comms-tech-intro {max-width:76ch;margin:10px 0 0;color:var(--muted)}
-
-#communications .comms-tech-flow {
-  --row-gap:18px;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  row-gap:var(--row-gap);
-  margin:18px 0 0;
-  padding:20px clamp(0px,2vw,24px);
-  border:1px solid var(--com-wire);
-  border-radius:18px;
-  background:radial-gradient(95% 125% at 100% 110%,rgba(18,165,122,.1),transparent 65%),var(--surf);
-  counter-reset:comms-step;
-  list-style:none;
+#communications .comm-cases {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+#communications .comm-case {
+  min-width:0;padding:clamp(16px,2vw,26px);border:1px solid var(--comm-line);border-radius:19px;
+  background:linear-gradient(150deg,rgba(154,208,197,.035),transparent 55%),var(--comm-panel);
 }
-#communications .comms-tech-flow li {
-  --step-size:29px;
-  position:relative;
-  isolation:isolate;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  padding-inline:7px;
-  text-align:center;
-  counter-increment:comms-step;
+#communications .comm-case h4 {margin:0;font-size:clamp(20px,2.2vw,27px);letter-spacing:-.028em;line-height:1.15}
+#communications .comm-case p {max-width:70ch;margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+#communications .comm-gallery {
+  margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:clamp(6px,1vw,14px);min-width:0;
 }
-#communications .comms-tech-flow li::before {
-  content:counter(comms-step);
-  display:grid;
-  place-items:center;
-  width:var(--step-size);
-  height:var(--step-size);
-  box-sizing:border-box;
-  border:1px solid var(--com-wire);
-  border-radius:50%;
-  background:var(--surf2);
-  color:var(--ink);
-  font-size:13px;
-  font-weight:700;
-  line-height:1;
+#communications .comm-zoom {
+  position:relative;flex:1 1 0;display:grid;justify-items:center;align-items:center;min-width:0;
+  border:0;padding:0;border-radius:8px;background:transparent;cursor:zoom-in;
 }
-#communications .comms-tech-flow li::after {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  top:calc(var(--step-size) / 2);
-  left:calc(50% + var(--step-size) / 2);
-  width:calc(100% - var(--step-size));
-  border-top:1px solid var(--com-wire);
+#communications .comm-zoom img {display:block;width:auto;height:auto;max-width:100%;max-height:264px;object-fit:contain;border-radius:5px}
+#communications .comm-zoom::after {
+  content:"⤢";position:absolute;inset:auto 3px 3px auto;display:grid;place-items:center;
+  width:23px;height:23px;border-radius:50%;background:#102321dc;color:#fff;font:16px/1 system-ui;
 }
-#communications .comms-tech-flow li:nth-child(4)::after {
-  width:calc(38% - var(--step-size) / 2);
-  height:calc(100% + var(--row-gap));
-  box-sizing:border-box;
-  border-right:1px solid var(--com-wire);
-  border-bottom:1px solid var(--com-wire);
-  border-radius:0 13px 13px 0;
+#communications .comm-zoom:hover::after,#communications .comm-zoom:focus-visible::after {background:#205447}
+#communications .comm-zoom:focus-visible {outline:2px solid var(--mint);outline-offset:3px}
+#communications .comm-shot-wide {flex:1 0 100%}
+#communications .comm-shot-wide img {max-height:158px}
+#communications .comm-wide {grid-column:1/-1}
+#communications .comm-case.comm-wide {
+  display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);
+  grid-template-rows:auto 1fr;gap:0 clamp(16px,3vw,42px);align-items:start;
 }
-#communications .comms-tech-flow li:nth-child(5) {grid-area:2/4}
-#communications .comms-tech-flow li:nth-child(6) {grid-area:2/3}
-#communications .comms-tech-flow li:nth-child(7) {grid-area:2/2}
-#communications .comms-tech-flow li:nth-child(8) {grid-area:2/1}
-#communications .comms-tech-flow li:nth-child(n+5)::after {left:auto;right:calc(50% + var(--step-size) / 2)}
-#communications .comms-tech-flow li:last-child::after {display:none}
-#communications .comms-tech-flow .comms-step-ai::before {border-color:var(--com-accent);color:var(--com-accent);background:var(--surf)}
-#communications .comms-tech-flow .comms-step-review::before {background:var(--com-accent);border-color:var(--com-accent);color:#102721}
-#communications .comms-step-owner {display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.2}
-#communications .comms-tech-flow strong {color:var(--ink);font-size:15px;line-height:1.32;max-width:22ch}
-
-#communications .comms-tech-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--com-gap)}
-#communications .comms-tech .comms-tech-panel {padding-top:16px;border-top:2px solid var(--com-wire)}
-#communications .comms-tech-panel h3,
-#communications .comms-tech-games h3 {font-size:clamp(22px,2.4vw,29px)}
-#communications .comms-tech-offer {margin:14px 0 0}
-#communications .comms-tech-offer>div {display:grid;grid-template-columns:minmax(82px,.35fr) 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--com-wire)}
-#communications .comms-tech-offer dt {margin:0;font-size:15px;font-weight:700;color:var(--ink)}
-#communications .comms-tech-offer dd {margin:0;color:var(--muted)}
-#communications .comms-tech-note {margin:12px 0 0;color:var(--muted)}
-#communications .comms-tech-lanes {display:flex;gap:12px;align-items:center;margin:18px 0 0}
-#communications .comms-tech-lanes span {position:relative;flex:1;padding:5px 8px;border:1px solid var(--com-wire);border-radius:8px;color:var(--ink);text-align:center;font-size:14px;font-weight:600}
-#communications .comms-tech-lanes span::after {content:"";position:absolute;top:100%;left:50%;height:10px;width:calc(50% + 7px);border-left:1px solid var(--com-wire);border-bottom:1px solid var(--com-wire);border-bottom-left-radius:6px}
-#communications .comms-tech-lanes span+span::after {left:auto;right:50%;border-left:0;border-right:1px solid var(--com-wire);border-radius:0 0 6px 0}
-#communications .comms-tech-policy {position:relative;margin:19px 0 0;padding:10px 12px;border-left:2px solid var(--com-accent);border-radius:0 7px 7px 0;background:var(--surf);color:var(--muted)}
-#communications .comms-tech-policy::before {content:"";position:absolute;bottom:100%;left:calc(50% - 1px);height:9px;border-left:1px solid var(--com-wire)}
-#communications .comms-tech-policy strong {display:block;margin-bottom:2px;color:var(--ink)}
-#communications .comms-tech-limits {display:flex;flex-wrap:wrap;gap:4px 17px;margin:10px 0 0;padding:0;list-style:none}
-#communications .comms-tech-limits li {font-size:13px;color:var(--ink)}
-#communications .comms-tech-limits li::before {content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin:0 6px 2px 0;background:var(--com-accent)}
-
-#communications .comms-tech .comms-tech-games {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:var(--com-gap);align-items:center;padding-top:20px;border-top:1px solid var(--com-wire)}
-#communications .comms-tech-games p {margin:10px 0 0;color:var(--muted)}
-#communications .comms-tech-games ul {margin:12px 0 0;padding-left:18px;color:var(--ink);list-style:disc}
-#communications .comms-tech-games li+li {margin-top:4px}
-#communications .comms-tech-games li::marker {color:var(--com-accent)}
-#communications .comms-tech-games figure {margin:0;min-width:0}
-#communications .comms-tech-games video {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0b1015;border:1px solid var(--com-wire);border-radius:13px}
-#communications .comms-tech-games figcaption {margin-top:6px;color:var(--muted);font-size:13px}
-
-@media screen and (max-width:680px) {
-  #communications .comms-tech-pair,
-  #communications .comms-tech .comms-tech-games {grid-template-columns:1fr}
-  #communications .comms-tech-flow {grid-template-columns:1fr;row-gap:0;padding:8px 14px}
-  #communications .comms-tech .comms-tech-flow li:nth-child(n) {grid-area:auto;display:grid;grid-template-columns:var(--step-size) minmax(0,.8fr) minmax(0,1.2fr);gap:9px;align-items:center;padding:9px 0;text-align:left}
-  #communications .comms-tech .comms-tech-flow li:nth-child(n)::after {left:calc(var(--step-size) / 2);top:calc(50% + var(--step-size) / 2);right:auto;width:0;height:calc(50% - var(--step-size) / 2 + 9px);border:0;border-left:1px solid var(--com-wire);border-radius:0}
-  #communications .comms-step-owner {margin:0;overflow-wrap:anywhere}
-  #communications .comms-tech-flow strong {font-size:14px}
-}
-@media print {
-  #communications .comms-tech {--com-accent:#08674b;--com-wire:#aabcb7;--com-gap:4mm;gap:5mm;margin-block:4mm}
-  #communications .comms-tech h3 {font-size:16pt;break-after:avoid}
-  #communications .comms-tech p,#communications .comms-tech dd,#communications .comms-tech li,
-  #communications .comms-tech-offer dt {font-size:9pt;line-height:1.3}
-  #communications .comms-tech-process,#communications .comms-tech-panel,#communications .comms-tech-games {break-inside:avoid}
-  #communications .comms-tech-flow {--row-gap:3mm;margin-top:2mm;padding:2mm;border-radius:2mm;background:#fff}
-  #communications .comms-tech-flow li {--step-size:5mm;gap:.5mm}
-  #communications .comms-tech-flow li::before,#communications .comms-step-owner {font-size:8pt}
-  #communications .comms-tech-flow .comms-step-review::before {background:#fff;color:var(--com-accent);border-width:2px}
-  #communications .comms-tech-flow strong {font-size:9.5pt}
-  #communications .comms-tech-intro,#communications .comms-tech-note,#communications .comms-tech-offer,
-  #communications .comms-tech-lanes,#communications .comms-tech-games p,#communications .comms-tech-games ul {margin-top:2mm}
-  #communications .comms-tech .comms-tech-panel,#communications .comms-tech .comms-tech-games {padding-top:2mm}
-  #communications .comms-tech-offer>div {padding:1.5mm 0;grid-template-columns:23mm 1fr;gap:2mm}
-  #communications .comms-tech .comms-tech-games {grid-template-columns:1fr .75fr}
-  #communications .comms-tech-games figcaption {font-size:8pt}
+#communications .comm-wide .comm-gallery {grid-column:2;grid-row:1/3;margin:0;align-self:center}
+#communications .comm-gallery-wide .comm-zoom img {width:100%;max-height:none}
+#communications .comm-social .comm-posts-label {font-weight:650;color:var(--ink);margin-top:17px}
+#communications .comm-post-results {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px;margin:10px 0 0}
+#communications .comm-post-results div {border-top:1px solid var(--comm-line);padding-top:7px}
+#communications .comm-post-results dt {color:var(--muted);font-size:13px;line-height:1.3}
+#communications .comm-post-results dd {margin:4px 0 0;color:var(--mint);font-weight:650;line-height:1.12;font-variant-numeric:tabular-nums}
+#communications .comm-film {width:min(100%,210px);margin:16px auto 0}
+#communications .comm-film video {display:block;width:100%;height:auto;background:#0d1418;border-radius:12px}
+#communications .comm-film figcaption {margin-top:7px;color:var(--muted);font-size:12px;text-align:center}
+@media (max-width:720px) {
+  #communications .comm-cases {grid-template-columns:1fr}
+  #communications .comm-case.comm-wide {display:block}
+  #communications .comm-wide .comm-gallery {margin-top:14px}
+  #communications .comm-zoom img {max-height:240px}
+  #communications .comm-shot-wide img {max-height:154px}
 }

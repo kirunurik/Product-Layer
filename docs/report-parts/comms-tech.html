@@ -1,53 +1,81 @@
-<div class="comms-tech">
-  <section class="comms-tech-process" aria-labelledby="comms-tech-flow-title">
-    <h3 id="comms-tech-flow-title">Как заявка превращается в кампанию</h3>
-    <p class="comms-tech-intro">Freedom Profile хранит заявку и историю задач и решений. «Баунс» готовит кампанию в инфраструктуре банка на его языковой модели. Запуск подтверждает кампейн-менеджер.</p>
-    <ol class="comms-tech-flow">
-      <li><span class="comms-step-owner">Инициатор</span><strong>Формирует заявку</strong></li>
-      <li class="comms-step-ai"><span class="comms-step-owner">ИИ</span><strong>Разбирает задачу</strong></li>
-      <li class="comms-step-ai"><span class="comms-step-owner">ИИ</span><strong>Готовит проект кампании</strong></li>
-      <li class="comms-step-review"><span class="comms-step-owner">Кампейн-менеджер</span><strong>Согласует проект</strong></li>
-      <li class="comms-step-ai"><span class="comms-step-owner">ИИ</span><strong>Собирает кампанию</strong></li>
-      <li class="comms-step-review"><span class="comms-step-owner">Кампейн-менеджер</span><strong>Проверяет и запускает</strong></li>
-      <li class="comms-step-ai"><span class="comms-step-owner">ИИ</span><strong>Следит за ходом кампании и подводит итог</strong></li>
-      <li><span class="comms-step-owner">Инициатор</span><strong>Принимает результат</strong></li>
-    </ol>
-  </section>
-
-  <div class="comms-tech-pair">
-    <section class="comms-tech-panel" aria-labelledby="comms-tech-offer-title">
-      <h3 id="comms-tech-offer-title">Персональный оффер в Push</h3>
-      <dl class="comms-tech-offer">
-        <div><dt>Сценарий</dt><dd>Определяет, кто получит сообщение.</dd></div>
-        <div><dt>Offer Engine</dt><dd>Выбирает из Offer Hub предложение для каждого клиента по категории, характеристикам и условиям использования. Правила выбора согласуют заранее.</dd></div>
-        <div><dt>Push</dt><dd>Получает параметры выбранного предложения.</dd></div>
-      </dl>
-      <p class="comms-tech-note">События сценария связаны с предложением. История выбора и отправки сохраняется.</p>
-    </section>
-    <section class="comms-tech-panel" aria-labelledby="comms-tech-queue-title">
-      <h3 id="comms-tech-queue-title">Одна очередь рассылок</h3>
-      <div class="comms-tech-lanes">
-        <span>Массовые</span><span>Триггерные</span>
+<section class="comm-showcase" aria-labelledby="comm-live-title">
+  <h3 id="comm-live-title">Что уже работает</h3>
+  <div class="comm-cases">
+    <article class="comm-case">
+      <h4>Pop-up во время сессии</h4>
+      <p>Клиент видит предложение в реальном времени, пока пользуется приложением. В одном окне можно предложить скидку, в другом — показать, что появилось после обновления SuperApp.</p>
+      <div class="comm-gallery">
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Скидка на железнодорожный билет" aria-label="Увеличить изображение. Скидка на железнодорожный билет"><img src="communications-assets/popup-train.webp" width="780" height="1688" alt="На главной SuperApp открыто окно со скидкой 2 000 ₸ на железнодорожный билет и кнопкой «Все предложения»." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Анонс обновления SuperApp" aria-label="Увеличить изображение. Анонс обновления SuperApp"><img src="communications-assets/popup-update.webp" width="760" height="786" alt="Pop-up «А мы обновились!» с анонсом нового сервиса и кнопкой «Узнать больше»." loading="lazy" decoding="async"></button>
       </div>
-      <p class="comms-tech-policy"><strong>Согласование и приоритет</strong>Перед отправкой действуют общие правила контакта с клиентом.</p>
-      <ul class="comms-tech-limits" aria-label="Что учитывает контактная политика"><li>Частота сообщений</li><li>Тихие часы</li><li>Согласия клиента</li></ul>
-      <p class="comms-tech-note">Если кампании пересекаются, банк задаёт очерёдность. Модуль отправок работает в инфраструктуре банка. Аудитория, бизнес-логика и контент хранятся в системах-источниках.</p>
-    </section>
+    </article>
+    <article class="comm-case">
+      <h4>Stories во всех разделах</h4>
+      <p>Места для Stories есть во всех разделах SuperApp. Через них команда знакомит клиентов с предложениями экосистемы и публикует истории пользователей.</p>
+      <div class="comm-gallery">
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Stories на главной" aria-label="Увеличить изображение. Stories на главной"><img src="communications-assets/stories-home.webp" width="1070" height="1834" alt="Главная SuperApp с лентой Stories над каталогом сервисов." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Подборка промокодов" aria-label="Увеличить изображение. Подборка промокодов"><img src="communications-assets/stories-offers.webp" width="460" height="996" alt="Stories о странице с промокодами на продукты, путешествия и кино, условиями кешбэка и предложениями сервисов." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="История пользователя" aria-label="Увеличить изображение. История пользователя"><img src="communications-assets/stories-cashback.webp" width="946" height="2048" alt="Обложка Stories «Как я купил айфон на кешбэки» с историей пользователя Руслана." loading="lazy" decoding="async"></button>
+      </div>
+    </article>
+    <article class="comm-case">
+      <h4>Адаптивные баннеры</h4>
+      <p>Один формат подстраивается под разные устройства и страницы приложения. Например, в «Сообщениях» баннер приглашает друзей, а в разделе «Ещё» рассказывает об уровне лояльности.</p>
+      <div class="comm-gallery">
+        <button type="button" class="calendar-zoom comm-zoom comm-shot-wide" data-caption="Баннер депозита «Копилка»" aria-label="Увеличить изображение. Баннер депозита «Копилка»"><img src="communications-assets/banner-deposit.webp" width="760" height="196" alt="Горизонтальный баннер депозита «Копилка» с выплатой процентов каждый день." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Баннер в «Сообщениях»" aria-label="Увеличить изображение. Баннер в «Сообщениях»"><img src="communications-assets/banner-messages.webp" width="943" height="2048" alt="Экран «Сообщения» в SuperApp с баннером «Приглашайте друзей»." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Баннер в разделе «Ещё»" aria-label="Увеличить изображение. Баннер в разделе «Ещё»"><img src="communications-assets/banner-more.webp" width="943" height="2048" alt="Экран «Ещё» с баннером о новом уровне лояльности под курсами валют." loading="lazy" decoding="async"></button>
+      </div>
+    </article>
+    <article class="comm-case">
+      <h4>Полубаннеры</h4>
+      <p>После закрытия полубаннера система пересчитывает приоритет показа предложений. Среди примеров — товары с кешбэком и персональная подборка билетов.</p>
+      <div class="comm-gallery">
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Товары с кешбэком" aria-label="Увеличить изображение. Товары с кешбэком"><img src="communications-assets/half-banner-cashback.webp" width="384" height="210" alt="Полубаннер «Цена решает!» с предложением товаров с кешбэком до 25%." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Подборка билетов" aria-label="Увеличить изображение. Подборка билетов"><img src="communications-assets/half-banner-tickets.webp" width="384" height="210" alt="Полубаннер «Подборка билетов для вас» с направлениями от Парижа до Токио." loading="lazy" decoding="async"></button>
+      </div>
+    </article>
+    <article class="comm-case">
+      <h4>Pop-up с выбором «Позже»</h4>
+      <p>В новом формате, чтобы отложить предложение, клиент выбирает соответствующую кнопку. В окне подключения бесплатного Wi-Fi это «Установить в другой раз».</p>
+      <div class="comm-gallery">
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Выбор при подключении Wi-Fi" aria-label="Увеличить изображение. Выбор при подключении Wi-Fi"><img src="communications-assets/popup-wifi.webp" width="589" height="1280" alt="Окно бесплатного Wi-Fi с двумя вариантами: «Установить сейчас» и «Установить в другой раз»." loading="lazy" decoding="async"></button>
+      </div>
+    </article>
+    <article class="comm-case">
+      <h4>Лендинги</h4>
+      <p>Push, баннеры и Stories ведут на отдельные страницы продуктов и акций. На лендинге можно изучить условия eSIM или проголосовать за дизайн карты из коллекции «Гарри Поттер».</p>
+      <div class="comm-gallery">
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Запуск eSIM 2.0" aria-label="Увеличить изображение. Запуск eSIM 2.0"><img src="communications-assets/landing-esim-intro.webp" width="1070" height="1834" alt="Первый экран лендинга eSIM 2.0 в SuperApp с предложением забрать подарок и установить eSIM." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom" data-caption="Условия eSIM для поездок" aria-label="Увеличить изображение. Условия eSIM для поездок"><img src="communications-assets/landing-esim-travel.webp" width="448" height="1428" alt="Лендинг с условиями связи за границей, пакетами трафика и стоимостью для разных стран." loading="lazy" decoding="async"></button>
+        <button type="button" class="calendar-zoom comm-zoom comm-shot-wide" data-caption="Голосование за дизайн карты" aria-label="Увеличить изображение. Голосование за дизайн карты"><img src="communications-assets/landing-card-vote.webp" width="2048" height="1138" alt="Этапы опроса по картам «Гарри Поттер»: выбор оценки для дизайна, отправка голоса и подтверждение результата." loading="lazy" decoding="async"></button>
+      </div>
+    </article>
+    <article class="comm-case comm-social">
+      <h4>Instagram Freedom SuperApp</h4>
+      <p>В аккаунте собраны предложения партнёров и редакционные материалы о сервисах экосистемы. Клиенты встречают в одной ленте банковские продукты, мероприятия, подборки и истории о продуктах.</p>
+      <div class="comm-gallery comm-gallery-wide">
+        <button type="button" class="calendar-zoom comm-zoom comm-shot-wide" data-caption="Публикации Freedom SuperApp в Instagram" aria-label="Увеличить изображение. Публикации Freedom SuperApp в Instagram"><img src="communications-assets/instagram-ecosystem.webp" width="1906" height="825" alt="Шесть публикаций Instagram о Ленте, Афише, продукции Galamilk, карте Freedom Bank, запуске eSIM 2.0 и дайджесте событий." loading="lazy" decoding="async"></button>
+      </div>
+      <p class="comm-posts-label" id="comm-posts-label">Просмотры отдельных публикаций</p>
+      <dl class="comm-post-results" aria-labelledby="comm-posts-label">
+        <div><dt>Лента · сообщество SuperApp</dt><dd>11,3 тыс.</dd></div>
+        <div><dt>Афиша · экономия на летних фестивалях</dt><dd>24,3 тыс.</dd></div>
+        <div><dt>Продукты × Galamilk · путь козьего молока</dt><dd>18,3 тыс.</dd></div>
+        <div><dt>Freedom Bank · карта для родителей</dt><dd>21,9 тыс.</dd></div>
+        <div><dt>eSIM · запуск версии 2.0</dt><dd>25,9 тыс.</dd></div>
+        <div><dt>Дайджест · события и предложения</dt><dd>36,3 тыс.</dd></div>
+      </dl>
+    </article>
+    <article class="comm-case comm-clip">
+      <h4>Видео для «Кино и ТВ»</h4>
+      <p>Ведущая показывает съёмки шорт-сериала «Рестарт» и рассказывает о двух незнакомцах, потерявших память. В ожидании премьеры зрителям предлагают посмотреть другие истории в «Кино и ТВ».</p>
+      <figure class="comm-film">
+        <video controls playsinline preload="none" width="1080" height="1920" poster="communications-assets/instagram-backstage.webp" src="communications-assets/instagram-backstage.mp4" aria-label="На съёмках сериала «Рестарт»">
+          <track kind="captions" srclang="ru" label="Русские" src="communications-assets/instagram-backstage.ru.vtt">
+        </video>
+        <figcaption>На съёмках «Рестарта» · 20 секунд</figcaption>
+      </figure>
+    </article>
   </div>
-
-  <section class="comms-tech-games" aria-labelledby="comms-tech-games-title">
-    <div>
-      <h3 id="comms-tech-games-title">Игры и сезонные задания в Stories</h3>
-      <p>Маркетолог описывает сценарий. ИИ меняет механику и оформление под задачу. Перед публикацией в Stories команда проверяет игру.</p>
-      <ul>
-        <li>Мини-игры из каталога («Меморина», «Собери корзину») и викторины на знание продукта</li>
-        <li>Задания и соревнования с наградами и рейтингами</li>
-        <li>Сезонные уровни и награды в battlepass</li>
-      </ul>
-    </div>
-    <figure>
-      <video controls playsinline preload="none" poster="communications-assets/accelera-poster.webp" src="../sources/accelera-play-reference.mp4" aria-label="Видеодемонстрация Accelera Play">Видеодемонстрация Accelera Play.</video>
-      <figcaption>Демонстрация Accelera Play · 1 мин 55 с</figcaption>
-    </figure>
-  </section>
-</div>
+</section>

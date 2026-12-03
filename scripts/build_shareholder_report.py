@@ -19,7 +19,7 @@ def embed_media(match):
     attribute, filename = match.groups()
     path = PARTS / filename
     media_type, _ = guess_type(path.name)
-    if not media_type or not media_type.startswith(("image/", "video/")):
+    if not media_type or not (media_type.startswith(("image/", "video/")) or media_type == "text/vtt"):
         raise ValueError(f"Неизвестный формат медиа {path.name}")
     encoded = b64encode(path.read_bytes()).decode("ascii")
     return f'{attribute}="data:{media_type};base64,{encoded}"'
@@ -48,8 +48,8 @@ def build_report():
         raise ValueError("В справке ожидается один главный заголовок Product Layer")
     frame = Template(part("frame.html"))
     communications = part("communications.html").replace(
-        "<!-- COMMUNICATION TECHNOLOGY -->", part("comms-tech.html")
-    ).replace("<!-- COMMUNICATION ROADMAP -->", part("comms-roadmap.html"))
+        "<!-- LIVE COMMUNICATION FORMATS -->", part("comms-tech.html")
+    ).replace("<!-- PLANNED COMMUNICATION FORMATS -->", part("comms-roadmap.html"))
     report = frame.substitute(
         head=head.strip(),
         release=part("december-release.html"),
@@ -69,6 +69,8 @@ def build_report():
         auto=inline_media(part("auto.html")),
         invest_css=part("invest.css"),
         invest=inline_media(part("invest.html")),
+        friends_css=part("friends.css"),
+        friends=inline_media(part("friends.html")),
     )
     (DOCS / "shareholder-report.html").write_text(report + "\n", encoding="utf-8")
 

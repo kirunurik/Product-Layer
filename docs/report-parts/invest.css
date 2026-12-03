@@ -6,6 +6,9 @@
   background: var(--bg);
   padding-block: clamp(42px, 6vw, 84px);
 }
+#invest .invest-cover {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(18px,4vw,54px)}
+#invest .invest-cover-art {width:100%;max-width:460px;justify-self:center}
+#invest .invest-cover-art img {width:100%;border-radius:18px}
 #invest .eb {color: var(--iv-accent)}
 #invest h2, #invest h3, #invest h4 {color: var(--ink); text-wrap: balance}
 #invest h2 {margin: 12px 0 0; font-size: clamp(40px, 5.5vw, 68px); letter-spacing: -.055em; line-height: 1.02}
@@ -47,6 +50,8 @@
   #invest .invest-cards-4 {grid-template-columns: repeat(2, minmax(0, 1fr))}
 }
 @media (max-width: 720px) {
+  #invest .invest-cover {grid-template-columns:1fr;gap:16px}
+  #invest .invest-cover-art {max-width:360px}
   #invest .invest-status {grid-template-columns: 1fr 1.35fr; gap: 12px; padding: 13px 15px}
   #invest .invest-status > p {grid-column: 1/-1; border-top: 1px solid var(--iv-line); padding-top: 9px}
   #invest .invest-status p strong {display: inline; margin-left: .6em}
@@ -66,7 +71,8 @@
 }
 @media print {
   #invest {--iv-line: #c0ccc8; --iv-accent: #18513d; --iv-device: #0b0c11; break-before: page; background: white; color: #14241f}
-  #invest .invest-cover {break-inside: avoid}
+  #invest .invest-cover {grid-template-columns:1.5fr 1fr;gap:5mm;break-inside:avoid}
+  #invest .invest-cover-art {max-width:51mm}
   #invest h2 {font-size: 26pt}
   #invest h3 {font-size: 19pt}
   #invest .invest-intro, #invest .invest-mvp-intro {font-size: 10pt; margin-top: 2mm}

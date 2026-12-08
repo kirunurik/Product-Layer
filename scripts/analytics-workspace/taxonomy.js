@@ -881,8 +881,8 @@
       '<nav class="tx-steps" aria-label="Этапы разметки">' +
       items
         .map(
-          ([id, title], i) =>
-            `<button type="button" data-tax-action="stage-${id}" ${id === stage ? 'aria-current="step"' : ''} ${(id === 'approval' && !sent) || (id === 'review' && !n) ? 'disabled' : ''}><span>${i + 1}</span>${title}</button>`
+          ([id, title]) =>
+            `<button type="button" data-tax-action="stage-${id}" ${id === stage ? 'aria-current="step"' : ''} ${(id === 'approval' && !sent) || (id === 'review' && !n) ? 'disabled' : ''}>${title}</button>`
         )
         .join('') +
       '</nav>'
@@ -948,8 +948,8 @@
     const n = state.screens.length;
     let body;
     if (!n) {
-      body = `<div class="tx-drop" data-drop>${emptyGraphic()}<h3>Добавьте экраны мини-приложения</h3><p>Перетащите скриншоты из Figma. Каждый файл станет отдельным экраном с готовым ключом.</p>
-    ${button('Выбрать скриншоты', 'choose-images', 'primary')}<small>PNG, JPG или WebP · можно несколько</small></div>
+      body = `<div class="tx-drop" data-drop>${emptyGraphic()}<div class="tx-drop-copy"><h3>Скриншоты из Figma</h3><p>Перетащите файлы сюда. По каждому макету появится экран с готовым ключом.</p></div>
+    <div class="tx-drop-actions">${button('Выбрать скриншоты', 'choose-images', 'primary')}<small>PNG, JPG, WebP</small></div></div>
     <div class="tx-alternatives">${button('Добавить без скриншота', 'add-screen', 'subtle')}${button('Импортировать Excel', 'import', 'subtle')}</div>`;
     } else {
       const list = state.screens
@@ -974,7 +974,7 @@
         .join('')}</div>
       </div></div>`;
     }
-    return `<section class="panel tx-panel"><div class="tx-toolbar"><div><h3>Экраны из Figma</h3><p>По каждому экрану соберём событие для Amplitude.</p></div>
+    return `<section class="panel tx-panel"><div class="tx-toolbar"><div><h3>Экраны мини-приложения</h3><p>Название экрана задаёт имя события в Amplitude.</p></div>
     <label class="tx-prefix">Префикс партнёра<input data-tax-field="prefix" class="tx-mono" spellcheck="false" value="${esc(state.prefix)}" placeholder="arbuz"></label></div>${body}
     ${n ? `<div class="tx-footer"><small>${plural(n, ['экран', 'экрана', 'экранов'])}</small><div>${button('Импортировать Excel', 'import', 'subtle')}${button('Проверить события', 'review', 'primary')}</div></div>` : ''}
     ${!n && model.length ? '<div class="tx-footer">' + button('Вернуться к загруженным событиям', 'stage-review', 'primary') + '</div>' : ''}
@@ -1011,7 +1011,7 @@
       }).format(new Date(t));
     const first = model[0];
     return `<section class="panel tx-panel"><div class="tx-toolbar"><div><h3>${done ? 'Таксономия согласована' : 'Согласование в банке'}</h3><p>${notes}</p></div><span class="pill">${done ? 'Согласовано' : 'На проверке'}</span></div>
-    <div class="tx-approval-list">${partners.map((p) => `<div><span class="tx-initials">${p.id === 'bolat' ? 'БА' : 'ЛИ'}</span><span><b>${p.name}</b><small>${p.role}</small></span><span class="tx-status">${state.approvals[p.id] ? 'Согласовано · ' + time(state.approvals[p.id]) : 'Ожидает'}</span></div>`).join('')}</div>
+    <div class="tx-approval-list">${partners.map((p) => `<div><span class="tx-initials">${p.id === 'bolat' ? 'БА' : 'ЛИ'}</span><span><b>${p.name}</b><small>${p.role}</small></span><span class="tx-status" ${state.approvals[p.id] ? 'data-approved' : ''}>${state.approvals[p.id] ? 'Согласовано · ' + time(state.approvals[p.id]) : 'Ожидает'}</span></div>`).join('')}</div>
     <div class="tx-footer"><small>${plural(model.length, ['событие', 'события', 'событий'])} · отправлено ${time(state.submittedAt)}</small><div>${button('Отозвать на доработку', 'recall', 'subtle')}${button('Скачать Excel', 'download', done ? 'primary' : 'subtle')}</div></div></section>
     <details class="tx-example"><summary>Демонстрация роли банка</summary><div><p>В прототипе можно проверить маршрут согласования от лица каждого сотрудника.</p><div class="actions">${partners.map((p) => button((state.approvals[p.id] ? 'Согласовано · ' : 'Согласовать · ') + p.name, 'approve', 'subtle', `data-id="${p.id}" ${state.approvals[p.id] ? 'disabled' : ''}`)).join('')}${!done ? button('Вернуть на доработку', 'bank-return', 'subtle') : ''}${Object.keys(state.approvals).length ? button('Сбросить подписи', 'reset-signatures', 'subtle') : ''}</div></div></details>
     ${
@@ -1051,6 +1051,21 @@
       link.remove();
     }, 1500);
   }
+  function eventsFor(state) {
+    return state.imported || TAX.build(
+      (state.screens || []).map(screen => ({...screen, typeParam:typeParameter(screen)})),
+      {prefix:state.prefix}
+    );
+  }
+  function validationIssues(state) {
+    const events=eventsFor(state), issues=[];
+    if (!TAX.validPrefix(state.prefix)) {
+      issues.push('Префикс должен начинаться с латинской буквы и содержать только строчные буквы, цифры и одиночные подчёркивания.');
+    }
+    if (!events.length) issues.push('Добавьте экран или импортируйте готовый Excel.');
+    if (!state.imported) issues.push(...screenIssues(state.screens || []));
+    return issues.concat(TAX.check(events,state.prefix));
+  }
   function render(ctx) {
     const state = ctx.state;
     state.screens ??= [];
@@ -1065,12 +1080,7 @@
       busy = false,
       pending = null;
     const screen = () => state.screens.find((s) => s.id === state.selected) || state.screens[0];
-    const model = () =>
-      state.imported ||
-      TAX.build(
-        state.screens.map((s) => ({ ...s, typeParam: typeParameter(s) })),
-        { prefix: state.prefix }
-      );
+    const model = () => eventsFor(state);
     const clearSignatures = () => {
       const was = partners.every((p) => state.approvals[p.id]);
       state.approvals = {};
@@ -1078,16 +1088,7 @@
       state.status = 'draft';
       if (was) ctx.complete(false);
     };
-    const currentProblems = () => {
-      const out = [];
-      if (!TAX.validPrefix(state.prefix))
-        out.push(
-          'Префикс должен начинаться с латинской буквы и содержать только строчные буквы, цифры и одиночные подчёркивания.'
-        );
-      if (!model().length) out.push('Добавьте экран или импортируйте готовый Excel.');
-      if (!state.imported) out.push(...screenIssues(state.screens));
-      return out.concat(TAX.check(model(), state.prefix));
-    };
+    const currentProblems = () => validationIssues(state);
     const controls =
       '<input type="file" data-file="screens" multiple accept="image/png,image/jpeg,image/webp" hidden><input type="file" data-file="single" accept="image/png,image/jpeg,image/webp" hidden><input type="file" data-file="excel" accept=".xlsx" hidden>';
     function paint(focus) {
@@ -1602,5 +1603,5 @@
     paint();
   }
   window.AnalyticsModules = window.AnalyticsModules || {};
-  window.AnalyticsModules.taxonomy = { render };
+  window.AnalyticsModules.taxonomy = { render, isReady(state = {}) {return validationIssues(state).length === 0;} };
 })();

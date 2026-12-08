@@ -46,8 +46,10 @@ def main():
     for key, name in [('LATIN', 'latin'), ('CYR', 'cyrillic')]:
         font = base64.b64encode((vendor / f'inter-{name}.woff2').read_bytes()).decode('ascii')
         css = css.replace(f'/*@FONT_{key}@*/', font)
+    hero = base64.b64encode((SRC / 'assets/layers.webp').read_bytes()).decode('ascii')
+    css = css.replace('/*@HERO_IMAGE@*/', hero)
     source = (SRC / 'shell.html').read_text()
-    js = '\n'.join((SRC / (name + '.js')).read_text() for name in [*MODULES, 'workspace'])
+    js = '\n'.join((SRC / (name + '.js')).read_text() for name in [*MODULES, 'onboarding', 'workspace'])
     def escape_script(script):
         return re.sub(r'</script', lambda _: r'<\/script', script, flags=re.I)
     for name, value in {

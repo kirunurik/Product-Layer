@@ -332,9 +332,9 @@
             return (
               '<span class="rp-age-side" title="' +
               esc(role[i] + ', ' + label + ' лет · ' + numbers(n, total)[0] + ' чел.') +
-              '"><i style="width:' +
+              '"><span class="rp-age-track"><i style="width:' +
               (suppressed ? 0 : ((100 * n) / max).toFixed(2)) +
-              '%"></i><b>' +
+              '%"></i></span><b>' +
               (suppressed ? '&lt; 50' : pct(n, total)) +
               '</b></span>'
             );
@@ -561,7 +561,14 @@
             '</button>'
         )
         .join('') +
-      '</nav>';
+      '<label class="rp-select-report"><span>Отчёт</span><select data-rp-select>' +
+      Object.entries(reports)
+        .map(
+          ([id, title]) =>
+            '<option value="' + id + '"' + (selected === id ? ' selected' : '') + '>' + title + '</option>'
+        )
+        .join('') +
+      '</select></label></nav>';
     let rows, data, body, documents;
     if (selected === 'portrait') {
       users ||= createUsers();
@@ -590,7 +597,13 @@
           '<div class="panel rp-small"><h3>Недостаточно данных для этой выборки</h3><p>В группе меньше 50 клиентов. Выберите более широкий возраст, город или период активности.</p><button type="button" class="btn" data-rp-reset>Сбросить фильтры</button></div>';
       } else {
         const stats = [
-          ['Клиенты в выборке', fmt(total), 'из ' + fmt(MATCHED) + ' сопоставленных'],
+          [
+            'Клиенты в выборке',
+            fmt(total),
+            total === MATCHED
+              ? pct(MATCHED, UPLOADED) + ' от ' + fmt(UPLOADED) + ' переданных'
+              : 'из ' + fmt(MATCHED) + ' сопоставленных'
+          ],
           ['Средний возраст', data.age, 'лет'],
           ['Женщины', numbers(data.women, total)[1], 'от выборки'],
           [
@@ -637,13 +650,17 @@
                 '<div><span>' + label + '</span><strong>' + v + '</strong><small>' + desc + '</small></div>'
             )
             .join('') +
-          '</div><p class="rp-match">Сопоставлено ' +
-          fmt(MATCHED) +
-          ' из ' +
-          fmt(UPLOADED) +
-          ' переданных пользователей · ' +
-          pct(MATCHED, UPLOADED) +
-          '</p><nav class="rp-views" aria-label="Разрез портрета">' +
+          '</div>' +
+          (total < MATCHED
+            ? '<p class="rp-match">Сопоставлено ' +
+              fmt(MATCHED) +
+              ' из ' +
+              fmt(UPLOADED) +
+              ' переданных пользователей · ' +
+              pct(MATCHED, UPLOADED) +
+              '</p>'
+            : '') +
+          '<nav class="rp-views" aria-label="Разрез портрета">' +
           Object.entries(views)
             .map(
               ([id, t]) =>
@@ -675,7 +692,16 @@
       render(ctx);
       ctx.root.querySelector(key)?.focus({ preventScroll: true });
     }
+    function openReport(id) {
+      state.report = id;
+      ctx.save();
+      ctx.navigate('reports/' + id);
+    }
     host.onchange = (event) => {
+      if (event.target.matches('[data-rp-select]')) {
+        openReport(event.target.value);
+        return;
+      }
       const key = event.target.dataset.rpFilter;
       if (!key) return;
       state.filters = { ...filters, [key]: event.target.value };
@@ -686,9 +712,7 @@
       if (!target) return;
       const d = target.dataset;
       if (d.rp) {
-        state.report = d.rp;
-        ctx.save();
-        ctx.navigate('reports/' + d.rp);
+        openReport(d.rp);
       } else if (d.rpView) {
         state.tab = d.rpView;
         update('[data-rp-view="' + d.rpView + '"]');

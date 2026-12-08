@@ -842,7 +842,7 @@
 
     function tablePanel() {
       const count = s.tables.reduce((sum, t) => sum + fieldsUsed(t).length, 0);
-      return `<section class="panel tr-section"><div class="tr-heading"><div><h2>Таблицы для передачи</h2><p>${s.tables.length ? escape(tableCount(s.tables.length) + ' · ' + fieldCount(count)) : 'Загрузите структуру в формате SQL или опишите поля вручную.'}</p></div></div>
+      return `<section class="panel tr-section"><div class="tr-heading"><div><h2>Таблицы для передачи</h2><p>${s.tables.length ? escape(tableCount(s.tables.length) + ' · ' + fieldCount(count)) : 'Добавьте структуру базы из файла DDL, SQL-запроса или вручную.'}</p></div></div>
         ${controls()}
         ${ui.undo ? `<div class="tr-undo">Удалено: ${escape(ui.undo.label)} ${b('undo', 'Отменить', 'subtle')}</div>` : ''}
         ${s.tables.length ? `<div class="tr-switch" aria-label="Таблицы в заявке">${s.tables.map((t, i) => b('switch', escape(t.name || 'Таблица ' + (i + 1)), t.id === current().id ? 'tr-selected' : 'subtle', 'data-tid="' + t.id + '" aria-pressed="' + (t.id === current().id) + '"')).join('')}</div>${editor(current())}` : ''}</section>`;
@@ -854,13 +854,20 @@
         sales: 'Продажи и повторные покупки',
         costs: 'Финансовая модель вместе с продажами'
       };
-      return `<section class="panel tr-section"><div class="tr-heading"><div><h2>Готовые схемы</h2><p>Выберите набор полей для своего отчёта. Названия и описания можно изменить.</p></div></div>
-        <div class="tr-starters">${['users', 'sales', 'costs']
-          .map((k) => {
-            const [label, sqlName, , rows] = signatures[k];
-            return `<div class="tr-starter"><div><strong>${label}</strong><small>${descriptions[k]}</small></div><div class="tr-starter-cols"><code>${sqlName}</code><small>${fieldCount(rows.length)}</small></div>${b('template', 'Взять схему', 'subtle', 'data-kind="' + k + '" aria-label="Взять схему: ' + label + '"')}</div>`;
-          })
-          .join('')}</div></section>`;
+      const symbols={
+        users:'<circle cx="9" cy="8" r="3"/><path d="M3 18c0-3 2.4-5 6-5s6 2 6 5m1-13c3 1 3 5 0 6m1 3c2 .5 3 2 3 4"/>',
+        sales:'<path d="M4 8h16l-2 11H6L4 8Zm4 0a4 4 0 0 1 8 0"/>',
+        costs:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16m-5 4h5"/>'
+      };
+      return `<section class="panel tr-section"><div class="tr-heading"><div><h2>Готовые схемы</h2><p>Выберите схему, чтобы добавить таблицу с заполненными полями.</p></div></div>
+        <div class="tr-starters">${['users', 'sales', 'costs'].map(k=>{
+          const [label,sqlName,,rows]=signatures[k];
+          return `<button type="button" class="tr-starter" data-action="template" data-kind="${k}" aria-label="Взять схему: ${escape(label)}">
+          <span class="tr-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">${symbols[k]}</svg></span>
+          <span class="tr-card-name"><strong>${escape(label)}</strong><small>${escape(descriptions[k])}</small></span>
+          <span class="tr-starter-cols"><code>${escape(sqlName)}</code><small>${fieldCount(rows.length)}</small></span><span class="tr-card-arrow" aria-hidden="true">+</span>
+          </button>`;
+        }).join('')}</div></section>`;
     }
 
     function details() {
@@ -873,7 +880,7 @@
         ${ui.purpose ? '<label class="field tr-contact"><span>Для чего нужны данные</span><textarea data-purpose rows="3" required>' + escape(s.just) + '</textarea></label>' : ''}
         <button class="tr-disclose" data-action="preview" aria-expanded="${ui.preview}"><span><strong>Предпросмотр документа</strong><small>Приложение 4 · DOCX</small></span>${chevron}</button>
         ${ui.preview ? '<div data-preview>' + preview(data()) + '</div>' : ''}
-        <div class="tr-footer">${b('generate', ui.busy ? 'Формируем…' : 'Сформировать DOCX', 'primary', ui.busy ? 'disabled' : '')}<span class="muted">Файл для передачи команде DWH FHO</span></div>
+        <div class="tr-footer">${b('generate', ui.busy ? 'Формируем…' : 'Сформировать DOCX', 'primary', ui.busy ? 'disabled' : '')}</div>
       </section>`;
     }
 

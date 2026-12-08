@@ -4,8 +4,8 @@
   const STORAGE = 'freedom.product-layer.analytics.workspace.1';
   const pages = {
     overview: {
-      title: 'Обзор аналитики',
-      nav: 'Обзор',
+      title: 'Подключение аналитики',
+      nav: 'Подключение',
       icon: 'overview',
       intro: 'Подключения и отчёты мини-приложения Arbuz.'
     },
@@ -43,7 +43,10 @@
     check: '<path d="m5 12 4 4L19 6"/>',
     arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
     chevron: '<path d="m9 5 7 7-7 7"/>',
-    menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    connections:
+      '<rect x="3" y="4" width="7" height="6" rx="2"/><rect x="14" y="14" width="7" height="6" rx="2"/><path d="M10 7h3a4 4 0 014 4v3M7 10v6h4"/>',
+    ...window.AnalyticsModules.access.serviceMarks,
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     direction: '<circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6Z"/>',
     lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
@@ -51,29 +54,6 @@
   const icon = (name) =>
     '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + (icons[name] || '') + '</svg>';
   const nodes = ['access', 'transfer', 'taxonomy'];
-  const tasks = {
-    access: {
-      name: 'Доступы команды',
-      description: 'Туннель, Amplitude, AppsFlyer и Freedom Profile',
-      next: 'Запросите доступы',
-      hint: 'Выберите сервисы для команды. Всех сотрудников можно включить в одну заявку.',
-      cta: 'Выбрать сервисы'
-    },
-    transfer: {
-      name: 'Передача данных в DWH',
-      description: 'Таблицы, поля и заявка на перенос в хранилище',
-      next: 'Подготовьте таблицы',
-      hint: 'Загрузите SQL-схему или опишите поля вручную. Эти данные откроют новые отчёты.',
-      cta: 'Описать таблицы'
-    },
-    taxonomy: {
-      name: 'События Amplitude',
-      description: 'Экраны, свойства событий и согласование разметки',
-      next: 'Разметьте события',
-      hint: 'Добавьте экраны мини-приложения и укажите, какие действия клиентов нужно измерять.',
-      cta: 'Открыть разметку'
-    }
-  };
   const cleanState = () => ({
     modules: { access: {}, transfer: {}, taxonomy: {}, reports: {} },
     progress: {},
@@ -186,6 +166,7 @@
   function save(page) {
     if (nodes.includes(page)) state.touched[page] = true;
     saveDraft(page);
+    scheduleChrome();
   }
   function requestTables(report) {
     // Keep another tab's DWH draft when the report suggests an additional schema.
@@ -194,169 +175,164 @@
     saveDraft('transfer');
     navigate('transfer');
   }
-  function info(id) {
-    const s = state.modules[id];
-    if (id === 'transfer' && s.history?.length) return ['approved', 'Заявка готова'];
-    if (state.progress[id] || s.status === 'approved') return ['approved', 'Согласовано'];
-    if (s.status === 'review' || (id === 'taxonomy' && s.stage === 'approval')) return ['review', 'У банка'];
-    if (s.returnReason && s.status === 'draft') return ['changes', 'Нужны правки'];
-    if (state.touched[id]) return ['draft', 'Черновик'];
-    return ['new', 'Не начато'];
-  }
-  function ring() {
-    const count = 64,
-      share = 36940 / 48200,
-      r = 81;
-    let marks = '';
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      const inner = i % 4 === 0 ? 72 : 74;
-      const x1 = 96 + Math.sin(a) * inner,
-        y1 = 96 - Math.cos(a) * inner;
-      const x2 = 96 + Math.sin(a) * (r + 8),
-        y2 = 96 - Math.cos(a) * (r + 8);
-      marks +=
-        '<line x1="' +
-        x1.toFixed(2) +
-        '" y1="' +
-        y1.toFixed(2) +
-        '" x2="' +
-        x2.toFixed(2) +
-        '" y2="' +
-        y2.toFixed(2) +
-        '" stroke="' +
-        (i / count < share ? '#cfed90' : '#5d7e65') +
-        '" stroke-width="3.4" stroke-linecap="round"/>';
-    }
-    return (
-      '<div class="match-chart" role="img" aria-label="Сопоставлено 76,6 процента пользователей"><svg viewBox="0 0 192 192" aria-hidden="true"><circle cx="96" cy="96" r="63" fill="none" stroke="#a2c68a" opacity=".19"/>' +
-      marks +
-      '</svg><div class="match-center" aria-hidden="true"><b>76,6%</b><small>сопоставлено</small></div></div>'
+  const esc = (value) =>
+    String(value).replace(
+      /[&<>"']/g,
+      (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]
     );
-  }
-  function landing() {
-    const pending = nodes.filter((id) => !['approved', 'review'].includes(info(id)[0]));
-    const next =
-      pending.find((id) => info(id)[0] === 'changes') ||
-      pending.find((id) => info(id)[0] === 'draft') ||
-      pending[0] ||
-      nodes.find((id) => info(id)[0] === 'review');
-    let target = 'reports/portrait',
-      title = 'Откройте отчёт',
-      body = 'Проверьте портрет аудитории и сравните клиентские сегменты.',
-      action = 'Перейти к портрету';
-    if (next) {
-      const t = tasks[next];
-      const status = info(next)[0];
-      target = next;
-      if (status === 'review') {
-        title = 'Проверьте согласование';
-        body = 'Заявка у банка. В карточке видны решения каждого согласующего.';
-        action = 'Посмотреть статус';
-      } else if (status === 'changes') {
-        title = 'Исправьте замечание';
-        body = t.name + '. Комментарий согласующего сохранён в заявке.';
-        action = 'Открыть замечание';
-      } else if (status === 'draft') {
-        title = 'Продолжите с черновика';
-        body = t.name + '. Введённые данные сохранены в этом браузере.';
-        action = 'Продолжить работу';
-      } else {
-        title = t.next;
-        body = t.hint;
-        action = t.cta;
-      }
+  const readProgress = () => window.AnalyticsOnboarding.read(state);
+  let pendingChrome = 0;
+  const markup = new WeakMap();
+  function updateHTML(el, html) {
+    if (markup.get(el) !== html) {
+      el.innerHTML = html;
+      markup.set(el, html);
     }
-    const done = nodes.filter((id) => info(id)[0] === 'approved').length;
-    return (
-      '<div class="overview-top"><article class="report-feature"><span class="feature-mesh" aria-hidden="true"></span><div class="feature-details"><div class="report-kicker"><i class="demo-dot"></i>Демоотчёт · 5 декабря 2026</div><h2>Портрет клиента</h2><p><strong>36 940</strong> из <strong>48 200</strong> пользователей Arbuz найдены среди клиентов SuperApp.</p><a class="feature-link" href="#reports/portrait">Открыть отчёт ' +
-      icon('arrow') +
-      '</a></div>' +
-      ring() +
-      '</article><article class="panel next-card"><div class="task-kicker">' +
-      icon('direction') +
-      'Следующий шаг</div><div><h2>' +
-      title +
-      '</h2><p>' +
-      body +
-      '</p></div><a class="next-link" href="#' +
-      target +
-      '">' +
-      action +
-      ' ' +
-      icon('arrow') +
-      '</a></article></div>' +
-      '<section class="journey-section" aria-labelledby="journey-title"><div class="journey-head"><h2 id="journey-title">Подключение аналитики</h2><span class="journey-progress"><span class="mini-progress" aria-hidden="true">' +
-      nodes.map((id) => '<i class="' + (info(id)[0] === 'approved' ? 'done' : '') + '"></i>').join('') +
-      '</span>Готово ' +
-      done +
-      ' из 3</span></div><div class="task-list">' +
-      nodes
-        .map((id, i) => {
-          const [type, status] = info(id);
+  }
+  function scheduleChrome() {
+    if (!pendingChrome)
+      pendingChrome = requestAnimationFrame(() => {
+        pendingChrome = 0;
+        drawChrome();
+      });
+  }
+  function drawChrome() {
+    const model = readProgress();
+    const step = model.steps.find((item) => item.id === current);
+    const inSetup = !!step;
+    $('#setup-mode').toggleAttribute('data-active', inSetup);
+    $('#reports-mode').toggleAttribute('data-active', !inSetup);
+    $('#setup-mode').setAttribute('aria-current', inSetup ? 'page' : 'false');
+    $('#reports-mode').setAttribute('aria-current', inSetup ? 'false' : 'page');
+    $('#setup-hero').hidden = $('#work-side').hidden = $('#stepper').hidden = !inSetup;
+    $('#work-grid').classList.toggle('report-layout', !inSetup);
+    $('#mini-progress span').textContent = model.done + '/' + model.total;
+    $('#mini-progress').style.setProperty('--sweep', model.percent + '%');
+    $('#mini-progress').setAttribute(
+      'aria-label',
+      'Прогресс подключения: ' + model.done + ' из ' + model.total + ' действий'
+    );
+    const finished = model.done === model.total;
+    if (inSetup)
+      $('#hero-instruction').textContent = finished
+        ? 'Все действия в кабинете выполнены. Подготовленные документы доступны в своих разделах.'
+        : step.hint;
+    const nextStep = model.steps.find((item) => item.id === model.next);
+    const resume = $('#hero-next');
+    const canContinue =
+      inSetup && (step.status === 'review' || step.status === 'done') && model.next !== current;
+    resume.hidden = !canContinue;
+    if (canContinue) {
+      resume.href = '#' + model.next;
+      resume.innerHTML = (nextStep ? esc(nextStep.cta) : 'К отчётам') + icon('arrow');
+    }
+    $('#progress-percent').textContent = model.percent + '%';
+    const track = $('#progress-track');
+    track.setAttribute('aria-valuenow', model.done);
+    track.setAttribute(
+      'aria-valuetext',
+      model.percent + ' процентов, выполнено ' + model.done + ' из ' + model.total
+    );
+    track.firstElementChild.style.width = model.percent + '%';
+    $('#progress-count').textContent = 'Выполнено ' + model.done + ' из ' + model.total + ' действий';
+    updateHTML(
+      $('#stepper'),
+      model.steps
+        .map((item, i) => {
+          const active = item.id === current;
+          const number = item.status === 'done' ? icon('check') : '0' + (i + 1);
+          const title = {
+            access: 'Доступы команды',
+            transfer: 'Данные в DWH',
+            taxonomy: 'События Amplitude'
+          }[item.id];
           return (
-            '<a class="task-row" href="#' +
-            id +
-            '"><span class="row-no" aria-hidden="true">0' +
-            (i + 1) +
-            '</span><span class="task-icon ' +
-            id +
-            '">' +
-            icon(pages[id].icon) +
-            '</span><span><strong>' +
-            tasks[id].name +
-            '</strong><small>' +
-            tasks[id].description +
-            '</small></span><span class="state-pill ' +
-            type +
-            '"><i></i>' +
-            status +
-            '</span>' +
-            icon('chevron') +
-            '</a>'
+            '<a class="journey-step" data-status="' +
+            item.status +
+            '" href="#' +
+            item.id +
+            '"' +
+            (active ? ' aria-current="step"' : '') +
+            '><span class="step-n">' +
+            number +
+            '</span><span class="step-copy"><strong>' +
+            title +
+            '</strong><small><i></i>' +
+            esc(item.label) +
+            (item.done && item.done < item.total ? ' · ' + item.done + '/' + item.total : '') +
+            '</small></span></a>'
           );
         })
-        .join('') +
-      '</div></section>'
+        .join('')
     );
-  }
-  function setMenu(open) {
-    const rail = $('#rail'),
-      button = $('#mobile-menu');
-    rail.classList.toggle('open', open);
-    $('#close-nav').hidden = !open;
-    button.setAttribute('aria-expanded', String(open));
-    rail.inert = matchMedia('(max-width:760px)').matches && !open;
-    if (open) rail.querySelector('[aria-current=page]')?.focus();
-    $('#main').inert = open;
-    $('.toolbar').inert = open;
-  }
-  function drawNavigation() {
-    const group = (label, ids) =>
-      '<div class="nav-group"><div class="nav-label">' +
-      label +
-      '</div>' +
-      ids
+    updateHTML(
+      $('#services'),
+      '<ul class="service-list">' +
+        model.services
+          .map(
+            (service) =>
+              '<li><span class="service-sign ' +
+              service.id +
+              '">' +
+              icon(service.id) +
+              '</span><span class="service-name">' +
+              esc(service.name) +
+              '</span><span class="service-state" data-status="' +
+              service.status +
+              '"><i></i>' +
+              esc(service.label) +
+              '</span></li>'
+          )
+          .join('') +
+        '</ul>'
+    );
+    const agreed = model.services.filter((item) => item.status === 'done').length;
+    $('#service-panel summary').setAttribute(
+      'aria-label',
+      'Статус сервисов. Согласовано ' + agreed + ' из ' + model.services.length
+    );
+    $('#service-mobile-count').textContent = agreed + ' из ' + model.services.length;
+    $('#progress-summary').textContent = 'Выполнено ' + model.done + ' из ' + model.total + ' действий';
+    updateHTML(
+      $('#progress-list'),
+      model.steps
         .map(
-          (id) =>
-            '<a class="nav-link" ' +
-            (id === current ? 'aria-current="page"' : '') +
-            ' href="#' +
-            id +
+          (item) =>
+            '<section class="detail-step"><a href="#' +
+            item.id +
             '">' +
-            icon(pages[id].icon) +
-            pages[id].nav +
-            '</a>'
+            esc(item.title) +
+            icon('arrow') +
+            '</a><ul>' +
+            item.milestones
+              .map(
+                (m) =>
+                  '<li class="' +
+                  (m.done ? 'is-done' : '') +
+                  '"><span class="milestone-dot">' +
+                  (m.done ? icon('check') : '') +
+                  '</span><span>' +
+                  esc(m.label) +
+                  '</span><span class="sr-only">' +
+                  (m.done ? ' — выполнено' : ' — ещё не выполнено') +
+                  '</span></li>'
+              )
+              .join('') +
+            '</ul></section>'
         )
-        .join('') +
-      '</div>';
-    $('#navigation').innerHTML =
-      group('Рабочее пространство', ['overview', 'reports']) + group('Подключение', nodes);
+        .join('')
+    );
   }
   function route() {
     const [page, detail] = location.hash.slice(1).split('/');
-    const next = Object.hasOwn(pages, page) ? page : 'overview';
-    const previously = current;
+    const previous = current;
+    const recommendation = readProgress().next;
+    const next =
+      page === 'reports' || nodes.includes(page)
+        ? page
+        : nodes.includes(recommendation)
+          ? recommendation
+          : 'access';
     current = next;
     if (next === 'reports') {
       const options = ['portrait', 'sales', 'finance'];
@@ -371,40 +347,41 @@
       }
       if (detail !== selected) history.replaceState(null, '', '#reports/' + selected);
     }
-    drawNavigation();
-    setMenu(false);
-    document.title = pages[next].title + ' · Product Layer';
-    $('#bread-current').innerHTML =
-      next === 'overview' ? '' : '<span class="bread-divider">/</span>' + pages[next].nav;
-    $('.page-head').hidden = next === 'reports';
-    $('#page-title').textContent = pages[next].title;
-    $('#page-intro').textContent = pages[next].intro;
+    document.title =
+      (next === 'reports' ? 'Отчёты' : pages[next].title + ' · Подключение') + ' · Product Layer';
+    const fromStepper = $('#stepper').contains(document.activeElement);
+    const stepperTop = $('#stepper').getBoundingClientRect().top;
     const root = $('#module-root');
     root.replaceChildren();
-    if (next === 'overview') root.innerHTML = landing();
-    else
-      window.AnalyticsModules[next].render({
-        root,
-        state: state.modules[next],
-        appState: state,
-        save: () => save(next),
-        notify,
-        navigate,
-        requestTables,
-        complete: (value) => {
-          state.progress[next] = !!value;
-          save(next);
-        }
-      });
-    window.scrollTo(0, 0);
-    if (previously) $('#main').focus({ preventScroll: true });
+    window.AnalyticsModules[next].render({
+      root,
+      state: state.modules[next],
+      appState: state,
+      save: () => save(next),
+      notify,
+      navigate,
+      requestTables,
+      complete: (value) => {
+        state.progress[next] = !!value;
+        save(next);
+      }
+    });
+    drawChrome();
+    if (previous) {
+      const sameWindow = previous !== 'reports' && next !== 'reports';
+      const focus =
+        sameWindow && fromStepper ? $('#stepper [aria-current="step"]') : sameWindow ? root : $('#main');
+      focus?.focus({ preventScroll: true });
+      if (!sameWindow || page === 'overview') window.scrollTo(0, 0);
+      else if (!fromStepper || stepperTop < 0) $('#stepper').scrollIntoView({ block: 'start' });
+    }
   }
   function navigate(target) {
     if (location.hash === '#' + target) route();
     else location.hash = target;
   }
   const searchEntries = [
-    ['overview', 'Обзор аналитики', 'Подключения и следующий шаг'],
+    ['overview', 'Подключение аналитики', 'Прогресс настройки и статусы сервисов'],
     ['access', 'Доступы команды', 'Туннель VPN, сотрудники, Amplitude, AppsFlyer, Freedom Profile'],
     ['transfer', 'Передача данных в DWH', 'Таблицы, поля, SQL, DDL и документы для FHO'],
     ['taxonomy', 'События Amplitude', 'Экраны из Figma, таксономия, свойства и разметка в Excel'],
@@ -437,7 +414,6 @@
       : '<p class="finder-empty">Ничего не найдено. Попробуйте название платформы или отчёта.</p>';
   }
   function showFinder() {
-    setMenu(false);
     const modal = $('#finder');
     if (modal.open) return;
     $('#finder-query').value = '';
@@ -453,21 +429,23 @@
     });
     document.querySelectorAll('[data-icon]').forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
     if (/Mac|iPad|iPhone/.test(navigator.platform)) $('#search-shortcut').textContent = '⌘ K';
-    $('#mobile-menu').onclick = () => setMenu(!$('#rail').classList.contains('open'));
-    $('#close-nav').onclick = () => {
-      setMenu(false);
-      $('#mobile-menu').focus();
-    };
-    $('#rail').addEventListener('click', (e) => {
-      if (e.target.closest('a')) setMenu(false);
-    });
-    matchMedia('(max-width:760px)').addEventListener('change', () => setMenu(false));
+    const hero = $('#setup-hero');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        $('#mini-progress').hidden = entry.isIntersecting;
+      },
+      { rootMargin: '-68px 0px 0px 0px' }
+    );
+    observer.observe(hero);
+    $('#mini-progress').onclick = () => $('#progress-dialog').showModal();
+    $('#progress-details').onclick = () => $('#progress-dialog').showModal();
     $('#search-button').onclick = showFinder;
-    $('#finder-close').onclick = () => $('#finder').close();
-    $('#finder-query').oninput = (e) => search(e.target.value);
-    $('#finder').addEventListener('click', (e) => {
-      if (e.target.closest('a') || e.target === $('#finder')) $('#finder').close();
+    document.querySelectorAll('.workspace-dialog').forEach((dialog) => {
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog || e.target.closest('[data-dismiss],a[href]')) dialog.close();
+      });
     });
+    $('#finder-query').oninput = (e) => search(e.target.value);
     $('#finder').addEventListener('keydown', (e) => {
       const matches = [...$('#finder-results').querySelectorAll('a')];
       const index = matches.indexOf(document.activeElement);
@@ -482,7 +460,6 @@
     });
     document.addEventListener('keydown', (e) => {
       if (
-        !$('#rail').classList.contains('open') &&
         (e.ctrlKey || e.metaKey) &&
         e.key.toLowerCase() === 'k' &&
         !document.querySelector('dialog[open]:not(#finder)')
@@ -490,17 +467,13 @@
         e.preventDefault();
         showFinder();
       }
-      if (e.key === 'Escape' && $('#rail').classList.contains('open')) {
-        setMenu(false);
-        $('#mobile-menu').focus();
-      }
     });
     window.addEventListener('hashchange', route);
     window.addEventListener('storage', (event) => {
       const id = drafts.find((key) => event.key === localKey(key));
       if (id && id !== current && event.newValue) {
         applyDraft(id, readLocal(event.key));
-        if (current === 'overview') $('#module-root').innerHTML = landing();
+        scheduleChrome();
       }
     });
   }

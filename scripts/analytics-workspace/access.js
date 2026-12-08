@@ -58,7 +58,6 @@
   const systems = (s) => services(s).filter((platform) => platform.url);
   const needsTunnel = (s) => s.platforms.includes('tunnel');
   const recipients = (s) => (s.includeApplicant ? [s.applicant, ...s.employees] : s.employees);
-  const statusText = { draft: 'Черновик', review: 'На согласовании', approved: 'Согласовано' };
 
   function initialize(s) {
     s.status ??= 'draft';
@@ -69,6 +68,117 @@
     s.purpose ??= defaultPurpose;
     s.network ??= { vpn: '', peer: '', nets: '', destinations: '' };
     s.approvals ??= {};
+    s.grantedPlatforms ??= [];
+    s.approvedRequests ??= [];
+  }
+
+  const granted = (s) => new Set([...s.grantedPlatforms, ...(s.status === 'approved' ? s.platforms : [])]);
+  const serviceNames = (s) =>
+    services(s)
+      .map((p) => p.title)
+      .join(', ');
+  const serviceMarks = {
+    tunnel: '<path d="M12 3 4 6v5c0 5 3.3 8 8 10 4.7-2 8-5 8-10V6z"/><path d="m8.5 12 2.4 2.5 4.6-5"/>',
+    amplitude: '<path d="M2 15h3.5C7 15 8 4 10 4c2.6 0 2.6 15.5 5.5 15.5 1.5 0 2-4.5 3.5-4.5H22"/>',
+    appsflyer: '<path d="M3 8.5 21 3l-6.2 18-4.4-7.9L3 8.5ZM10.4 13.1 21 3"/>',
+    profile: '<circle cx="12" cy="8" r="3.3"/><path d="M5.5 19c0-3.4 2.6-5.5 6.5-5.5s6.5 2.1 6.5 5.5"/>'
+  };
+
+  function serviceIcon(p) {
+    return (
+      '<span class="ac-service-icon service-sign ' +
+      p.id +
+      '" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' +
+      serviceMarks[p.id] +
+      '</svg></span>'
+    );
+  }
+
+  function archiveApproved(s) {
+    if (s.status !== 'approved') return;
+    s.grantedPlatforms = Array.from(granted(s));
+    const snapshot = {};
+    for (const prop of [
+      'platforms',
+      'applicant',
+      'employees',
+      'includeApplicant',
+      'purpose',
+      'network',
+      'sentAt',
+      'approvals'
+    ]) {
+      snapshot[prop] = s[prop];
+    }
+    s.approvedRequests.push(JSON.parse(JSON.stringify(snapshot)));
+  }
+
+  function archiveList(s) {
+    if (!s.approvedRequests.length) return '';
+    const rows = s.approvedRequests
+      .map((item, index) => {
+        const docs =
+          (systems(item).length
+            ? '<button class="btn subtle" type="button" data-archive="' +
+              index +
+              '" data-file="letter">Заявка · DOCX</button>'
+            : '') +
+          (needsTunnel(item)
+            ? '<button class="btn subtle" type="button" data-archive="' +
+              index +
+              '" data-file="vpn">Анкета VPN · XLSX</button>'
+            : '');
+        return (
+          '<div class="ac-archive-row"><div><b>' +
+          escape(serviceNames(item)) +
+          '</b><small>' +
+          today(item.sentAt) +
+          '</small></div><div class="actions">' +
+          docs +
+          '</div></div>'
+        );
+      })
+      .reverse()
+      .join('');
+    return (
+      '<details class="panel ac-panel ac-disclosure"><summary>Ранее согласованные заявки <span class="ac-count">' +
+      s.approvedRequests.length +
+      '</span></summary>' +
+      rows +
+      '</details>'
+    );
+  }
+
+  function resourceList(s) {
+    const active = platforms.filter((p) => granted(s).has(p.id));
+    if (!active.length) return '';
+    const collapsed = s.status !== 'approved';
+    const start = collapsed
+      ? '<details class="panel ac-panel ac-resources ac-disclosure"><summary>Открыть согласованные сервисы</summary>'
+      : '<section class="panel ac-panel ac-resources"><h3>Согласованные сервисы</h3>';
+    return (
+      start +
+      '<div class="ac-links">' +
+      active
+        .map((p) => {
+          const inner =
+            serviceIcon(p) +
+            '<span class="ac-resource-copy"><b>' +
+            p.title +
+            '</b><small>' +
+            (p.url ? 'Доступ выдан' : 'Анкета согласована. Настройку завершают сетевые инженеры.') +
+            '</small></span>';
+          return p.url
+            ? '<a href="' +
+                p.url +
+                '" target="_blank" rel="noopener noreferrer">' +
+                inner +
+                '<span class="ac-external">Открыть ↗</span></a>'
+            : '<div class="ac-tunnel-active">' + inner + '</div>';
+        })
+        .join('') +
+      (collapsed ? '</div></details>' : '</div></section>')
+    );
   }
 
   function field(scope, key, value, options = {}) {
@@ -221,19 +331,39 @@
 
   function draft(s) {
     const isStaff = systems(s).length > 0;
+    const active = granted(s);
     const options = platforms
-      .map(
-        (p) =>
-          '<label class="ac-option"><input type="checkbox" data-platform="' +
-          p.id +
-          '" ' +
-          (s.platforms.includes(p.id) ? 'checked' : '') +
-          '><span><b>' +
+      .map((p) => {
+        const selected = s.platforms.includes(p.id);
+        const alreadyGranted = active.has(p.id);
+        const disabled = alreadyGranted && s.requestMode === 'additional';
+        const state = alreadyGranted
+          ? p.id === 'tunnel'
+            ? 'Анкета согласована'
+            : 'Доступ выдан'
+          : selected
+            ? 'В заявке'
+            : '';
+        return (
+          '<label class="ac-option' +
+          (disabled ? ' ac-locked' : '') +
+          '">' +
+          serviceIcon(p) +
+          '<span class="ac-option-copy"><b>' +
           p.title +
           '</b><small>' +
           p.detail +
-          '</small></span></label>'
-      )
+          '</small>' +
+          (state ? '<span class="ac-platform-state">' + state + '</span>' : '') +
+          '</span>' +
+          '<input type="checkbox" data-platform="' +
+          p.id +
+          '" ' +
+          (selected ? 'checked ' : '') +
+          (disabled ? 'disabled ' : '') +
+          '></label>'
+        );
+      })
       .join('');
     const returned = s.returnReason
       ? '<aside class="ac-return-note" role="note"><b>Нужны правки</b><p>' +
@@ -243,13 +373,21 @@
     let html =
       '<form class="ac-flow" novalidate>' +
       returned +
-      '<section class="panel ac-panel"><h3>Что нужно подключить?</h3><p class="muted ac-description">Выберите сервисы для команды. Все доступы можно запросить одной заявкой.</p>' +
+      '<section class="panel ac-panel ac-picker"><h3>' +
+      (s.requestMode === 'additional' ? 'Какие сервисы добавить?' : 'Какие сервисы нужны команде?') +
+      '</h3>' +
+      '<p class="muted ac-description">' +
+      (s.requestMode === 'additional'
+        ? 'Контакты команды перенесены из предыдущей заявки.'
+        : 'Одной заявкой можно запросить несколько сервисов для всей команды.') +
+      '</p>' +
       '<div class="ac-options">' +
       options +
       '</div></section>';
-    if (!s.platforms.length) return html + '</form>';
+    if (!s.platforms.length)
+      return html + (s.grantedPlatforms.length ? resourceList(s) + archiveList(s) : '') + '</form>';
     html +=
-      '<section class="panel ac-panel"><h3>Кто подаёт заявку</h3>' +
+      '<section class="panel ac-panel ac-person-sheet"><h3>Заявитель</h3>' +
       '<div class="fields ac-fields">' +
       baseDetails(s, isStaff) +
       '</div></section>';
@@ -269,9 +407,14 @@
       '<details class="panel ac-panel ac-disclosure"><summary>Предпросмотр заявки</summary><div data-preview>' +
       preview(s) +
       '</div></details>' +
-      '<div class="ac-send ac-submit"><p class="muted" data-submit-note role="status">Заявку согласуют Болат А.А. и Лян И.Э.</p><button class="btn primary" type="submit">' +
+      '<div class="ac-send ac-submit"><p class="muted" data-submit-note role="status"><b>' +
+      escape(serviceNames(s)) +
+      '</b><small>Заявку получит команда продуктовой аналитики банка.</small></p><button class="btn primary" type="submit">' +
       (s.returnReason ? 'Отправить повторно' : 'Отправить на согласование') +
-      '</button></div></form>';
+      '</button></div>' +
+      resourceList(s) +
+      archiveList(s) +
+      '</form>';
     return html;
   }
 
@@ -280,7 +423,9 @@
     const reviewersHtml = reviewers
       .map(
         (r) =>
-          '<li><div><b>' +
+          '<li class="' +
+          (s.approvals[r.id] ? 'ac-voted' : '') +
+          '"><span class="ac-vote-dot" aria-hidden="true"></span><div><b>' +
           r.name +
           '</b><small>' +
           r.role +
@@ -312,23 +457,38 @@
       (needsTunnel(s)
         ? '<button type="button" class="btn subtle" data-file="vpn">Скачать анкету туннеля · XLSX</button>'
         : '');
+    const waiting = reviewers.filter((r) => !s.approvals[r.id]);
+    const summary = approved ? 'Банк согласовал заявку' : 'Заявка у банка';
+    const status = approved ? 'Согласовано' : 'На согласовании';
+    const nextDetail = approved
+      ? systems(s).length
+        ? 'Команда может войти в согласованные сервисы.'
+        : 'Передайте заполненную анкету сетевому инженеру.'
+      : 'Следующее действие за ' +
+        (waiting.length > 1 ? 'согласующими банка.' : waiting[0]?.name + '.') +
+        ' Решения появятся здесь.';
+    const remaining = platforms.filter((p) => !granted(s).has(p.id));
     let html =
-      '<div class="ac-flow"><section class="panel ac-panel"><div class="ac-row"><h3>' +
-      (approved ? 'Доступы согласованы' : 'Заявка на доступы') +
+      '<div class="ac-flow"><section class="panel ac-panel ac-review-card"><div class="ac-row"><h3>' +
+      summary +
       '</h3>' +
-      '<span class="pill">' +
-      statusText[s.status] +
-      '</span></div><p class="muted ac-description">' +
-      services(s)
-        .map((p) => p.title)
-        .join(', ') +
-      ' · ' +
-      today(s.sentAt) +
+      '<span class="ac-status' +
+      (approved ? ' ac-ok' : '') +
+      '">' +
+      status +
+      '</span></div>' +
+      '<p class="muted ac-description">' +
+      nextDetail +
       '</p>' +
+      '<dl class="ac-requests-meta"><div><dt>Сервисы в заявке</dt><dd>' +
+      serviceNames(s) +
+      '</dd></div><div><dt>Отправлена</dt><dd>' +
+      today(s.sentAt) +
+      '</dd></div></dl>' +
       '<ul class="ac-reviewers">' +
       reviewersHtml +
       '</ul>' +
-      '<details class="ac-demo"><summary>Действия согласующих в деморежиме</summary><p class="muted">В рабочем процессе решения принимают сотрудники банка. Здесь можно проверить результат каждого согласования.</p><div class="actions">' +
+      '<details class="ac-demo"><summary>Действия согласующих в деморежиме</summary><div class="actions">' +
       actions +
       (Object.keys(s.approvals).length
         ? '<button type="button" class="btn subtle" data-reset-review>Сбросить решения</button>'
@@ -336,33 +496,33 @@
       '</div>' +
       returnForm +
       '</details></section>';
-    if (approved && systems(s).length)
-      html +=
-        '<section class="panel ac-panel"><h3>Вход в сервисы</h3><div class="ac-links">' +
-        systems(s)
-          .map(
-            (p) =>
-              '<a href="' +
-              p.url +
-              '" target="_blank" rel="noopener noreferrer"><span>' +
-              p.title +
-              '</span><span aria-hidden="true">↗</span></a>'
-          )
-          .join('') +
-        '</div></section>';
+    html += resourceList(s);
     html +=
-      '<section class="panel ac-panel"><h3>Документы</h3>' +
+      '<section class="panel ac-panel"><h3>Документы заявки</h3>' +
       (needsTunnel(s)
-        ? '<p class="muted ac-description">Передайте анкету туннеля сетевому инженеру своей компании для настройки подключения с банком.</p>'
+        ? '<p class="muted ac-description">Передайте заполненную анкету сетевому инженеру вашей компании для настройки VPN с банком.</p>'
         : '') +
       '<div class="actions">' +
       docs +
       '</div></section><details class="panel ac-panel ac-disclosure"><summary>Состав заявки</summary>' +
       preview(s) +
-      '</details>' +
-      '<div class="ac-send"><button type="button" class="btn subtle" data-edit>Изменить заявку</button>' +
+      '</details>';
+    html += archiveList(s);
+    const active = granted(s);
+    const next = active.has('tunnel') ? 'transfer' : active.has('amplitude') ? 'taxonomy' : 'tunnel';
+    const title = {
+      transfer: 'Перейти к передаче данных →',
+      taxonomy: 'Перейти к разметке событий →',
+      tunnel: 'Запросить VPN-туннель'
+    }[next];
+    html +=
+      '<div class="ac-send"><div class="actions">' +
+      (approved && remaining.length
+        ? '<button type="button" class="btn subtle" data-add-services>Запросить ещё сервисы</button>'
+        : '') +
+      '<button type="button" class="btn subtle" data-edit>Изменить заявку</button></div>' +
       (approved
-        ? '<button type="button" class="btn primary" data-next>Перейти к передаче данных →</button>'
+        ? '<button type="button" class="btn primary" data-next="' + next + '">' + title + '</button>'
         : '') +
       '</div></div>';
     return html;
@@ -737,20 +897,31 @@
           draw();
           root.querySelector('.ac-demo').open = true;
           ctx.notify('Решения сброшены.');
-        } else if (button.hasAttribute('data-edit')) {
+        } else if (
+          button.hasAttribute('data-edit') ||
+          button.hasAttribute('data-add-services') ||
+          button.dataset.next === 'tunnel'
+        ) {
+          const extra = button.hasAttribute('data-add-services') || button.dataset.next === 'tunnel';
+          archiveApproved(s);
+          if (extra) s.platforms = button.dataset.next === 'tunnel' ? ['tunnel'] : [];
+          if (extra || s.grantedPlatforms.length) s.requestMode = extra ? 'additional' : 'amend';
           s.approvals = {};
           s.status = 'draft';
           delete s.sentAt;
           ctx.save();
           ctx.complete(false);
           draw();
-          root.querySelector('[data-platform]').focus();
+          root.querySelector('[data-platform]:not(:disabled)')?.focus();
         } else if (button.hasAttribute('data-next')) {
-          ctx.navigate('transfer');
+          ctx.navigate(button.dataset.next);
         } else if (button.hasAttribute('data-file')) {
           button.disabled = true;
           try {
-            await download(s, button.dataset.file);
+            const entry = button.hasAttribute('data-archive')
+              ? s.approvedRequests[Number(button.dataset.archive)]
+              : s;
+            if (entry) await download(entry, button.dataset.file);
           } catch (error) {
             console.error('access export', error);
             ctx.notify('Не удалось собрать документ. Повторите загрузку.');
@@ -785,5 +956,5 @@
     draw();
   }
   window.AnalyticsModules ||= {};
-  window.AnalyticsModules.access = { render };
+  window.AnalyticsModules.access = { render, serviceMarks };
 })();

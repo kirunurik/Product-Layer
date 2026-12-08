@@ -3,37 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#183c32">
-<meta name="description" content="Кабинет аналитики партнёра Freedom Product Layer.">
-<title>Обзор аналитики · Product Layer</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c5542'/%3E%3Cpath d='m5 11 11-6 11 6-11 6zM5 17l11 6 11-6M5 23l11 6 11-6' stroke='%23c7f574' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f8f8fc">
+<meta name="description" content="Подключение аналитики и отчёты партнёра Freedom Product Layer.">
+<title>Подключение аналитики · Product Layer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236347d9'/%3E%3Cpath d='m4 11 12-6 12 6-12 6zM4 17l12 6 12-6M4 23l12 6 12-6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <style>/*@STYLES@*/</style>
 </head>
 <body>
 <a class="skip-link" href="#main">К содержанию</a>
-<div class="workspace">
-  <aside class="side-rail" id="rail" aria-label="Навигация кабинета">
-    <a class="pl-brand" href="#overview" aria-label="Product Layer, обзор аналитики"><span class="pl-mark" aria-hidden="true"><i></i><i></i><i></i></span>Product Layer</a>
-    <div class="org-card"><span class="org-monogram" aria-hidden="true">A</span><span><strong>Arbuz</strong><small>Мини-приложение</small></span></div>
-    <nav id="navigation" aria-label="Аналитика"></nav>
-    <div class="rail-foot"><span class="demo-dot"></span>Демо-кабинет<span class="rail-foot-line"></span></div>
-  </aside>
-  <button class="rail-scrim" id="close-nav" type="button" aria-label="Закрыть меню" hidden></button>
-  <div class="workarea">
-    <header class="toolbar">
-      <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Открыть меню" aria-controls="rail" aria-expanded="false" type="button"><span data-icon="menu"></span></button>
-      <div class="breadcrumb"><span data-icon="workspace"></span><span>Кабинет партнёра</span><span class="bread-divider">/</span><a href="#overview">Аналитика</a><span id="bread-current"></span></div>
-      <button type="button" class="search-button" id="search-button" aria-label="Поиск в аналитике"><span data-icon="search"></span><span>Найти в аналитике</span><kbd id="search-shortcut">Ctrl K</kbd></button>
-    </header>
-    <main class="content" id="main" tabindex="-1">
-      <div class="page-head"><div><h1 id="page-title"></h1><p id="page-intro"></p></div></div>
-      <div id="module-root"></div>
-    </main>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="wordmark" href="#overview" aria-label="Product Layer, подключение аналитики"><span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span>Product Layer</a>
+    <nav class="mode-switch" aria-label="Кабинет партнёра">
+      <a id="setup-mode" href="#overview"><span data-icon="workspace"></span>Подключение</a>
+      <a id="reports-mode" href="#reports"><span data-icon="reports"></span>Отчёты</a>
+    </nav>
+    <div class="mast-tools">
+      <button type="button" class="mini-progress-button" id="mini-progress" aria-label="Прогресс подключения" aria-haspopup="dialog" hidden><i aria-hidden="true"></i><span></span></button>
+      <button type="button" class="search-button" id="search-button" aria-label="Поиск в аналитике"><span data-icon="search"></span><kbd id="search-shortcut">Ctrl K</kbd></button>
+      <div class="partner"><span class="partner-sign" aria-hidden="true">A</span><span><b>Arbuz</b><small>Демо-кабинет</small></span></div>
+    </div>
   </div>
-</div>
-<dialog id="finder" aria-labelledby="finder-title">
+</header>
+<main class="content" id="main" tabindex="-1">
+  <section id="setup-hero" class="setup-hero" aria-labelledby="page-title">
+    <div class="hero-image" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-purpose"><i></i>Онбординг партнёра</div>
+      <h1 id="page-title">Подключение аналитики</h1>
+      <p id="hero-instruction"></p>
+      <div class="hero-progress">
+        <div class="progress-caption"><span>Общий прогресс</span><strong id="progress-percent">0%</strong></div>
+        <div id="progress-track" role="progressbar" aria-label="Прогресс подключения" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i></i></div>
+        <div class="hero-actions"><button class="progress-count" id="progress-details" type="button" aria-haspopup="dialog"><span id="progress-count"></span><span data-icon="chevron"></span></button>
+          <a class="hero-next" id="hero-next" hidden></a></div>
+      </div>
+    </div>
+  </section>
+  <nav id="stepper" class="stepper" aria-label="Этапы подключения"></nav>
+  <div class="work-grid" id="work-grid">
+    <div id="module-root" tabindex="-1"></div>
+    <aside id="work-side" aria-label="Состояние подключения">
+      <details class="service-panel" id="service-panel" open>
+        <summary><span class="panel-label-icon" data-icon="connections"></span><span>Статус сервисов</span><small id="service-mobile-count"></small><span class="summary-chevron" data-icon="down"></span></summary>
+        <div id="services"></div>
+      </details>
+      <a href="#reports/portrait" class="portrait-link"><span class="portrait-icon" data-icon="reports"></span><span><small>Доступный демоотчёт</small><b>Портрет клиента</b></span><span data-icon="arrow"></span></a>
+    </aside>
+  </div>
+</main>
+<dialog id="progress-dialog" class="workspace-dialog" aria-labelledby="progress-title">
+  <div class="dialog-head"><div><h2 id="progress-title">Прогресс подключения</h2><p id="progress-summary"></p></div><button type="button" class="icon-button" data-dismiss aria-label="Закрыть прогресс"><span data-icon="close"></span></button></div>
+  <div id="progress-list"></div>
+</dialog>
+<dialog id="finder" class="workspace-dialog" aria-labelledby="finder-title">
  <h2 class="sr-only" id="finder-title">Поиск в аналитике</h2>
- <div class="finder-input"><span data-icon="search"></span><input type="search" id="finder-query" autocomplete="off" placeholder="Найти раздел, отчёт или действие…" aria-label="Запрос"><button type="button" class="icon-button" id="finder-close" aria-label="Закрыть поиск"><span data-icon="close"></span></button></div>
+ <div class="finder-input"><span data-icon="search"></span><input type="search" id="finder-query" autocomplete="off" placeholder="Раздел, отчёт или действие…" aria-label="Запрос"><button type="button" class="icon-button" data-dismiss aria-label="Закрыть поиск"><span data-icon="close"></span></button></div>
  <div id="finder-results"></div>
 </dialog>
 <div id="toast" class="toast" aria-live="polite" role="status"></div>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183c32">
+<meta name="description" content="Кабинет аналитики партнёра Freedom Product Layer.">
+<title>Обзор аналитики · Product Layer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c5542'/%3E%3Cpath d='m5 11 11-6 11 6-11 6zM5 17l11 6 11-6M5 23l11 6 11-6' stroke='%23c7f574' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>/*@STYLES@*/</style>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+<div class="workspace">
+  <aside class="side-rail" id="rail" aria-label="Навигация кабинета">
+    <a class="pl-brand" href="#overview" aria-label="Product Layer, обзор аналитики"><span class="pl-mark" aria-hidden="true"><i></i><i></i><i></i></span>Product Layer</a>
+    <div class="org-card"><span class="org-monogram" aria-hidden="true">A</span><span><strong>Arbuz</strong><small>Мини-приложение</small></span></div>
+    <nav id="navigation" aria-label="Аналитика"></nav>
+    <div class="rail-foot"><span class="demo-dot"></span>Демо-кабинет<span class="rail-foot-line"></span></div>
+  </aside>
+  <button class="rail-scrim" id="close-nav" type="button" aria-label="Закрыть меню" hidden></button>
+  <div class="workarea">
+    <header class="toolbar">
+      <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Открыть меню" aria-controls="rail" aria-expanded="false" type="button"><span data-icon="menu"></span></button>
+      <div class="breadcrumb"><span data-icon="workspace"></span><span>Кабинет партнёра</span><span class="bread-divider">/</span><a href="#overview">Аналитика</a><span id="bread-current"></span></div>
+      <button type="button" class="search-button" id="search-button" aria-label="Поиск в аналитике"><span data-icon="search"></span><span>Найти в аналитике</span><kbd id="search-shortcut">Ctrl K</kbd></button>
+    </header>
+    <main class="content" id="main" tabindex="-1">
+      <div class="page-head"><div><h1 id="page-title"></h1><p id="page-intro"></p></div></div>
+      <div id="module-root"></div>
+    </main>
+  </div>
+</div>
+<dialog id="finder" aria-labelledby="finder-title">
+ <h2 class="sr-only" id="finder-title">Поиск в аналитике</h2>
+ <div class="finder-input"><span data-icon="search"></span><input type="search" id="finder-query" autocomplete="off" placeholder="Найти раздел, отчёт или действие…" aria-label="Запрос"><button type="button" class="icon-button" id="finder-close" aria-label="Закрыть поиск"><span data-icon="close"></span></button></div>
+ <div id="finder-results"></div>
+</dialog>
+<div id="toast" class="toast" aria-live="polite" role="status"></div>
+<script>window.AnalyticsModules=Object.create(null);window.AnalyticsAssets=/*@ASSETS@*/;</script>
+<script>/*@JSZIP@*/</script>
+<script>/*@SCRIPTS@*/</script>
+</body>
+</html>

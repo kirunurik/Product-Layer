@@ -92,9 +92,10 @@
 .hc-card,
 .hc-stage,
 .hc-services > div {
-  border: 1px solid var(--hub-line);
+  border: 1px solid var(--hub-edge);
   border-radius: 16px;
-  background: #fff;
+  background: var(--hub-surface);
+  box-shadow: var(--hub-lift);
   min-width: 0;
 }
 .hc-card {

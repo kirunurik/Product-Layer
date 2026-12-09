@@ -156,8 +156,9 @@
 }
 .hub-insights .hi-tool {
   color: inherit;
-  background: white;
-  border: 1px solid var(--hi-line);
+  background: var(--hub-surface);
+  border: 1px solid var(--hub-edge);
+  box-shadow: var(--hub-lift);
   border-radius: 13px;
   display: flex;
   align-items: center;

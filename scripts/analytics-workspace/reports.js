@@ -144,18 +144,31 @@
   }
 
   // A demo ID identifies one stable position in the synthetic dataset, across all filters.
-  function selectDemoSegment(filters, group, includeIds = false) {
+  function selectDemoRows(predicate, includeIds = false, groupBy) {
     users ||= createUsers();
-    const definition = group ? segmentDefs.find(([title]) => title === group) : null;
+    const groups = {};
     const ids = [];
     let size = 0;
-    if (group && !definition) return { size, ids };
     users.forEach((row, index) => {
-      if (!matchesFilters(row, filters) || (definition && !definition[2](row))) return;
+      if (!predicate(row, index)) return;
+      if (groupBy) {
+        const key = groupBy(row, index);
+        groups[key] = (groups[key] || 0) + 1;
+      }
       size++;
       if (includeIds) ids.push('DEMO-ARB-' + String(index + 1).padStart(5, '0'));
     });
-    return { size, ids: size >= MIN_GROUP ? ids : [] };
+    return { size, ids: size >= MIN_GROUP ? ids : [], groups };
+  }
+
+  function selectDemoSegment(filters, group, includeIds = false) {
+    const definition = group ? segmentDefs.find(([title]) => title === group) : null;
+    if (group && !definition) return { size: 0, ids: [] };
+    const { size, ids } = selectDemoRows(
+      (row) => matchesFilters(row, filters) && (!definition || definition[2](row)),
+      includeIds
+    );
+    return { size, ids };
   }
 
   function analyze(rows) {
@@ -759,5 +772,11 @@
   }
 
   window.AnalyticsModules ||= {};
-  window.AnalyticsModules.reports = { render, selectDemoSegment };
+  window.AnalyticsModules.reports = {
+    render,
+    selectDemoSegment,
+    selectDemoRows,
+    matched: MATCHED,
+    minGroup: MIN_GROUP
+  };
 })();

@@ -153,9 +153,9 @@
     },
     {
       id: 'segments',
-      match: /сегмент|выборк|социально|фильтр|целев.*аудитор|csv|выгруз/,
-      text: 'В конструкторе сегментов задайте условия по аудитории, проверьте размер группы и сохраните сегмент. В портрете можно сравнить выбранную аудиторию по возрасту, активности и продуктам.\n\nПорог раскрытия — 50 человек. Если группа меньше, расширьте условия. Выгрузка содержит агрегаты по разрешённой выборке.',
-      links: [segments, portrait],
+      match: /сегмент|выборк|групп.*услов|социально|фильтр|целев.*аудитор|csv|выгруз/,
+      text: 'Откройте конструктор и выберите признак из витрины. Чтобы сузить аудиторию, добавьте условие через И. Чтобы включить клиентов, которые подходят хотя бы под одно условие, выберите ИЛИ. Через НЕ можно исключить группу целиком. Размер выборки меняется сразу.\n\nДля аудитории от 50 человек можно сохранить условия и скачать CSV с демо-ID или сводку по сегменту.',
+      links: [segments, route('Посмотреть сборку выборки', 'knowledge/videos/audience')],
       prompts: ['Кого видит портрет?', 'Как продвигать сервис?']
     },
     {
@@ -334,10 +334,26 @@
 
   function answer(question, api, previousTopic) {
     const text = compact(question);
+    if (/видео|ролик|запись экрана|записи экрана/.test(text)) {
+      const clips = window.AnalyticsAssets.profileVideos;
+      const id = /календар/.test(text) ? 'calendar'
+        : /сценари|шаг.*кампани/.test(text) ? 'scenario'
+        : /сегмент|выборк|витрин/.test(text) ? 'audience' : '';
+      const selected = clips.find((clip) => clip.id === id);
+      return selected
+        ? reply('videos', selected.description, [route(selected.title, 'knowledge/videos/' + selected.id)])
+        : reply('videos', 'В базе знаний есть три записи экрана из Freedom Profile. Выберите, какой процесс хотите посмотреть.',
+            clips.map((clip) => route(clip.title, 'knowledge/videos/' + clip.id)));
+    }
     const p = platform(text);
     const clearTarget = currentStage(text, previousTopic);
     const specificWork = savedWork(text, api);
     if (specificWork) return specificWork;
+    if (/собра|созда|объедини|исключи|сохран|выгруз|настро/.test(text) &&
+        /сегмент|выборк|услови.*витрин|витрин.*услови/.test(text)) {
+      const topic = topics.find((item) => item.id === 'segments');
+      return reply(topic.id, topic.text, topic.links, topic.prompts);
+    }
     const series = seriesAnswer(text);
     if (series) return series;
     if (/отчет/.test(text) && /доступ|закрыт|открыть|недоступ|открывается|замок/.test(text))

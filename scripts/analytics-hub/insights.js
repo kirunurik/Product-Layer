@@ -2,7 +2,6 @@
   'use strict';
 
   const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
-  const percent = (part, whole) => format.format((100 * part) / whole) + '%';
   const escape = (value) =>
     String(value ?? '').replace(
       /[&<>"']/g,
@@ -68,68 +67,10 @@
   const descriptions = {
     superapp: 'Как менялась база регистраций приложения в 2026 году.',
     partner: 'Активность и покупки в четырёх сопоставимых периодах 2026 года.',
-    segments:
-      'Подберите аудиторию в демонстрационной базе Arbuz. Размер выборки пересчитывается при смене условий.',
     dashboard: 'Соберите показатели в одном представлении и сохраните выбранный состав.',
     requests: 'Опишите задачу и подготовьте файл для передачи аналитикам. Заявки хранятся в этом браузере.',
     cases: 'Результаты реальных запусков и способы проверить похожую гипотезу у себя.'
   };
-  const ages = ['18–24', '25–34', '35–44', '45–54', '55+'];
-  const cities = [
-    'Алматы',
-    'Астана',
-    'Шымкент',
-    'Караганда',
-    'Актобе',
-    'Атырау',
-    'Усть-Каменогорск',
-    'Другие города'
-  ];
-  const criteria = {
-    group: [
-      'Все клиенты',
-      'Молодые семьи',
-      'Автовладельцы',
-      'Премиальные клиенты',
-      'Школьные семьи',
-      'Владельцы недвижимости',
-      'Спящие'
-    ],
-    gender: ['Женщины', 'Мужчины'],
-    age: ages,
-    city: cities,
-    activity: ['Заходили за 30 дней', 'Не заходили более 30 дней']
-  };
-  const fieldTitles = {
-    group: 'Признак клиента',
-    gender: 'Пол',
-    age: 'Возраст',
-    city: 'Город',
-    activity: 'Активность SuperApp'
-  };
-  const blankSegment = { name: '', group: '0', gender: '', age: '', city: '', activity: '' };
-  function getDemoAudience(selection, withIds = false) {
-    const group = Number(selection.group) ? criteria.group[Number(selection.group)] : '';
-    return window.AnalyticsModules.reports.selectDemoSegment(
-      {
-        gender: selection.gender === '' ? '' : ['F', 'M'][Number(selection.gender)],
-        age: selection.age,
-        city: selection.city,
-        activity: selection.activity === '' ? '' : ['mau', 'non'][Number(selection.activity)]
-      },
-      group,
-      withIds
-    );
-  }
-  const segmentSize = (selection) => getDemoAudience(selection).size;
-  function describeSegment(data) {
-    const parts = Object.keys(criteria).filter(
-      (k) => data[k] !== '' && data[k] !== undefined && !(k === 'group' && data[k] === '0')
-    );
-    return parts.length
-      ? parts.map((key) => criteria[key][Number(data[key])]).join(' · ')
-      : 'Все сопоставленные клиенты';
-  }
   const caseList = [
     {
       key: 'arbuz',
@@ -211,8 +152,8 @@
       'text/csv;charset=utf-8'
     );
   }
-  function control(name, title, values, current, all) {
-    return `<label class="hi-field"><span>${title}</span><select name="${name}">${all ? '<option value="">Все</option>' : ''}${values.map((label, i) => `<option value="${i}"${String(i) === String(current) ? ' selected' : ''}>${label}</option>`).join('')}</select></label>`;
+  function control(name, title, values, current) {
+    return `<label class="hi-field"><span>${title}</span><select name="${name}">${values.map((label, i) => `<option value="${i}"${String(i) === String(current) ? ' selected' : ''}>${label}</option>`).join('')}</select></label>`;
   }
   function heading(title, description) {
     return `<header class="hi-head"><h1>${title}</h1>${description ? `<p>${description}</p>` : ''}</header>`;
@@ -228,7 +169,6 @@
   }
   const lineIcons = {
     portrait: '<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0m2-10h4m-4 4h4m-4 4h2"/>',
-    segments: '<circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/>',
     dashboard: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',
     requests: '<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h5"/>',
     cases:
@@ -247,15 +187,15 @@
   }
   function landing(api) {
     const progress = summary(api);
-    return `${heading('Анализ и развитие', 'Изучайте аудиторию SuperApp и результаты Arbuz. Сохраняйте нужные сегменты и показатели для следующего анализа.')}
-      <div class="hi-reports">
+    return `${heading('Анализ и развитие', 'Смотрите показатели Arbuz и SuperApp или соберите собственную аудиторию в конструкторе сегментов.')}
+      <nav class="hi-reports" aria-label="Отчёты и конструктор сегментов">
         <a class="hi-feature hi-feature-partner" href="#analysis/partner"><span class="hi-overline">Отчёт партнёра</span><h2>Arbuz</h2><p>Активная аудитория, покупатели и первые покупки по периодам.</p><strong>Открыть отчёт <span>${icon('arrow')}</span></strong></a>
         <a class="hi-feature hi-feature-bank" href="#analysis/superapp"><span class="hi-overline">Отчёт платформы</span><h2>Freedom SuperApp</h2><p>Динамика регистраций и масштаб аудитории приложения.</p><strong>Открыть отчёт <span>${icon('arrow')}</span></strong></a>
-      </div>
+        <a class="hi-feature hi-feature-segments" href="#analysis/segments"><span class="hi-overline">Freedom Profile</span><h2>Конструктор сегментов</h2><p>Объединяйте условия из нескольких витрин и сразу проверяйте, сколько клиентов им соответствует.</p><strong>Собрать сегмент <span>${icon('arrow')}</span></strong></a>
+      </nav>
       <div class="hi-title-row"><h2>Инструменты анализа</h2><small>Освоено ${progress.done} из ${progress.total} действий</small></div>
       <div class="hi-tools">
         ${toolCard('portrait', 'Портрет клиента', 'География, семья, активы и продукты вашей аудитории.')}
-        ${toolCard('segments', 'Конструктор сегментов', 'Выберите аудиторию и выгрузите демо-ID для проверки.')}
         ${toolCard('dashboard', 'Мой дашборд', 'Соберите нужные показатели на одном экране.')}
         ${toolCard('requests', 'Заявка на данные', 'Подготовьте вопрос и параметры среза для аналитиков.')}
         ${toolCard('cases', 'Кейсы партнёров', 'Сравните механики реальных запусков и результаты.')}
@@ -263,7 +203,7 @@
   }
   function periodSelector(metric, selected) {
     const s = series[metric];
-    return control('period', 'Период', s.periods, selected, false);
+    return control('period', 'Период', s.periods, selected);
   }
   function plot(metric, chosen, tableView) {
     const item = series[metric],
@@ -305,24 +245,6 @@
       ${toolCard('sales', 'Продажи', 'Доступность отчёта и требуемые таблицы.')}
       ${toolCard('finance', 'Финансовая модель', 'Затраты, комиссия и маржа.')}</div>`
       }`;
-  }
-  function segmentPage(api) {
-    const data = { ...blankSegment, ...read(api, 'segmentDraft', {}) },
-      n = segmentSize(data),
-      eligible = n >= 50;
-    const saved = read(api, 'segments', []);
-    return `${heading(titles.segments, descriptions.segments)}<div class="hi-report-shell"><form class="hi-mainpanel" data-form="segment">
-      <div class="hi-title-row"><h2>Условия отбора</h2><span class="hi-chip">Демоданные</span></div>
-      <div class="hi-fields">${Object.keys(criteria)
-        .map((k) => control(k, fieldTitles[k], criteria[k], data[k], k !== 'group'))
-        .join('')}</div>
-      <label class="hi-field hi-name"><span>Название сегмента</span><input name="name" type="text" maxlength="80" value="${escape(data.name)}" placeholder="Например, семьи в Алматы"></label>
-      <div class="hi-action-row"><button class="hi-btn" type="submit"${eligible ? '' : ' disabled'}>Сохранить сегмент</button>${action('segment-reset', 'Сбросить условия', true)}</div>
-      ${note('Выгрузка содержит только синтетические ID из демобазы. Сводка содержит условия отбора и число клиентов. Оба файла доступны для выборки от 50 человек.')}</form>
-      <aside class="hi-aside" aria-live="polite"><h2>Размер сегмента</h2><div class="hi-stat">${eligible ? format.format(n) : 'Менее 50'}</div>
-      <p>${eligible ? `${percent(n, 36940)} от 36 940 сопоставленных профилей` : 'Расширьте условия для просмотра показателей и выгрузки.'}</p><p class="hi-filters">${escape(describeSegment(data))}</p>
-      <div class="hi-action-row"><button type="button" class="hi-btn" data-hi="segment-members"${eligible ? '' : ' disabled'}>Выгрузить сегмент</button><button type="button" class="hi-btn hi-secondary" data-hi="segment-csv"${eligible ? '' : ' disabled'}>Сводка CSV</button></div></aside></div>
-      ${saved.length ? `<div class="hi-title-row"><h2>Сохранённые сегменты</h2><small>${saved.length}</small></div><div class="hi-list">${saved.map((seg) => `<div class="hi-list-line"><div><strong>${escape(seg.name)}</strong><p>${escape(describeSegment(seg))} · ${format.format(segmentSize(seg))} чел.</p></div><button class="hi-btn hi-secondary" data-load-segment="${escape(seg.id)}" type="button">Открыть</button></div>`).join('')}</div>` : ''}`;
   }
   const defaultDashboard = { name: 'Показатели Arbuz', metrics: ['active', 'buyers'], view: 'chart' };
   function dashboardPage(api) {
@@ -374,6 +296,8 @@
   }
   function render(root, slug, api) {
     slug = String(slug || '').replace(/^\/+|\/+$/g, '');
+    if (slug === 'segments' || slug === 'segments/example')
+      return window.HubProfileSegments.render(root, api, slug === 'segments/example');
     if (!Object.hasOwn(titles, slug)) slug = '';
     const legacy = ['portrait', 'sales', 'finance'].includes(slug);
     const ui = read(api, 'reportSettings.' + slug, {});
@@ -382,7 +306,6 @@
       if (!slug) body = landing(api);
       else if (legacy) body = '<div class="hi-legacy"></div>';
       else if (slug === 'partner' || slug === 'superapp') body = report(slug, ui);
-      else if (slug === 'segments') body = segmentPage(api);
       else if (slug === 'dashboard') body = dashboardPage(api);
       else if (slug === 'requests') body = requestPage(api);
       else body = casePage();
@@ -416,7 +339,6 @@
     }
     function saveDraft(form) {
       const kind = form.dataset.form;
-      if (kind === 'segment') write(api, 'segmentDraft', formValues(form));
       if (kind === 'dashboard') write(api, 'dashDraft', draftDashboard(form));
       if (kind === 'request') write(api, 'requestDraft', formValues(form));
     }
@@ -469,19 +391,6 @@
         ev.preventDefault();
         if (!form.reportValidity()) return;
         const kind = form.dataset.form;
-        if (kind === 'segment') {
-          const data = formValues(form);
-          const size = segmentSize(data);
-          if (size < 50) return;
-          data.name = data.name.trim() || describeSegment(data);
-          const saved = read(api, 'segments', []),
-            match = saved.find((seg) => seg.name === data.name);
-          const segment = { ...data, id: match?.id || uid() };
-          write(api, 'segments', [segment, ...saved.filter((seg) => seg.id !== segment.id)]);
-          write(api, 'segmentDraft', data);
-          paint();
-          notify('Сегмент сохранён');
-        }
         if (kind === 'dashboard') {
           const config = draftDashboard(form);
           if (!config.name.trim() || !config.metrics.length) {
@@ -538,15 +447,6 @@
           paint(`[data-point="${d.point}"]`);
           return;
         }
-        if (d.loadSegment) {
-          const stored = read(api, 'segments', []).find((s) => s.id === d.loadSegment);
-          if (stored) {
-            write(api, 'segmentDraft', stored);
-            paint('[name=group]');
-            api.notify('Условия сегмента загружены');
-          }
-          return;
-        }
         if (d.downloadRequest) {
           const r = read(api, 'requests', []).find((x) => x.id === d.downloadRequest);
           if (r)
@@ -594,35 +494,6 @@
               return s.periods.map((p, i) => [s.title, p, s.values[i], s.unit, s.source]);
             })
           ]);
-        }
-        if (d.hi === 'segment-reset') {
-          write(api, 'segmentDraft', { ...blankSegment });
-          paint('[name=group]');
-        }
-        if (d.hi === 'segment-members') {
-          const selection = { ...blankSegment, ...read(api, 'segmentDraft', {}) };
-          const { ids } = getDemoAudience(selection, true);
-          if (ids.length)
-            csv('Аудитория Arbuz — ' + (selection.name || describeSegment(selection)), [
-              ['demo_profile_id'],
-              ...ids.map((id) => [id])
-            ]);
-        }
-        if (d.hi === 'segment-csv') {
-          const x = { ...blankSegment, ...read(api, 'segmentDraft', {}) },
-            n = segmentSize(x);
-          if (n >= 50)
-            csv('Сегмент Arbuz — ' + (x.name || describeSegment(x)), [
-              ['Источник', 'Портрет Arbuz · демовыборка'],
-              ['Размер базы', 36940],
-              ['Сегмент', x.name || describeSegment(x)],
-              ...Object.entries(criteria).map(([k, v]) => [
-                fieldTitles[k],
-                x[k] === '' ? 'Все' : v[Number(x[k])]
-              ]),
-              ['Клиенты', n],
-              ['Доля базы', percent(n, 36940)]
-            ]);
         }
         if (d.hi === 'dwh') api.go('integration/transfer');
       });

@@ -51,6 +51,7 @@
     arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
     chevron: '<path d="m9 5 7 7-7 7"/>',
     check: '<path d="m4 12 5 5L20 6"/>',
+    play: '<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>',
     book: '<path d="M12 6c-2-2-6-3-10-1v14c4-2 8-1 10 1 2-2 6-3 10-1V5c-4-2-8-1-10 1zm0 0v14"/>'
   };
   const icon = (id) =>
@@ -302,11 +303,95 @@
     return `<div class="hc-meter"><progress max="${total}" value="${done}" aria-label="${escape(unit)}"></progress><span>${done} из ${total} · ${escape(unit)}</span></div>`;
   }
 
+  function timecode(seconds) {
+    const duration = Math.round(seconds);
+    return Math.floor(duration / 60) + ':' + String(duration % 60).padStart(2, '0');
+  }
+
+  function videoFeature(videos) {
+    if (!videos.length) return '';
+    const thumbnail = videos[0].poster
+      ? `<img src="${escape(videos[0].poster)}" alt="" width="160" height="90">`
+      : '';
+    return `<a class="hc-video-feature" href="#knowledge/videos">
+      <span class="hc-video-preview">${thumbnail}<span>${icon('play')}</span></span>
+      <span class="hc-video-feature-copy"><strong>Видеопримеры Freedom Profile</strong>
+        <span>${videos.map((video) => escape(video.title)).join(' · ')}</span>
+      </span>${icon('arrow')}</a>`;
+  }
+
+  function videoLibrary(root, selectedId, api) {
+    const videos = window.AnalyticsAssets.profileVideos || [];
+    root.innerHTML = `<div class="hc-view hc-videos">
+      ${header('Видеопримеры Freedom Profile', 'Записи экрана из презентации Freedom Profile с пояснениями в кадре.')}
+      <div class="hc-video-grid">
+        <figure class="hc-video-stage">
+          <video controls playsinline preload="metadata" aria-labelledby="hc-clip-title"></video>
+          <figcaption><h2 id="hc-clip-title"></h2><p class="hc-clip-description"></p>
+          <a class="hc-link hc-video-practice" href="#analysis/segments/example">Повторить пример в конструкторе${icon('arrow')}</a></figcaption>
+        </figure>
+        <nav class="hc-playlist" aria-label="Видеопримеры">
+          ${videos
+            .map(
+              (
+                clip
+              ) => `<a href="#knowledge/videos/${encodeURIComponent(clip.id)}" data-clip="${escape(clip.id)}">
+            <span class="hc-playlist-icon">${icon('play')}</span><span>${escape(clip.title)}</span>
+            <small aria-label="Длительность ${Math.round(clip.duration)} секунд">${timecode(clip.duration)}</small></a>`
+            )
+            .join('')}
+        </nav>
+      </div></div>`;
+    const player = root.querySelector('video');
+    if (!videos.length) {
+      root.querySelector('.hc-video-grid').textContent = 'Видеозаписи недоступны в этой сборке.';
+      return;
+    }
+    const links = [...root.querySelectorAll('[data-clip]')];
+    function select(clip) {
+      player.pause();
+      if (clip.poster) player.poster = clip.poster;
+      else player.removeAttribute('poster');
+      player.src = clip.src;
+      root.querySelector('#hc-clip-title').textContent = clip.title;
+      root.querySelector('.hc-clip-description').textContent = clip.description;
+      root.querySelector('.hc-video-practice').hidden = clip.id !== 'audience';
+      links.forEach((link) => {
+        if (link.dataset.clip === clip.id) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    select(videos.find((clip) => clip.id === selectedId) || videos[0]);
+    root.querySelector('.hc-playlist').addEventListener('click', (event) => {
+      const link = event.target.closest('[data-clip]');
+      if (!link || event.button !== 0 || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey)
+        return;
+      event.preventDefault();
+      if (!link.hasAttribute('aria-current')) {
+        select(videos.find((clip) => clip.id === link.dataset.clip));
+        api.replaceRoute(link.hash.slice(1));
+      }
+      player.focus({ preventScroll: true });
+      player.scrollIntoView({ block: 'nearest' });
+    });
+    // Release the active media decoder when the shell replaces this route.
+    window.addEventListener(
+      'hashchange',
+      () => {
+        player.pause();
+        player.removeAttribute('src');
+        player.load();
+      },
+      { once: true }
+    );
+  }
+
   function learnOverview(root, api, openLibrary) {
     const list = syllabus(api),
       s = summary('knowledge', api);
     root.innerHTML = `<div class="hc-view hc-knowledge">
       ${header('База знаний', 'Разберите подключение и работу с отчётами. В каждой теме есть объяснения и примеры из материалов команды.')}
+      ${videoFeature(window.AnalyticsAssets.profileVideos || [])}
       <div class="hc-overview-head"><h2>Обучение</h2>${meter(s.done, s.total, 'изучено тем')}</div>
       <div class="hc-courses">${list
         .map((c) => {
@@ -467,7 +552,9 @@
       currentView = null;
       const [id, topic, kind, material] = (slug || '').split('/');
       if (section === 'knowledge') {
-        if (modules.includes(id)) renderCourse(node, id, topic, api, kind === 'material' ? material : '');
+        if (id === 'videos') videoLibrary(node, topic, api);
+        else if (modules.includes(id))
+          renderCourse(node, id, topic, api, kind === 'material' ? material : '');
         else learnOverview(node, api, id === 'materials');
       } else if (modules.includes(id) && id !== 'reports') {
         renderForm(node, id, api);

@@ -37,6 +37,60 @@ class SourceAssets(HTMLParser):
             self.current = None
 
 
+PROFILE_VIDEO_LESSONS = {
+    'Как собирается выборка в Freedom Profile': (
+        'audience', 'Сбор выборки из витрин',
+        'Объедините витрины в группу, задайте условия ИЛИ и НЕ, проверьте размер выборки и сохраните шаблон.',
+        16.8,
+    ),
+    'Календарь кампаний: длинные кампании на всю неделю и кампании на один день': (
+        'calendar', 'Календарь кампаний',
+        'Найдите в календаре баннеры и сторис на всю неделю и посмотрите, какие кампании стартуют в отдельные дни.',
+        14.6,
+    ),
+    'Как добавить шаг в сценарную кампанию': (
+        'scenario', 'Добавление шага в сценарную кампанию',
+        'Команда показывает функцию на этапе тестирования. В схеме кампании выбирают заявку для нового шага и сохраняют цепочку коммуникаций.',
+        17.8,
+    ),
+}
+
+
+class ProfileVideoAssets(HTMLParser):
+    """Collect the original video and poster data from the archived Freedom Profile deck."""
+
+    def __init__(self):
+        super().__init__()
+        self.videos = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'video':
+            return
+        attrs = dict(attrs)
+        label = attrs.get('aria-label')
+        if label not in PROFILE_VIDEO_LESSONS:
+            return
+        slug, title, description, duration = PROFILE_VIDEO_LESSONS[label]
+        src = attrs.get('src', '')
+        poster = attrs.get('poster', '')
+        if not src.startswith('data:video/mp4;base64,') or not poster.startswith('data:image/jpeg;base64,'):
+            raise ValueError(f'Freedom Profile has no embedded MP4 or poster for {title}.')
+        if label in self.videos:
+            raise ValueError(f'Duplicate Freedom Profile video: {title}.')
+        self.videos[label] = dict(id=slug, title=title, description=description, duration=duration,
+                                  source='Freedom Profile', src=src, poster=poster)
+
+
+def profile_videos():
+    clips = ProfileVideoAssets()
+    clips.feed((DOCS / 'sources/freedom-profile-2026-12-03.html').read_text(encoding='utf-8'))
+    clips.close()
+    missing = PROFILE_VIDEO_LESSONS.keys() - clips.videos.keys()
+    if missing:
+        raise ValueError(f'Missing Freedom Profile videos: {", ".join(sorted(missing))}.')
+    return [clips.videos[label] for label in PROFILE_VIDEO_LESSONS]
+
+
 def main(hub=False):
     hub_src = ROOT / "scripts/analytics-hub"
     assets = SourceAssets()
@@ -60,8 +114,9 @@ def main(hub=False):
     assets.assets['lesson-esim'] = base64.b64encode((references / 'esim-dashboard.html').read_bytes()).decode('ascii')
     source = ((hub_src if hub else SRC) / 'shell.html').read_text()
     if hub:
+        assets.assets['profileVideos'] = profile_videos()
         css += '\n' + '\n'.join((hub_src / f'{name}.css').read_text()
-                                for name in ('hub', 'connect', 'insights', 'assistant'))
+                                for name in ('hub', 'connect', 'insights', 'profile-segments', 'assistant'))
         wave = base64.b64encode((hub_src / 'assets/assistant-wave.webp').read_bytes()).decode('ascii')
         css = css.replace('/*@WAVE@*/', wave)
     scripts = [*MODULES, *('lessons/' + name for name in MODULES), 'onboarding', 'learning']
@@ -70,7 +125,7 @@ def main(hub=False):
     js = '\n'.join((SRC / (name + '.js')).read_text() for name in scripts)
     if hub:
         js += '\n' + '\n'.join((hub_src / f'{name}.js').read_text()
-                               for name in ('connect', 'insights', 'assistant', 'hub'))
+                               for name in ('connect', 'profile-segments', 'insights', 'assistant', 'hub'))
     def escape_script(script):
         return re.sub(r'</script', lambda _: r'<\/script', script, flags=re.I)
     for name, value in {

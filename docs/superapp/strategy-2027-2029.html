@@ -1,172 +1,180 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><title>Freedom SuperApp — стратегия Банка на 2027–2029 годы</title>
-<style>
-@font-face{font-family:Inter;src:url('../../scripts/analytics-workspace/vendor/inter-latin.woff2') format('woff2');font-weight:100 900}
-@font-face{font-family:Inter;src:url('../../scripts/analytics-workspace/vendor/inter-cyrillic.woff2') format('woff2');font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-:root{--ink:#102c26;--body:#29463e;--muted:#52685f;--green:#00794f;--line:#cddbd2;--paper:#fafbf7;--mint:#e4f2e8;--forest:#0d382e;--lime:#b9f49b}
-*{box-sizing:border-box}
-@page{size:1280px 720px;margin:0}
-html,body{margin:0;background:#d6dbd5;font-family:Inter,Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-size:20px;font-weight:435;line-height:1.36}
-.slide{width:1280px;height:720px;background:var(--paper);margin:16px auto;position:relative;padding:30px 54px 50px;overflow:hidden;page-break-after:always}
-.slide:last-child{page-break-after:auto}
-header{height:46px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);margin-bottom:22px}
-.section-name{display:flex;align-items:center;gap:11px;padding-top:5px;font-size:14px;line-height:1.2;font-weight:620;letter-spacing:.15px;color:#355447}
-.section-name:before{content:"";display:block;width:23px;height:6px;border-radius:4px;background:var(--green)}
-.brand{width:106px;height:35px;background:url('strategy-assets/freedom-bank.png') no-repeat right center/contain}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-weight:670}
-h2{font-size:46px;letter-spacing:-1.9px;line-height:1.08}
-h3{font-size:24px;line-height:1.17;letter-spacing:-.7px}
-.subtitle{color:var(--muted);font-size:20px;line-height:1.42;margin-top:10px;max-width:1120px}
-footer{position:absolute;left:54px;right:54px;bottom:16px;min-height:22px;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-between;gap:13px;color:#50635a;font-size:12px;line-height:1.34}
-footer .folio{font-size:14px;white-space:nowrap;font-weight:650;color:var(--green);letter-spacing:.4px}
-.cover header{margin-bottom:16px}
-.cover-top{display:grid;grid-template-columns:1fr 417px;gap:37px;align-items:center;height:365px}
-.cover-title h1{font-size:64px;line-height:.99;letter-spacing:-3px;max-width:680px}
-.cover-title .years{color:var(--green);font-size:43px;font-weight:550;line-height:1.14;letter-spacing:-1.6px;margin-top:12px}
-.cover-title p{font-size:23px;line-height:1.4;color:var(--body);max-width:685px;margin-top:20px}
-.cover-art{height:350px;overflow:hidden;position:relative;background:linear-gradient(135deg,#eaf3e8,#dbe8dc);border-radius:16px}
-.cover-art img{width:100%;height:100%;object-fit:cover;object-position:center 51%;display:block}
-.priority-line{border-top:1px solid var(--line);margin-top:10px;padding-top:17px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
-.priority-line h3{font-size:20px;color:var(--green);padding-bottom:8px;letter-spacing:-.5px}
-.priority-line p{font-size:18px;line-height:1.42;color:var(--body)}
-.achieve-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:25px}
-.period{border-radius:12px;background:#eef3ee;padding:15px 25px 3px}
-.period.latest{background:#e1f1e5}
-.period h3{font-size:25px;font-weight:650;margin-bottom:7px}
-.period .sub{color:#476055;font-size:14px;margin-top:5px;min-height:20px}
-.achievement{display:grid;grid-template-columns:158px 1fr;gap:15px;align-items:center;border-top:1px solid #c6d6c9;min-height:81px}
-.achievement strong{font-size:40px;font-weight:625;color:#006e47;letter-spacing:-1.9px;white-space:nowrap}
-.achievement small{font-size:23px;letter-spacing:-.8px}.achievement p{font-size:19px;line-height:1.35}
-.roles-layout{display:grid;grid-template-columns:1fr 320px;gap:44px;margin-top:19px}
-.role{display:grid;grid-template-columns:210px 1fr;gap:22px;border-top:1px solid var(--line);padding:17px 0}
-.role h3{font-size:23px;line-height:1.22}
-.role p{font-size:19px;line-height:1.43;color:var(--body)}
-.actual{padding:13px 17px;background:var(--mint);border-radius:8px;font-size:17px;line-height:1.42}
-.actual b{color:var(--green);font-weight:680}
-.phone-panel{border-radius:12px;display:flex;justify-content:center;align-items:center;background:linear-gradient(140deg,#e9efe6,#dbe8da);height:402px;overflow:hidden}
-.phone-panel img{height:399px;width:auto;object-fit:contain;display:block}
-.arch-table{margin-top:18px;width:100%;border-collapse:collapse;text-align:left}
-.arch-table th{font-size:14px;letter-spacing:.1px;color:#476154;font-weight:630;background:#e5ede5;padding:9px 15px}
-.arch-table td{padding:13px 15px;border-bottom:1px solid var(--line);font-size:18px;line-height:1.36;vertical-align:middle;color:var(--body)}
-.arch-table td:first-child{font-size:22px;letter-spacing:-.5px;font-weight:670;color:var(--ink);width:215px}
-.arch-table td:nth-child(2){width:448px}
-.ai-note{margin-top:14px;border-left:4px solid var(--green);padding:6px 0 6px 15px;font-size:16px;line-height:1.4;color:var(--muted)}
-.ai-note b{color:var(--ink)}
-.score-layout{display:grid;grid-template-columns:365px 1fr;gap:33px;margin-top:21px;align-items:stretch}
-.north{background:var(--forest);color:white;border-radius:13px;padding:24px 25px;display:flex;flex-direction:column}
-.north .kicker{color:#c2e9c4;font-size:14px;font-weight:600}
-.north h3{font-size:33px;line-height:1.08;letter-spacing:-1.2px;margin:13px 0 15px}
-.north p{font-size:19px;line-height:1.42;color:#f1f6ed}
-.north .measure{margin-top:auto;padding-top:16px}
-.north .measure span{display:block;border-top:1px solid #557c69;padding-top:12px;font-size:15px;line-height:1.36;color:#d8e9da}
-.metric{display:grid;grid-template-columns:217px 1fr;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
-.metric:first-child{padding-top:0}
-.metric:last-child{border:0;padding-bottom:0}
-.metric h3{font-size:19px;line-height:1.25;letter-spacing:-.45px}
-.metric p{font-size:17px;line-height:1.36;color:var(--body)}
-.road{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:21px}
-.stage{background:#eaf1e9;border-radius:12px;padding:18px 21px 17px;display:flex;flex-direction:column}
-.stage:nth-child(2){background:#e1eee3}
-.stage:last-child{background:#173f33;color:white}
-.stage .year{font-size:42px;line-height:1.06;letter-spacing:-1.8px;font-weight:575;color:#00794f}
-.stage:last-child .year{color:var(--lime)}
-.stage h3{font-size:25px;line-height:1.17;margin:11px 0 12px;min-height:58px;letter-spacing:-.8px}
-.stage p{font-size:18px;line-height:1.41;color:var(--body)}
-.stage:last-child p{color:#edf5ec}
-.stage .decision{border-top:1px solid #bdcec0;margin-top:0;padding-top:11px}
-.stage:last-child .decision{border-color:#4c7462}
-.stage .actions{padding-bottom:13px;min-height:143px}
-.decision b{font-size:15px;display:block;color:#006847;margin-bottom:4px}
-.stage:last-child .decision b{color:#bbefa2}
-@media print{html,body{background:white}.slide{margin:0}}
-</style></head><body>
-<section class="slide cover">
-<header><span class="section-name">9. Стратегия развития цифровых и дистанционных каналов</span><span class="brand" aria-label="Freedom Bank"></span></header>
-<div class="cover-top">
-<div class="cover-title"><h1>Freedom SuperApp</h1><div class="years">Стратегия на 2027–2029 годы</div>
-<p>SuperApp объединяет повседневные операции Банка и услуги партнёров. На ближайшие три года приоритет — помочь клиенту пройти весь путь в приложении — от выбора услуги до оплаты, подтверждения и поддержки.</p></div>
-<div class="cover-art"><img src="strategy-assets/superapp-glass.webp" alt="Фирменный знак Freedom SuperApp"></div>
-</div>
-<div class="priority-line">
-<div><h3>Для клиента</h3><p>Выполнить операцию, получить подтверждение и при необходимости обратиться за помощью в том же приложении.</p></div>
-<div><h3>Для Банка</h3><p>Повышать частоту повторных операций и доход от полезных сервисов, снижать стоимость обслуживания.</p></div>
-<div><h3>Для партнёра</h3><p>Подключаться по единым правилам и видеть, на каком этапе клиенты завершают покупку или уходят.</p></div>
-</div>
-<footer><span>Freedom Bank · Проект раздела стратегии · Декабрь 2026</span><span class="folio">1 / 6</span></footer></section>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Стратегия Банка на 2027–2029 годы. Раздел 9 · Freedom SuperApp</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url('../../scripts/analytics-workspace/vendor/inter-latin.woff2') format('woff2');
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url('../../scripts/analytics-workspace/vendor/inter-cyrillic.woff2') format('woff2');
+      font-weight: 100 900;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @page { size: 1280px 720px; margin: 0; }
+    :root {
+      --ink: #123429;
+      --body: #304b42;
+      --muted: #556a61;
+      --green: #007746;
+      --line: #ccdad1;
+      --mint: #e8f2ea;
+      --deep: #103e31;
+      --paper: #fafbf8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #e1e6e1; color: var(--ink); font-family: Inter, Arial, sans-serif; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 21px; line-height: 1.44; font-weight: 420; }
+    h1, h2, h3, p, figure, ol { margin: 0; }
+    .slide {
+      position: relative; width: 1280px; height: 720px; overflow: hidden; margin: 14px auto;
+      padding: 27px 52px 55px; background: var(--paper); break-after: page;
+    }
+    .slide:last-of-type { break-after: auto; }
+    header {
+      height: 44px; display: flex; align-items: flex-start; justify-content: space-between;
+      border-bottom: 1px solid var(--line); margin-bottom: 23px;
+    }
+    .chapter { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 600; color: #456154; padding-top: 5px; }
+    .chapter::before { content: ''; background: var(--green); width: 21px; height: 5px; border-radius: 3px; }
+    .logo { width: 104px; height: 33px; object-fit: contain; }
+    .slide h1 { font-size: 45px; line-height: 1.1; font-weight: 680; letter-spacing: -1.75px; }
+    .lead { max-width: 1100px; font-size: 22px; color: var(--body); line-height: 1.42; margin: 14px 0 23px; }
+    .slide h2 { font-size: 26px; line-height: 1.18; font-weight: 660; letter-spacing: -.65px; }
+    footer {
+      position: absolute; left: 52px; right: 52px; bottom: 17px; min-height: 23px;
+      border-top: 1px solid var(--line); padding-top: 7px; display: flex; gap: 32px;
+      align-items: baseline; justify-content: space-between; font-size: 12px; line-height: 1.35; color: var(--muted);
+    }
+    footer b { color: var(--green); font-size: 15px; font-weight: 650; }
+    .role-band {
+      display: grid; grid-template-columns: 1fr 208px; min-height: 150px; margin: 20px 0 23px;
+      border-radius: 10px; overflow: hidden; background: var(--mint);
+    }
+    .role-band p { font-size: 25px; line-height: 1.4; align-self: center; padding: 20px 26px; }
+    .role-band img { width: 100%; height: 150px; object-fit: cover; object-position: center 34%; }
+    .priority { display: grid; grid-template-columns: 269px 1fr; gap: 25px; align-items: start; border-top: 1px solid var(--line); padding: 14px 0; }
+    .priority h2 { font-size: 22px; color: var(--green); }
+    .priority p { font-size: 20px; color: var(--body); line-height: 1.39; }
+    .worlds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 26px 0 24px; }
+    .world { min-height: 246px; padding: 22px 23px 25px; border: 1px solid #cfded3; border-top: 4px solid #238759; background: white; border-radius: 8px; }
+    .world .symbol { width: 46px; height: 43px; color: #108253; display: block; margin-bottom: 16px; }
+    .world p { font-size: 20px; line-height: 1.43; color: var(--body); margin-top: 12px; }
+    .conclusion { border-left: 4px solid var(--green); padding: 2px 0 2px 18px; font-size: 21px; color: var(--body); max-width: 1080px; }
+    .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 24px; }
+    .layer { padding: 19px 23px 22px; background: #ebf1ec; min-height: 156px; border-radius: 8px; }
+    .layer h2 { color: var(--green); font-size: 26px; }
+    .layer p { color: var(--body); font-size: 20px; line-height: 1.43; margin-top: 8px; }
+    .results { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 29px; }
+    .chart { display: flex; flex-direction: column; justify-content: center; background: var(--mint); border-radius: 10px; padding: 23px 27px 25px; }
+    .chart h2, .kpis h2 { margin-bottom: 30px; }
+    .bar-row + .bar-row { margin-top: 27px; }
+    .bar-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 18px; color: var(--body); }
+    .bar-label strong { font-size: 34px; line-height: 1.1; color: var(--ink); letter-spacing: -.8px; }
+    .track { height: 12px; margin-top: 10px; background: #d5e4d7; border-radius: 4px; overflow: hidden; }
+    .fill { height: 100%; background: #177d52; border-radius: inherit; }
+    .bar-row:first-of-type .fill { background: #7bb28d; }
+    .kpi { display: grid; grid-template-columns: 140px 1fr; gap: 13px; align-items: center; border-top: 1px solid var(--line); min-height: 66px; }
+    .kpi strong { font-size: 32px; font-weight: 650; letter-spacing: -1.3px; color: var(--green); }
+    .kpi p { font-size: 19px; line-height: 1.35; color: var(--body); }
+    .breadth { margin-top: 24px; padding: 13px 0 0; border-top: 1px solid var(--line); color: var(--body); font-size: 20px; }
+    .breadth b { color: var(--green); font-weight: 650; }
+    .roadmap { margin: 24px 0 22px; padding: 0; list-style: none; }
+    .roadmap li { display: grid; grid-template-columns: 106px 306px 1fr; gap: 20px; align-items: center; min-height: 100px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .roadmap li:last-child { border-bottom: 1px solid var(--line); }
+    .year { font-size: 36px; font-weight: 590; line-height: 1; color: var(--green); letter-spacing: -1.4px; }
+    .roadmap h2 { font-size: 23px; line-height: 1.23; }
+    .roadmap p { font-size: 20px; line-height: 1.4; color: var(--body); }
+    .horizon { color: white; background: var(--deep); padding: 13px 20px; border-radius: 8px; font-size: 20px; }
+    .horizon b { color: #c9efd1; font-weight: 650; }
+    @media print { html, body { background: white; } .slide { margin: 0; } }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <header><span class="chapter">9. Стратегия развития цифровых и дистанционных каналов</span><img class="logo" src="strategy-assets/freedom-bank.png" alt="Freedom Bank"></header>
+    <h1>Роль SuperApp в стратегии Банка</h1>
+    <div class="role-band">
+      <p>Freedom SuperApp — основной цифровой канал Банка. В 2027–2029 годах Банк планирует развивать в приложении мини-экосистемы, которые объединят финансовые продукты и услуги партнёров вокруг крупных потребностей клиента.</p>
+      <img src="strategy-assets/superapp-glass.webp" alt="Freedom SuperApp">
+    </div>
+    <div class="priority"><h2>Отношения с клиентом</h2><p>Дать клиенту больше оснований регулярно пользоваться SuperApp. Первые направления — здоровье, владение автомобилем и жильё.</p></div>
+    <div class="priority"><h2>Развитие бизнеса</h2><p>Открыть новые возможности для банковских продуктов и комиссионного дохода за счёт совместных предложений Банка, компаний Freedom и внешних партнёров.</p></div>
+    <div class="priority"><h2>Доверие к экосистеме</h2><p>Сохранить единые требования к качеству обслуживания, защите данных и поддержке клиента во всех направлениях SuperApp.</p></div>
+    <footer><span>Freedom Bank · Стратегия на 2027–2029 годы</span><b>47</b></footer>
+  </section>
 
-<section class="slide">
-<header><span class="section-name">Freedom SuperApp · Результаты</span><span class="brand" aria-label="Freedom Bank"></span></header>
-<h2>Ключевые достижения 2025–2026 годов</h2>
-<p class="subtitle">В 2025 году выросла активность клиентов. В 2026 году приложение расширило аудиторию и набор услуг партнёров.</p>
-<div class="achieve-grid">
-<div class="period"><h3>2025 год</h3><div class="sub">Из исходной стратегии Банка</div>
-<div class="achievement"><strong>+541%</strong><p>Рост месячной активной аудитории (MAU) к 2024 году.</p></div>
-<div class="achievement"><strong>+681%</strong><p>Рост дневной активной аудитории (DAU) к 2024 году.</p></div>
-<div class="achievement"><strong>58%</strong><p>Доля цифровых операций по итогам года.</p></div>
-<div class="achievement"><strong>+386%</strong><p>Рост числа пользователей нефинансовых сервисов к 2024 году.</p></div></div>
-<div class="period latest"><h3>2026 год</h3><div class="sub">Данные, доступные к 3 декабря</div>
-<div class="achievement"><strong>7,0 млн</strong><p>Регистраций SuperApp на 18 ноября. Точное значение — 7 005 621.</p></div>
-<div class="achievement"><strong>100 515</strong><p>Заказов eSIM с ноября 2025-го по 30 ноября 2026-го. Объём продаж — 613,3 млн ₸.</p></div>
-<div class="achievement"><strong>25</strong><p>Запусков сервисов и версий в Лайфстайле за 2025–2026 годы на 3 декабря.</p></div>
-<div class="achievement"><strong>+1,47 <small>п. п.</small></strong><p>Конверсия Ticketon в покупку — 23,22% в тесте с напоминанием и 21,75% в контроле (24.06–06.07).</p></div></div>
-</div>
-<footer><span>Стратегия Банка, с. 50 · «О Банке», с. 20 · Отчёт от 03.12.2026, «eSIM» и «Лайфстайл» · CVM за I полугодие 2026 года, с. 13.</span><span class="folio">2 / 6</span></footer></section>
+  <section class="slide">
+    <header><span class="chapter">9. Стратегия развития цифровых и дистанционных каналов</span><img class="logo" src="strategy-assets/freedom-bank.png" alt="Freedom Bank"></header>
+    <h1>Мини-экосистемы внутри SuperApp</h1>
+    <p class="lead">Каждая мини-экосистема объединит продукты Банка и услуги профильных партнёров вокруг одной сферы жизни клиента.</p>
+    <div class="worlds">
+      <article class="world">
+        <svg class="symbol" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 24 4-10a4 4 0 0 1 4-3h18a4 4 0 0 1 4 3l4 10M7 24h34v10H7zM11 34v3m26-3v3M12 28h5m14 0h5M5 21l4 1m30 0 4-1"/></svg>
+        <h2>Моё авто</h2><p>Объединить финансовые, страховые и автомобильные услуги для клиента на разных этапах владения автомобилем.</p>
+      </article>
+      <article class="world">
+        <svg class="symbol" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 37S6 26 6 16a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 10-18 21-18 21Z"/><path d="M12 23h7l3-5 4 10 3-6h6"/></svg>
+        <h2>Моё здоровье</h2><p>Развивать действующее направление вместе с медицинскими партнёрами, чтобы клиенту и его семье было проще получать медицинскую помощь.</p>
+      </article>
+      <article class="world">
+        <svg class="symbol" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21 24 6l19 15M10 18v19h28V18M20 37V25h8v12"/></svg>
+        <h2>Мой дом</h2><p>Проработать создание мини-экосистемы вокруг жилья — от его приобретения до обустройства и содержания дома.</p>
+      </article>
+    </div>
+    <p class="conclusion">Во всех трёх направлениях у клиента будет единый вход и общая программа лояльности, а у партнёров — общие правила работы с Банком.</p>
+    <footer><span>Freedom Bank · Стратегия на 2027–2029 годы</span><b>48</b></footer>
+  </section>
 
-<section class="slide">
-<header><span class="section-name">Freedom SuperApp · Клиентский опыт</span><span class="brand" aria-label="Freedom Bank"></span></header>
-<h2>Ключевые направления развития</h2>
-<p class="subtitle">Продуктовые команды отвечают за весь путь клиента — от выбора услуги до результата и поддержки.</p>
-<div class="roles-layout"><div>
-<div class="role"><h3>Ежедневный банк</h3><p>Упростить платежи, переводы и управление картой. Для вкладов, кредитов и инвестиций показывать условия до оформления и статус после подачи заявки.</p></div>
-<div class="role"><h3>Услуги партнёров</h3><p>Связать сервисы вокруг потребности клиента. В поездке это билет, связь и страховка. В здоровье — выбор врача, запись, оплата и подтверждение визита.</p></div>
-<div class="role"><h3>Поддержка во всех каналах</h3><p>Если операция прервалась, показать, что произошло и что делать дальше. С согласия клиента сотрудник чата, контакт-центра или отделения видит статус и историю обращения.</p></div>
-<div class="actual"><b>Пример действующей услуги.</b> К зарубежному авиабилету Freedom Travel клиент получает eSIM с 1 ГБ. К 30 ноября 2026 года по этому предложению выдано 2 736 eSIM.</div>
-</div><div class="phone-panel"><img src="../report-parts/communications-assets/stories-home.webp" alt="Главная Freedom SuperApp"></div></div>
-<footer><span>Данные Freedom Travel — отчёт Freedom SuperApp от 03.12.2026, глава «eSIM». Экран приложения — из материалов команды коммуникаций.</span><span class="folio">3 / 6</span></footer></section>
+  <section class="slide">
+    <header><span class="chapter">9. Стратегия развития цифровых и дистанционных каналов</span><img class="logo" src="strategy-assets/freedom-bank.png" alt="Freedom Bank"></header>
+    <h1>Объединяющие элементы SuperApp</h1>
+    <p class="lead">Четыре общих компонента связывают банковские и партнёрские направления. Благодаря им клиенту проще пользоваться разными услугами Freedom в одном приложении.</p>
+    <div class="layers">
+      <article class="layer"><h2>Freedom ID</h2><p>Единая учётная запись для доступа к сервисам Freedom. С ней связаны идентификация клиента, его права доступа и участие в программе лояльности.</p></article>
+      <article class="layer"><h2>Freedom Profile</h2><p>Единый профиль клиента. Он помогает понимать потребности клиента в разных направлениях и подбирать уместные предложения с учётом его согласий.</p></article>
+      <article class="layer"><h2>Freedom Campaign</h2><p>Общее управление коммуникациями Банка и партнёров. Позволяет согласовывать предложения, выбирать подходящий канал и частоту обращений.</p></article>
+      <article class="layer"><h2>Freedom AI</h2><p>Планируемый интеллектуальный помощник для навигации и работы с услугами. Его возможности будут расширяться по мере готовности и выполнения требований Банка к безопасности.</p></article>
+    </div>
+    <footer><span>Freedom Bank · Стратегия на 2027–2029 годы</span><b>49</b></footer>
+  </section>
 
-<section class="slide">
-<header><span class="section-name">Freedom SuperApp · Платформа</span><span class="brand" aria-label="Freedom Bank"></span></header>
-<h2>Объединяющие элементы SuperApp</h2>
-<p class="subtitle">Как четыре компонента должны работать вместе, когда клиенту нужна мобильная связь в поездке.</p>
-<table class="arch-table"><thead><tr><th>Элемент</th><th>Роль в экосистеме</th><th>Как это выглядит для клиента</th></tr></thead><tbody>
-<tr><td>Freedom ID</td><td>Единый вход, проверка личности и прав доступа. К ID привязан счёт лояльности.</td><td>Клиент открывает сервис eSIM под своим ID. Для значимого действия подтверждает операцию.</td></tr>
-<tr><td>Freedom Profile</td><td>Объединяет разрешённые данные и события. Формирует признаки и сегменты клиентов.</td><td>При наличии согласия событие покупки билета помогает определить, кому может пригодиться связь в поездке.</td></tr>
-<tr><td>Freedom Campaign</td><td>Определяет повод, канал и частоту контакта. Позволяет измерить эффект кампании.</td><td>Клиент вовремя получает предложение eSIM. Если пакет уже подключён, напоминание прекращается.</td></tr>
-<tr><td>Freedom AI</td><td>Уточняет запрос, объясняет варианты и готовит разрешённое действие через API.</td><td>В целевом сценарии клиент сравнивает пакеты в чате, видит цену и подтверждает покупку.</td></tr>
-</tbody></table>
-<div class="ai-note"><b>Условие запуска Freedom AI.</b> На 3 декабря 2026 года Банк реализовал 17 методов. Доступ ассистента к ним зависит от технического аудита и согласования информационной безопасности. Далее — ограниченный пилот и оценка качества.</div>
-<footer><span>Стратегия Банка, с. 49 · «SuperApp и цифровая экосистема», с. 46–53 · Отчёт от 03.12.2026, глава Freedom AI.</span><span class="folio">4 / 6</span></footer></section>
+  <section class="slide">
+    <header><span class="chapter">9. Стратегия развития цифровых и дистанционных каналов</span><img class="logo" src="strategy-assets/freedom-bank.png" alt="Freedom Bank"></header>
+    <h1>Ключевые достижения SuperApp в 2025–2026 годах</h1>
+    <div class="results">
+      <figure class="chart">
+        <h2>Аудитория SuperApp</h2>
+        <div class="bar-row"><div class="bar-label"><span>Конец 2025 года</span><strong>4,3 млн</strong></div><div class="track"><div class="fill" style="width:61.43%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Ноябрь 2026 года</span><strong>7 млн</strong></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+      </figure>
+      <div class="kpis"><h2>Итоги 2025 года</h2>
+        <div class="kpi"><strong>+541%</strong><p>Рост месячной активной аудитории к 2024 году.</p></div>
+        <div class="kpi"><strong>+681%</strong><p>Рост дневной активной аудитории к 2024 году.</p></div>
+        <div class="kpi"><strong>+386%</strong><p>Рост числа пользователей нефинансовых сервисов к 2024 году.</p></div>
+        <div class="kpi"><strong>58%</strong><p>Доля цифровых операций по итогам года.</p></div>
+      </div>
+    </div>
+    <p class="breadth">За 2025–2026 годы в направлении «Лайфстайл» состоялось <b>25 запусков сервисов и новых версий</b>.</p>
+    <footer><span>Стратегия Банка, с. 50 · «Freedom — платформа национального масштаба», ноябрь 2026, с. 2 · Отчёт SuperApp на 3 декабря 2026 года.</span><b>50</b></footer>
+  </section>
 
-<section class="slide">
-<header><span class="section-name">Freedom SuperApp · Управление результатом</span><span class="brand" aria-label="Freedom Bank"></span></header>
-<h2>Как Банк оценит результат</h2>
-<p class="subtitle">Предлагаемые показатели для ежеквартального обзора. Базу и целевые значения по каждому сценарию владельцы продуктов и финансовая команда фиксируют в I квартале 2027 года.</p>
-<div class="score-layout"><div class="north"><span class="kicker">Основной показатель</span><h3>Повторное использование</h3>
-<p>Какая доля клиентов вернулась в следующем месяце и снова выполнила операцию? В расчёт берём клиентов с успешной операцией в исходном месяце.</p>
-<div class="measure"><span>Считать по уникальным клиентам. Отдельно смотреть банковские операции и заказы в сервисах партнёров.</span></div></div>
-<div>
-<div class="metric"><h3>Самообслуживание</h3><p>Доля начатых операций, завершённых без сотрудника. Дополнительно — число обращений по той же задаче на 1 000 попыток.</p></div>
-<div class="metric"><h3>Эффект персонализации</h3><p>Разница в доле покупателей между тестовой и контрольной группами за одинаковый период, в процентных пунктах.</p></div>
-<div class="metric"><h3>Экономика сервиса</h3><p>Доход Банка от сервиса за вычетом переменных затрат, включая кешбэк, субсидии и поддержку. Оборот заказов (GMV) учитывается отдельно.</p></div>
-<div class="metric"><h3>Скорость интеграции</h3><p>Медианное число дней от принятия полной заявки партнёра до первой успешной операции клиента.</p></div>
-<div class="metric"><h3>Надёжность</h3><p>Доля технических отказов и время восстановления. Разбор инцидентов учитывается при решении о расширении сервиса.</p></div>
-</div></div>
-<footer><span>«Продуктовая работа в Freedom SuperApp», с. 3–5 · CVM за I полугодие 2026 года, с. 6, 13 и 25.</span><span class="folio">5 / 6</span></footer></section>
-
-<section class="slide">
-<header><span class="section-name">Freedom SuperApp · Дорожная карта</span><span class="brand" aria-label="Freedom Bank"></span></header>
-<h2>Приоритеты на 2027–2029 годы</h2>
-<p class="subtitle">Ориентир аудитории на 2027 год — 10 млн пользователей SuperApp.</p>
-<div class="road">
-<div class="stage"><div class="year">2027</div><h3>Повысить качество частых операций</h3><p class="actions">Ввести единый стандарт подтверждения операций, восстановления после сбоев и передачи в поддержку. Начать с переводов, eSIM и записи к врачу.</p>
-<div class="decision"><b>Критерий перехода</b><p>Растёт доля клиентов, завершивших задачу самостоятельно. Частота технических отказов остаётся в пределах допуска.</p></div></div>
-<div class="stage"><div class="year">2028</div><h3>Увеличить долю повторных покупок</h3><p class="actions">Персонализировать предложения, начав с билетов, eSIM и страховок. Ускорить запуск партнёров через шину Boxo и стандарты Product Layer.</p>
-<div class="decision"><b>Критерий перехода</b><p>Конверсия выше, чем в контрольной группе. Клиенты возвращаются чаще. Срок интеграции партнёров сокращается.</p></div></div>
-<div class="stage"><div class="year">2029</div><h3>Расширить сервисы с доказанной отдачей</h3><p class="actions">Переносить прибыльные сценарии в смежные категории. До выхода на новый рынок проверить спрос, стоимость обслуживания и местные требования.</p>
-<div class="decision"><b>Критерий инвестиций</b><p>Доход сервиса покрывает переменные затраты. Нагрузочные тесты и проверка ИБ пройдены.</p></div></div>
-</div>
-
-<footer><span>Ориентир аудитории — «Freedom — платформа национального масштаба», ноябрь 2026 года, с. 2. Этапы и критерии предложены для стратегии.</span><span class="folio">6 / 6</span></footer></section>
-</body></html>
+  <section class="slide">
+    <header><span class="chapter">9. Стратегия развития цифровых и дистанционных каналов</span><img class="logo" src="strategy-assets/freedom-bank.png" alt="Freedom Bank"></header>
+    <h1>Приоритеты развития SuperApp на 2027–2029 годы</h1>
+    <p class="lead">На горизонте трёх лет Банк планирует расширить сеть отраслевых партнёров SuperApp и вывести на рынок совместные финансовые и нефинансовые предложения.</p>
+    <ol class="roadmap">
+      <li><div class="year">2027</div><h2>Сформировать портфель мини-экосистем</h2><p>Развивать «Моё здоровье» и «Моё авто». Подготовить концепцию «Мой дом» и определить круг партнёров для нового направления.</p></li>
+      <li><div class="year">2028</div><h2>Объединить предложения Банка и партнёров</h2><p>Расширять состав услуг внутри мини-экосистем. Использовать единый профиль и программу лояльности, чтобы предложения учитывали потребности клиента в каждой сфере.</p></li>
+      <li><div class="year">2029</div><h2>Расширить охват экосистемы Freedom</h2><p>Привлекать новых отраслевых партнёров и распространять востребованные предложения на более широкую аудиторию. Увеличивать вклад партнёрских направлений в доход Банка.</p></li>
+    </ol>
+    <p class="horizon"><b>10 млн пользователей SuperApp</b> — ориентир Банка на 2027 год.</p>
+    <footer><span>Ориентир по аудитории — «Freedom — платформа национального масштаба», ноябрь 2026, с. 2. Этапы развития предложены для стратегии.</span><b>51</b></footer>
+  </section>
+</body>
+</html>

@@ -1,4 +1,5 @@
 """Build the offline partner analytics workspace from the maintained modules."""
+import argparse
 import base64
 import json
 import re
@@ -36,7 +37,8 @@ class SourceAssets(HTMLParser):
             self.current = None
 
 
-def main():
+def main(hub=False):
+    hub_src = ROOT / "scripts/analytics-hub"
     assets = SourceAssets()
     assets.feed((DOCS / 'sources/product-layer-analytics-2026-12-08.html').read_text())
     if not all(key in assets.assets for key in ('tpl', 'tpl-tun')):
@@ -56,9 +58,19 @@ def main():
         data = base64.b64encode((references / filename).read_bytes()).decode('ascii')
         assets.assets['lesson-' + key] = f'data:{mime};base64,{data}'
     assets.assets['lesson-esim'] = base64.b64encode((references / 'esim-dashboard.html').read_bytes()).decode('ascii')
-    source = (SRC / 'shell.html').read_text()
-    scripts = [*MODULES, *('lessons/' + name for name in MODULES), 'onboarding', 'learning', 'workspace']
+    source = ((hub_src if hub else SRC) / 'shell.html').read_text()
+    if hub:
+        css += '\n' + '\n'.join((hub_src / f'{name}.css').read_text()
+                                for name in ('hub', 'connect', 'insights', 'assistant'))
+        wave = base64.b64encode((hub_src / 'assets/assistant-wave.webp').read_bytes()).decode('ascii')
+        css = css.replace('/*@WAVE@*/', wave)
+    scripts = [*MODULES, *('lessons/' + name for name in MODULES), 'onboarding', 'learning']
+    if not hub:
+        scripts.append('workspace')
     js = '\n'.join((SRC / (name + '.js')).read_text() for name in scripts)
+    if hub:
+        js += '\n' + '\n'.join((hub_src / f'{name}.js').read_text()
+                               for name in ('connect', 'insights', 'assistant', 'hub'))
     def escape_script(script):
         return re.sub(r'</script', lambda _: r'<\/script', script, flags=re.I)
     for name, value in {
@@ -70,8 +82,11 @@ def main():
         source = source.replace(f'/*@{name}@*/', value)
     licenses = '\n\n'.join((vendor / f).read_text() for f in ['inter-LICENSE.txt','jszip-LICENSE.markdown'])
     source = source.replace('</body>', '<script type="text/plain" id="third-party-licenses">' + escape_script(licenses) + '</script>\n</body>')
-    (DOCS / 'product-layer-analytics.html').write_text(source)
+    filename = 'product-layer-analytics-hub.html' if hub else 'product-layer-analytics.html'
+    (DOCS / filename).write_text(source)
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--hub', action='store_true', help='Build the three-section partner workspace')
+    main(hub=parser.parse_args().hub)

@@ -134,6 +134,30 @@
     ['Спящие', 'Не заходили в SuperApp более 30 дней', (x) => x.act === 3]
   ];
 
+  function matchesFilters(row, filters) {
+    return (
+      (!filters.gender || filters.gender === row.g) &&
+      (!filters.age || String(row.a) === filters.age) &&
+      (!filters.city || String(row.c) === filters.city) &&
+      (!filters.activity || (filters.activity === 'mau' ? row.act < 3 : row.act === 3))
+    );
+  }
+
+  // A demo ID identifies one stable position in the synthetic dataset, across all filters.
+  function selectDemoSegment(filters, group, includeIds = false) {
+    users ||= createUsers();
+    const definition = group ? segmentDefs.find(([title]) => title === group) : null;
+    const ids = [];
+    let size = 0;
+    if (group && !definition) return { size, ids };
+    users.forEach((row, index) => {
+      if (!matchesFilters(row, filters) || (definition && !definition[2](row))) return;
+      size++;
+      if (includeIds) ids.push('DEMO-ARB-' + String(index + 1).padStart(5, '0'));
+    });
+    return { size, ids: size >= MIN_GROUP ? ids : [] };
+  }
+
   function analyze(rows) {
     const ageRows = ages.map((name, i) => [
       name,
@@ -574,13 +598,7 @@
       users ||= createUsers();
       const key = JSON.stringify(filterDefs.map(([name]) => filters[name] || ''));
       if (lastSelection?.key !== key) {
-        rows = users.filter(
-          (x) =>
-            (!filters.gender || filters.gender === x.g) &&
-            (!filters.age || String(x.a) === filters.age) &&
-            (!filters.city || String(x.c) === filters.city) &&
-            (!filters.activity || (filters.activity === 'mau' ? x.act < 3 : x.act === 3))
-        );
+        rows = users.filter((row) => matchesFilters(row, filters));
         lastSelection = { key, rows, data: rows.length >= MIN_GROUP ? analyze(rows) : null };
       }
       ({ rows, data } = lastSelection);
@@ -741,5 +759,5 @@
   }
 
   window.AnalyticsModules ||= {};
-  window.AnalyticsModules.reports = { render };
+  window.AnalyticsModules.reports = { render, selectDemoSegment };
 })();

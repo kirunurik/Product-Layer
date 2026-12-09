@@ -645,7 +645,6 @@
     setTimeout(() => URL.revokeObjectURL(objectURL), 30000);
   }
 
-
   function init(ctx) {
     const s = ctx.state;
     s.tables ||= [];
@@ -673,7 +672,8 @@
       contacts: false,
       purpose: false,
       preview: false,
-      busy: false
+      busy: false,
+      expandedFields: new Set()
     };
     let request = requests[s.requestedReport];
     if (request && s.showReceipt) {
@@ -769,29 +769,39 @@
       const docs = new Map();
       const missing = [];
       for (const kind of request?.kinds || []) {
-        const index = s.history.findIndex(snapshot => snapshot.tables.some(t => t.kind === kind));
+        const index = s.history.findIndex((snapshot) => snapshot.tables.some((t) => t.kind === kind));
         if (index >= 0) {
           if (!docs.has(index)) docs.set(index, []);
           docs.get(index).push(kind);
         } else if (!has(kind)) missing.push(kind);
       }
-      return {docs, missing};
+      return { docs, missing };
     }
 
     function reportContext() {
       if (!request) return '';
-      const {docs, missing} = preparedData();
+      const { docs, missing } = preparedData();
       const covered = [...docs.values()].flat().length === request.kinds.length;
       const prompt = missing.length
-        ? 'Добавьте ' + missing.map(k => signatures[k][0].toLowerCase()).join(' и ') + ' в заявку на перенос.'
-        : covered ? 'Документы подготовлены. Отчёт откроется после подтверждения переноса.'
-        : 'Схемы добавлены в черновик. Проверьте поля и сформируйте документ.';
+        ? 'Добавьте ' +
+          missing.map((k) => signatures[k][0].toLowerCase()).join(' и ') +
+          ' в заявку на перенос.'
+        : covered
+          ? 'Документы подготовлены. Отчёт откроется после подтверждения переноса.'
+          : 'Схемы добавлены в черновик. Проверьте поля и сформируйте документ.';
       return `<div class="tr-report-context"><div class="tr-request"><div><strong>Для отчёта «${escape(request.title)}»</strong><p>${escape(prompt)}</p></div>
         ${missing.length ? b('requested', missing.length > 1 ? 'Добавить обе схемы' : 'Взять схему', 'subtle') : ''}</div>
-        ${[...docs].map(([index, kinds]) => `<div class="tr-prev-doc"><div><strong>${escape(kinds.map(k => signatures[k][0]).join(' и '))}</strong><small>Заявка от ${escape(s.history[index].date)}</small></div>
-        ${b('archive-preview',ui.historicalPreview === index ? 'Скрыть' : 'Просмотр','subtle','data-index="'+index+'" aria-expanded="'+(ui.historicalPreview === index)+'"')}
-        ${b('download','Скачать DOCX','subtle','data-index="'+index+'"')}</div>
-        ${ui.historicalPreview === index ? preview(s.history[index]) : ''}`).join('')}</div>`;
+        ${[...docs]
+          .map(
+            ([
+              index,
+              kinds
+            ]) => `<div class="tr-prev-doc"><div><strong>${escape(kinds.map((k) => signatures[k][0]).join(' и '))}</strong><small>Заявка от ${escape(s.history[index].date)}</small></div>
+        ${b('archive-preview', ui.historicalPreview === index ? 'Скрыть' : 'Просмотр', 'subtle', 'data-index="' + index + '" aria-expanded="' + (ui.historicalPreview === index) + '"')}
+        ${b('download', 'Скачать DOCX', 'subtle', 'data-index="' + index + '"')}</div>
+        ${ui.historicalPreview === index ? preview(s.history[index]) : ''}`
+          )
+          .join('')}</div>`;
     }
 
     function controls() {
@@ -818,6 +828,19 @@
 
     function editor(t) {
       const guessed = reviewCount(t);
+      const fieldRows = t.fields.map(
+        (f, i) => `<div class="tr-grid-row">
+          <input aria-label="Название поля ${i + 1}" data-fid="${f.id}" data-col="name" value="${escape(f.name)}" placeholder="order_id" spellcheck="false">
+          <div class="tr-desc"><textarea aria-label="Значения поля ${i + 1}" rows="1" data-fid="${f.id}" data-col="desc" placeholder="Идентификатор заказа">${escape(f.desc)}</textarea>${f.source === 'guess' ? '<small>Проверьте описание из DDL</small>' : f.source === 'comment' ? '<small>Комментарий из DDL</small>' : ''}</div>
+          ${b('remove-field', '×', 'tr-icon', 'data-fid="' + f.id + '" aria-label="Удалить поле ' + (i + 1) + '"')}
+        </div>`
+      );
+      const rows =
+        fieldRows.length <= 8
+          ? fieldRows.join('')
+          : fieldRows.slice(0, 5).join('') +
+            `<details class="tr-extra-fields" data-extra="${t.id}" ${ui.expandedFields.has(t.id) ? 'open' : ''}>
+        <summary>Остальные поля (${fieldRows.length - 5})</summary><div class="tr-grid-rows">${fieldRows.slice(5).join('')}</div></details>`;
       return `<div class="tr-editor">
         <div class="tr-fields">
           <label class="field"><span>Название таблицы</span><input spellcheck="false" data-table-field="name" value="${escape(t.name)}" placeholder="orders" required></label>
@@ -827,22 +850,14 @@
         <div class="tr-list-title"><strong>Поля таблицы</strong>${b('paste', 'Вставить из Excel', 'subtle', 'aria-expanded="' + ui.paste + '"')}</div>
         ${ui.paste ? `<div class="tr-import"><label class="field"><span>Название и описание поля, по одному полю в строке</span><textarea data-paste rows="3" placeholder="order_id — Идентификатор заказа&#10;amount — Сумма в тенге">${escape(t.pasteDraft || '')}</textarea></label><p class="muted">Подойдут два столбца из Excel или строки с тире и двоеточием.</p>${b('apply-paste', 'Добавить поля', 'primary')}</div>` : ''}
         <div class="tr-grid-headers" aria-hidden="true"><span>Название</span><span>Значения поля</span></div>
-        <div class="tr-grid-rows">${t.fields
-          .map(
-            (f, i) => `<div class="tr-grid-row">
-          <input aria-label="Название поля ${i + 1}" data-fid="${f.id}" data-col="name" value="${escape(f.name)}" placeholder="order_id" spellcheck="false">
-          <div class="tr-desc"><textarea aria-label="Значения поля ${i + 1}" rows="1" data-fid="${f.id}" data-col="desc" placeholder="Идентификатор заказа">${escape(f.desc)}</textarea>${f.source === 'guess' ? '<small>Проверьте описание из DDL</small>' : f.source === 'comment' ? '<small>Комментарий из DDL</small>' : ''}</div>
-          ${b('remove-field', '×', 'tr-icon', 'data-fid="' + f.id + '" aria-label="Удалить поле ' + (i + 1) + '"')}
-        </div>`
-          )
-          .join('')}</div>
+        <div class="tr-grid-rows">${rows}</div>
         <div class="tr-command tr-editor-end">${b('field', '+ Добавить поле', 'subtle')}${guessed ? b('review', 'Описания проверены', 'subtle', 'data-review') : ''}${b('remove-table', 'Удалить таблицу', 'subtle tr-danger')}</div>
       </div>`;
     }
 
     function tablePanel() {
       const count = s.tables.reduce((sum, t) => sum + fieldsUsed(t).length, 0);
-      return `<section class="panel tr-section"><div class="tr-heading"><div><h2>Таблицы для передачи</h2><p>${s.tables.length ? escape(tableCount(s.tables.length) + ' · ' + fieldCount(count)) : 'Добавьте структуру базы из файла DDL, SQL-запроса или вручную.'}</p></div></div>
+      return `<section class="panel tr-section"><div class="tr-heading"><div><h2>Таблицы для передачи</h2><p>${s.tables.length ? escape(tableCount(s.tables.length) + ' · ' + fieldCount(count)) : 'Добавьте структуру своей базы из SQL-файла или выберите готовую схему ниже.'}</p></div>${s.tables.length ? b('to-request', 'К заявке ↓', 'subtle') : ''}</div>
         ${controls()}
         ${ui.undo ? `<div class="tr-undo">Удалено: ${escape(ui.undo.label)} ${b('undo', 'Отменить', 'subtle')}</div>` : ''}
         ${s.tables.length ? `<div class="tr-switch" aria-label="Таблицы в заявке">${s.tables.map((t, i) => b('switch', escape(t.name || 'Таблица ' + (i + 1)), t.id === current().id ? 'tr-selected' : 'subtle', 'data-tid="' + t.id + '" aria-pressed="' + (t.id === current().id) + '"')).join('')}</div>${editor(current())}` : ''}</section>`;
@@ -854,20 +869,23 @@
         sales: 'Продажи и повторные покупки',
         costs: 'Финансовая модель вместе с продажами'
       };
-      const symbols={
-        users:'<circle cx="9" cy="8" r="3"/><path d="M3 18c0-3 2.4-5 6-5s6 2 6 5m1-13c3 1 3 5 0 6m1 3c2 .5 3 2 3 4"/>',
-        sales:'<path d="M4 8h16l-2 11H6L4 8Zm4 0a4 4 0 0 1 8 0"/>',
-        costs:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16m-5 4h5"/>'
+      const symbols = {
+        users:
+          '<circle cx="9" cy="8" r="3"/><path d="M3 18c0-3 2.4-5 6-5s6 2 6 5m1-13c3 1 3 5 0 6m1 3c2 .5 3 2 3 4"/>',
+        sales: '<path d="M4 8h16l-2 11H6L4 8Zm4 0a4 4 0 0 1 8 0"/>',
+        costs: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16m-5 4h5"/>'
       };
       return `<section class="panel tr-section"><div class="tr-heading"><div><h2>Готовые схемы</h2><p>Выберите схему, чтобы добавить таблицу с заполненными полями.</p></div></div>
-        <div class="tr-starters">${['users', 'sales', 'costs'].map(k=>{
-          const [label,sqlName,,rows]=signatures[k];
-          return `<button type="button" class="tr-starter" data-action="template" data-kind="${k}" aria-label="Взять схему: ${escape(label)}">
+        <div class="tr-starters">${['users', 'sales', 'costs']
+          .map((k) => {
+            const [label, sqlName, , rows] = signatures[k];
+            return `<button type="button" class="tr-starter" data-action="template" data-kind="${k}" aria-label="Взять схему: ${escape(label)}">
           <span class="tr-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65">${symbols[k]}</svg></span>
           <span class="tr-card-name"><strong>${escape(label)}</strong><small>${escape(descriptions[k])}</small></span>
           <span class="tr-starter-cols"><code>${escape(sqlName)}</code><small>${fieldCount(rows.length)}</small></span><span class="tr-card-arrow" aria-hidden="true">+</span>
           </button>`;
-        }).join('')}</div></section>`;
+          })
+          .join('')}</div></section>`;
     }
 
     function details() {
@@ -900,20 +918,34 @@
 
     function receipt() {
       const latest = s.history[0];
-      return `<section class="panel tr-section"><div class="tr-receipt"><span aria-hidden="true">✓</span><div><h2>Заявка сформирована</h2><p>Передайте документ команде DWH FHO. После подтверждения переноса соответствующие отчёты станут доступны.</p></div></div>
+      return `<section class="panel tr-section"><div class="tr-receipt"><span aria-hidden="true">✓</span><div><h2>Заявка сформирована</h2><p>Подпишите документ и направьте его команде DWH FHO. После подтверждения переноса соответствующие отчёты станут доступны.</p></div></div>
       <div class="tr-file"><strong>${escape(latest.tables.map((t) => t.name).join(', '))}</strong><small>${escape(latest.date)} · ${escape(tableCount(latest.tables.length))} · DOCX</small></div>
-      <div class="tr-command">${b('download', 'Скачать ещё раз', 'primary', 'data-index="0"')}${b('reports', requests[latest.reportOrigin] ? 'К отчёту «'+escape(requests[latest.reportOrigin].title)+'»' : 'К отчётам', 'subtle')}${b('edit', 'Изменить заявку', 'subtle')}${b('new', 'Новая заявка', 'subtle')}</div></section>`;
+      <div class="tr-command">${b('download', 'Скачать ещё раз', 'primary', 'data-index="0"')}${b('reports', requests[latest.reportOrigin] ? 'К отчёту «' + escape(requests[latest.reportOrigin].title) + '»' : 'К отчётам', 'subtle')}${b('edit', 'Изменить заявку', 'subtle')}${b('new', 'Новая заявка', 'subtle')}</div></section>`;
     }
 
     function paint(focusSel) {
       const receiptView = s.showReceipt && s.history.length;
       const archived = !receiptView && request && !s.tables.length && !preparedData().missing.length;
-      const documents = archived ? `<section class="panel tr-section"><div class="tr-heading"><h2>Документы для передачи</h2></div>${reportContext()}<div class="tr-command">${b('reports','К отчёту «'+escape(request.title)+'»','subtle')}${b('new','Новая заявка','subtle')}</div></section>` : '';
-      const content = receiptView ? receipt() : archived ? documents : tablePanel() + (s.tables.length ? details() : starters());
+      const documents = archived
+        ? `<section class="panel tr-section"><div class="tr-heading"><h2>Документы для передачи</h2></div>${reportContext()}<div class="tr-command">${b('reports', 'К отчёту «' + escape(request.title) + '»', 'subtle')}${b('new', 'Новая заявка', 'subtle')}</div></section>`
+        : '';
+      const content = receiptView
+        ? receipt()
+        : archived
+          ? documents
+          : tablePanel() + (s.tables.length ? details() : starters());
       root.innerHTML = `<div class="tr-work">${content}
         ${ui.error ? '<div class="tr-error" role="alert">' + escape(ui.error) + '</div>' : ''}
         ${s.history.length && !archived && (!receiptView || s.history.length > 1) ? history() : ''}</div>`;
-      if (focusSel) root.querySelector(focusSel)?.focus();
+      if (focusSel) {
+        const target = root.querySelector(focusSel);
+        const fold = target?.closest('details[data-extra]');
+        if (fold) {
+          fold.open = true;
+          ui.expandedFields.add(fold.dataset.extra);
+        }
+        target?.focus();
+      }
     }
 
     function change() {
@@ -963,6 +995,15 @@
     }
 
     paint();
+    root.addEventListener(
+      'toggle',
+      ({ target }) => {
+        if (!target.matches?.('details[data-extra]')) return;
+        if (target.open) ui.expandedFields.add(target.dataset.extra);
+        else ui.expandedFields.delete(target.dataset.extra);
+      },
+      true
+    );
     root.addEventListener('input', (event) => {
       const el = event.target,
         t = current();
@@ -1036,6 +1077,14 @@
       let focus;
       try {
         switch (action) {
+          case 'to-request': {
+            const next = root.querySelector(
+              ui.contacts && !allContacts() ? '[data-contact="name"]' : '[data-action="generate"]'
+            );
+            next?.focus({ preventScroll: true });
+            root.querySelector('.tr-details')?.scrollIntoView({ block: 'start' });
+            return;
+          }
           case 'upload':
             root.querySelector('[data-file]').click();
             return;

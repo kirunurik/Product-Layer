@@ -1,4 +1,5 @@
 """Regression checks for the offline analytics workspace (Python Playwright / Chromium)."""
+import re
 from pathlib import Path
 from shutil import which
 from zipfile import ZipFile
@@ -10,11 +11,17 @@ HTML = Path(__file__).resolve().parents[1] / 'docs/product-layer-analytics.html'
 ORIGIN = 'https://analytics.test/'
 
 
+def open_work(page):
+    page.locator('[data-learning-mode="work"]').click()
+
+
 def drafts_and_skip_link(context):
     access = context.new_page()
     data = context.new_page()
     access.goto(ORIGIN + '#access')
     data.goto(ORIGIN + '#transfer')
+    open_work(access)
+    open_work(data)
     access.get_by_role('checkbox', name='Amplitude').check()
     name = access.locator('[data-group="applicant"][data-key="name"]')
     name.fill('Сауле Тестова')
@@ -74,6 +81,7 @@ def onboarding_progress(context):
     expect(page.locator('#progress-dialog li')).to_have_count(9)
     page.keyboard.press('Escape')
 
+    open_work(page)
     page.get_by_role('checkbox', name='Amplitude').check()
     expect(progress).to_have_attribute('aria-valuenow', '1')
     for key, value in {
@@ -101,7 +109,7 @@ def onboarding_progress(context):
 def responsive_journey(context):
     page = context.new_page()
     page.goto(ORIGIN)
-    for width in (320, 390, 768, 1440):
+    for width in (320, 390, 501, 701, 768, 1440):
         page.set_viewport_size({'width': width, 'height': 900})
         for section in ('access', 'transfer', 'taxonomy'):
             page.locator(f'#stepper a[href="#{section}"]').click()
@@ -109,16 +117,137 @@ def responsive_journey(context):
             expect(page.get_by_role('progressbar')).to_have_attribute('aria-valuenow', '0')
             expect(page.locator('#services li:visible')).to_have_count(4)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), (width, section)
+            if section == 'access':
+                page.locator('[data-learning-mode="learn"]').click()
+                page.locator('button[data-lesson-id]').last.scroll_into_view_if_needed()
+                page.evaluate('() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), (width, 'sticky header')
         page.locator('#reports-mode').click()
+        open_work(page)
         expect(page.get_by_role('heading', name='Портрет клиента', level=1)).to_be_visible()
         page.locator('#setup-mode').click()
+        open_work(page)
         expect(page.locator('[data-platform="amplitude"]')).to_be_visible()
+
+
+def expect_lesson_count(page, completed, total):
+    pattern = rf'(?<!\d){completed}\s*(?:из|/)\s*{total}(?!\d)'
+    expect(page.locator('[data-learning-count]')).to_have_text(re.compile(pattern, re.IGNORECASE))
+
+
+def learning_with_previous_draft(context):
+    context.add_init_script("""
+        const key = 'freedom.product-layer.analytics.workspace.1.access';
+        if (!localStorage.getItem(key)) {
+            localStorage.setItem(key, JSON.stringify({
+                revision: 1, touched: true, complete: false,
+                data: { status: 'draft', platforms: ['amplitude'], applicant: { name: 'Алия Тестова' } }
+            }));
+        }
+    """)
+    page = context.new_page()
+    page.goto(ORIGIN + '#access')
+    expect(page.locator('[data-learning-next]:visible')).to_have_count(1)
+    expect(page.locator('#progress-track')).to_have_attribute('aria-valuenow', '1')
+    topics = page.locator('button[data-lesson-id]:visible')
+    total = topics.count()
+    topics.last.click()
+    exercise = page.locator('.lesson-exercise:visible')
+    exercise.locator('summary').click()
+    exercise.get_by_role('button', name='Сразу после получения второй подписи').click()
+    expect(exercise.locator('.lesson-answer')).to_contain_text('Попробуйте ещё раз')
+    exercise.get_by_role('button', name='После настройки и совместной проверки туннеля').click()
+    expect(exercise.locator('.lesson-answer')).to_contain_text('Верно')
+    expect_lesson_count(page, 0, total)
+    page.locator('[data-learning-next]:visible').click()
+    expect_lesson_count(page, 1, total)
+    expect(page.locator('[data-learning-next]:visible')).to_have_count(1)
+    open_work(page)
+    expect(page.get_by_role('checkbox', name='Amplitude')).to_be_checked()
+    expect(page.locator('[data-group="applicant"][data-key="name"]')).to_have_value('Алия Тестова')
+
+
+def lessons_and_practice(context):
+    page = context.new_page()
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.goto(ORIGIN)
+    progress = page.locator('#progress-track')
+    headers = page.locator('button[data-lesson-id]:visible')
+    active = page.locator('button[data-lesson-id][aria-expanded="true"]:visible')
+    advance = page.locator('[data-learning-next]:visible')
+
+    work_selectors = {
+        'access': '[data-platform="amplitude"]',
+        'transfer': '[data-action="manual"]',
+        'taxonomy': '[data-tax-action="add-screen"]',
+        'reports': '[data-rp-filter="city"]'
+    }
+    for section, work_selector in work_selectors.items():
+        if section == 'reports':
+            page.locator('#reports-mode').click()
+        elif section != 'access':
+            page.locator(f'#stepper a[href="#{section}"]').click()
+        expect(page.locator(f'button[id^="lesson-trigger-{section}-"]').first).to_be_visible()
+        expect(active).to_have_count(1)
+        total = headers.count()
+        assert total >= 3, f'{section} has only {total} lesson headers'
+        first_id = headers.first.get_attribute('data-lesson-id')
+        expect(active).to_have_attribute('data-lesson-id', first_id)
+        expect_lesson_count(page, 0, total)
+        expect(advance).to_have_count(1)
+
+        # Jump using the keyboard. Opening a topic doesn't mark it as studied.
+        last = headers.last
+        last_id = last.get_attribute('data-lesson-id')
+        last.focus()
+        page.keyboard.press('Enter')
+        expect(active).to_have_attribute('data-lesson-id', last_id)
+        expect_lesson_count(page, 0, total)
+        page.reload()
+        expect(active).to_have_attribute('data-lesson-id', last_id)
+        expect_lesson_count(page, 0, total)
+        headers.first.click()
+        for index in range(total):
+            expect(active).to_have_count(1)
+            expect(active).to_have_attribute('data-lesson-id', headers.nth(index).get_attribute('data-lesson-id'))
+            expect_lesson_count(page, index, total)
+            expect(advance).to_have_count(1)
+            advance.click()
+
+            # Both a visit to a different block and a reload retain the active topic.
+            if index == 0 and section == 'access':
+                page.locator('#stepper a[href="#transfer"]').click()
+                expect_lesson_count(page, 0, headers.count())
+                page.locator('#stepper a[href="#access"]').click()
+                page.reload()
+                expect_lesson_count(page, 1, total)
+        expect(advance).to_have_count(0)
+        expect(page.locator(work_selector).first).to_be_visible()
+        if section != 'reports':
+            expect(progress).to_have_attribute('aria-valuenow', '0')
+        page.locator('[data-learning-mode="learn"]').click()
+        expect_lesson_count(page, total, total)
+        expect(headers.first).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), section
+
+    # Changing modes must keep the form values and the course's independent count.
+    page.locator('#setup-mode').click()
+    open_work(page)
+    page.get_by_role('checkbox', name='Amplitude').check()
+    expect(progress).to_have_attribute('aria-valuenow', '1')
+    page.locator('[data-learning-mode="learn"]').click()
+    expect_lesson_count(page, headers.count(), headers.count())
+    open_work(page)
+    expect(page.get_by_role('checkbox', name='Amplitude')).to_be_checked()
 
 
 def main():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=which('chromium'))
-        for check in [drafts_and_skip_link, report_round_trip, onboarding_progress, responsive_journey]:
+        for check in [
+            drafts_and_skip_link, report_round_trip, onboarding_progress, responsive_journey,
+            lessons_and_practice, learning_with_previous_draft
+        ]:
             with browser.new_context() as context:
                 external = []
                 def offline(route):
@@ -131,7 +260,7 @@ def main():
                 check(context)
                 assert not external, external
         browser.close()
-    print('Analytics navigation, report handoff, drafts, onboarding progress and responsive layouts passed.')
+    print('Analytics navigation, report handoff, drafts, learning journeys, onboarding progress and responsive layouts passed.')
 
 
 if __name__ == '__main__':

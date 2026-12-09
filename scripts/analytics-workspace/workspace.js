@@ -66,6 +66,8 @@
     db,
     warningShown = false;
   const drafts = Object.keys(state.modules);
+  const study = Object.create(null);
+  let courseView;
   const known = Object.create(null);
   const localKey = (id) => STORAGE + '.' + id;
   function readLocal(key) {
@@ -132,6 +134,11 @@
           persistent = await loadStored(id);
         if (local) applyDraft(id, local);
         if (persistent) applyDraft(id, persistent);
+        const lessonKey = 'study.' + id;
+        study[id] =
+          [readLocal(localKey(lessonKey)), await loadStored(lessonKey)]
+            .filter((x) => x && Number.isFinite(x.revision))
+            .sort((a, b) => b.revision - a.revision)[0] || {};
       })
     );
   }
@@ -144,6 +151,9 @@
       complete: !!state.progress[id]
     };
     known[id] = revision;
+    writeSnapshot(id, record);
+  }
+  function writeSnapshot(id, record) {
     let localOK = false;
     try {
       localStorage.setItem(localKey(id), JSON.stringify(record));
@@ -162,6 +172,19 @@
     } catch {
       if (!localOK) storageWarning();
     }
+  }
+  function saveStudy(id, patch) {
+    const key = 'study.' + id;
+    const local = readLocal(localKey(key));
+    const before = local && local.revision > (study[id]?.revision || 0) ? local : study[id] || {};
+    const completed = [...new Set([...(before.completed || []), ...(patch.completed || [])])];
+    study[id] = {
+      ...before,
+      ...patch,
+      completed,
+      revision: Math.max(Date.now(), (before.revision || 0) + 1)
+    };
+    writeSnapshot(key, study[id]);
   }
   function save(page) {
     if (nodes.includes(page)) state.touched[page] = true;
@@ -214,9 +237,16 @@
     );
     const finished = model.done === model.total;
     if (inSetup)
-      $('#hero-instruction').textContent = finished
-        ? 'Все действия в кабинете выполнены. Подготовленные документы доступны в своих разделах.'
-        : step.hint;
+      $('#hero-instruction').textContent =
+        courseView?.mode() === 'learn'
+          ? {
+              access: 'Разберите, какие сервисы нужны команде и как получить к ним доступ.',
+              transfer: 'Проследите путь от таблиц партнёра до данных, на которых строится отчёт.',
+              taxonomy: 'Разберите событие на примере SuperApp и подготовьте разметку своего мини-приложения.'
+            }[current]
+          : finished
+            ? 'Все действия в кабинете выполнены. Подготовленные документы доступны в своих разделах.'
+            : step.hint;
     const nextStep = model.steps.find((item) => item.id === model.next);
     const resume = $('#hero-next');
     const canContinue =
@@ -334,18 +364,14 @@
           ? recommendation
           : 'access';
     current = next;
-    if (next === 'reports') {
-      const options = ['portrait', 'sales', 'finance'];
-      const selected = options.includes(detail)
-        ? detail
-        : options.includes(state.modules.reports.report)
-          ? state.modules.reports.report
-          : 'portrait';
-      if (state.modules.reports.report !== selected) {
-        state.modules.reports.report = selected;
-        saveDraft('reports');
-      }
-      if (detail !== selected) history.replaceState(null, '', '#reports/' + selected);
+    const options = ['portrait', 'sales', 'finance'];
+    const namedReport = next === 'reports' && options.includes(detail);
+    const explicitMode = namedReport || detail === 'work' ? 'work' : detail === 'learn' ? 'learn' : null;
+    const initialMode = explicitMode || study[next]?.mode || 'learn';
+    if (explicitMode && study[next]?.mode !== initialMode) saveStudy(next, { mode: initialMode });
+    if (namedReport && state.modules.reports.report !== detail) {
+      state.modules.reports.report = detail;
+      saveDraft('reports');
     }
     document.title =
       (next === 'reports' ? 'Отчёты' : pages[next].title + ' · Подключение') + ' · Product Layer';
@@ -353,30 +379,59 @@
     const stepperTop = $('#stepper').getBoundingClientRect().top;
     const root = $('#module-root');
     root.replaceChildren();
-    window.AnalyticsModules[next].render({
-      root,
-      state: state.modules[next],
-      appState: state,
-      save: () => save(next),
-      notify,
-      navigate,
-      requestTables,
-      complete: (value) => {
-        state.progress[next] = !!value;
-        save(next);
+    let mounted = false;
+    courseView = window.AnalyticsLearning.mount({
+      page: next,
+      initialMode,
+      read: () => study[next] || {},
+      write: (patch) => saveStudy(next, patch),
+      onMode(mode, interactive) {
+        $('#main').dataset.sectionMode = mode;
+        if (next === 'reports') {
+          const selected = options.includes(state.modules.reports.report)
+            ? state.modules.reports.report
+            : 'portrait';
+          const hash = mode === 'work' ? '#reports/' + selected : '#reports/learn';
+          if (location.hash !== hash) history[interactive ? 'pushState' : 'replaceState'](null, '', hash);
+        }
+        if (mode === 'work' && !mounted) {
+          mounted = true;
+          window.AnalyticsModules[next].render({
+            root,
+            state: state.modules[next],
+            appState: state,
+            save: () => save(next),
+            notify,
+            navigate,
+            requestTables,
+            complete: (value) => {
+              state.progress[next] = !!value;
+              save(next);
+            }
+          });
+        }
+        scheduleChrome();
       }
     });
     drawChrome();
     if (previous) {
       const sameWindow = previous !== 'reports' && next !== 'reports';
       const focus =
-        sameWindow && fromStepper ? $('#stepper [aria-current="step"]') : sameWindow ? root : $('#main');
+        sameWindow && fromStepper
+          ? $('#stepper [aria-current="step"]')
+          : sameWindow
+            ? courseView.mode() === 'learn'
+              ? $('#course-root')
+              : root
+            : $('#main');
       focus?.focus({ preventScroll: true });
       if (!sameWindow || page === 'overview') window.scrollTo(0, 0);
       else if (!fromStepper || stepperTop < 0) $('#stepper').scrollIntoView({ block: 'start' });
     }
   }
   function navigate(target) {
+    const [id, detail] = target.split('/');
+    if (drafts.includes(id) && detail !== 'learn') saveStudy(id, { mode: 'work' });
     if (location.hash === '#' + target) route();
     else location.hash = target;
   }
@@ -470,6 +525,15 @@
     });
     window.addEventListener('hashchange', route);
     window.addEventListener('storage', (event) => {
+      const learning = drafts.find((id) => event.key === localKey('study.' + id));
+      if (learning && event.newValue) {
+        const update = readLocal(event.key);
+        if (update && update.revision > (study[learning]?.revision || 0)) {
+          study[learning] = update;
+          if (current === learning) courseView?.refresh();
+        }
+        return;
+      }
       const id = drafts.find((key) => event.key === localKey(key));
       if (id && id !== current && event.newValue) {
         applyDraft(id, readLocal(event.key));

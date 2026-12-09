@@ -256,19 +256,18 @@
       )
       .join('');
     return (
-      '<section class="panel ac-panel"><div class="ac-row"><h3>Кому нужен доступ</h3></div>' +
       '<label class="ac-check"><input type="checkbox" data-self ' +
       (s.includeApplicant ? 'checked' : '') +
       '> Включить заявителя в список сотрудников</label>' +
       rows +
       '<button class="btn subtle ac-add" type="button" data-add>+ Добавить сотрудника</button>' +
-      '<div data-team-error class="ac-error" role="alert"></div></section>'
+      '<div data-team-error class="ac-error" role="alert"></div>'
     );
   }
 
   function network(s) {
     return (
-      '<section class="panel ac-panel"><h3>Настройка VPN-туннеля</h3><p class="muted ac-description">Эти параметры укажет сетевой инженер вашей компании. Мы перенесём их в банковскую анкету Excel.</p>' +
+      '<p class="muted ac-description">Эти параметры укажет сетевой инженер вашей компании. Мы перенесём их в банковскую анкету Excel.</p>' +
       '<div class="fields ac-fields">' +
       field('network', 'vpn', s.network.vpn, {
         label: 'Модель VPN-шлюза',
@@ -288,7 +287,7 @@
         placeholder: '10.10.20.15:443',
         multiline: true
       }) +
-      '</div><p class="muted ac-footnote">Каждую подсеть и адрес укажите с новой строки. Параметры шифрования уже есть в шаблоне банка.</p></section>'
+      '</div><p class="muted ac-footnote">Каждую подсеть и адрес укажите с новой строки. Параметры шифрования уже есть в шаблоне банка.</p>'
     );
   }
 
@@ -329,8 +328,97 @@
     );
   }
 
+  function formSections(s) {
+    const staff = systems(s).length > 0;
+    const sections = [
+      {
+        id: 'contact',
+        title: 'Заявитель',
+        hint: 'Контакты для заявки',
+        body: '<div class="fields ac-fields">' + baseDetails(s, staff) + '</div>'
+      }
+    ];
+    if (staff)
+      sections.push({
+        id: 'team',
+        title: 'Кому нужен доступ',
+        hint: 'Получатели выбранных платформ',
+        body: team(s)
+      });
+    if (needsTunnel(s))
+      sections.push({
+        id: 'network',
+        title: 'Настройка VPN-туннеля',
+        hint: 'Параметры для сетевых инженеров',
+        body: network(s)
+      });
+    const reason = staff
+      ? '<details class="ac-disclosure ac-purpose"><summary>Обоснование доступа</summary>' +
+        field('request', 'purpose', s.purpose, {
+          label: 'Для чего нужен доступ',
+          multiline: true,
+          wide: true,
+          rows: 3
+        }) +
+        '</details>'
+      : '';
+    sections.push({
+      id: 'check',
+      title: 'Проверьте заявку',
+      hint: staff ? 'Получатели и обоснование' : 'Контакты и параметры соединения',
+      body: reason + '<div data-preview>' + preview(s) + '</div>'
+    });
+    return sections;
+  }
+
+  function sectionFlow(s) {
+    const sections = formSections(s);
+    const current = sections.some((x) => x.id === s.formSection) ? s.formSection : 'contact';
+    return (
+      '<div class="panel ac-section-list">' +
+      sections
+        .map((item, i) => {
+          const next = sections[i + 1];
+          return (
+            '<details class="ac-form-section" data-form-step="' +
+            item.id +
+            '" ' +
+            (current === item.id ? 'open' : '') +
+            '>' +
+            '<summary><span class="ac-step-number" aria-hidden="true">' +
+            (i + 1) +
+            '</span><span><b>' +
+            item.title +
+            '</b><small>' +
+            item.hint +
+            '</small></span><span class="ac-step-feedback" aria-hidden="true"></span></summary><div class="ac-step-content">' +
+            item.body +
+            (next
+              ? '<button type="button" class="btn subtle ac-step-next" data-next-group="' +
+                next.id +
+                '">Далее · ' +
+                next.title +
+                ' →</button>'
+              : '') +
+            '</div></details>'
+          );
+        })
+        .join('') +
+      '</div>'
+    );
+  }
+
+  function revealField(el) {
+    if (!el) return;
+    const details = [];
+    for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+      if (parent.tagName === 'DETAILS') details.unshift(parent);
+    }
+    for (const group of details) group.open = true;
+    el.focus();
+  }
+
   function draft(s) {
-    const isStaff = systems(s).length > 0;
     const active = granted(s);
     const options = platforms
       .map((p) => {
@@ -386,27 +474,8 @@
       '</div></section>';
     if (!s.platforms.length)
       return html + (s.grantedPlatforms.length ? resourceList(s) + archiveList(s) : '') + '</form>';
+    html += sectionFlow(s);
     html +=
-      '<section class="panel ac-panel ac-person-sheet"><h3>Заявитель</h3>' +
-      '<div class="fields ac-fields">' +
-      baseDetails(s, isStaff) +
-      '</div></section>';
-    if (isStaff) html += team(s);
-    if (needsTunnel(s)) html += network(s);
-    if (isStaff)
-      html +=
-        '<details class="panel ac-panel ac-disclosure"><summary>Обоснование доступа<span class="muted">Можно изменить</span></summary>' +
-        field('request', 'purpose', s.purpose, {
-          label: 'Для чего нужен доступ',
-          multiline: true,
-          wide: true,
-          rows: 3
-        }) +
-        '</details>';
-    html +=
-      '<details class="panel ac-panel ac-disclosure"><summary>Предпросмотр заявки</summary><div data-preview>' +
-      preview(s) +
-      '</div></details>' +
       '<div class="ac-send ac-submit"><p class="muted" data-submit-note role="status"><b>' +
       escape(serviceNames(s)) +
       '</b><small>Заявку получит команда продуктовой аналитики банка.</small></p><button class="btn primary" type="submit">' +
@@ -576,23 +645,45 @@
     if (note.textContent !== text) note.textContent = text;
   }
 
+  function updateSectionErrors(section) {
+    if (!section) return;
+    const count =
+      section.querySelectorAll('[aria-invalid="true"]').length +
+      Number(Boolean(section.querySelector('[data-team-error]')?.textContent));
+    section.querySelector('.ac-step-feedback').textContent = count ? 'Ошибок: ' + count : '';
+  }
+
+  function errorsIn(section, s) {
+    let first = null;
+    for (const el of section.querySelectorAll('[data-group]')) {
+      if (mark(el) && !first) first = el;
+    }
+    const teamError = section.querySelector('[data-team-error]');
+    if (teamError) {
+      const missing = recipients(s).length === 0;
+      teamError.textContent = missing ? 'Добавьте получателя доступа или включите заявителя.' : '';
+      if (missing) first ||= section.querySelector('[data-self]');
+    }
+    updateSectionErrors(section);
+    return first;
+  }
+
+  function validateSection(section, s) {
+    const first = errorsIn(section, s);
+    if (first) revealField(first);
+    return !first;
+  }
+
   function validate(root, s) {
     root.dataset.attempted = 'true';
     let first = null;
-    for (const field of root.querySelectorAll('[data-group]')) {
-      if (mark(field) && !first) first = field;
-    }
-    if (systems(s).length && recipients(s).length === 0) {
-      root.querySelector('[data-team-error]').textContent =
-        'Добавьте получателя доступа или включите заявителя.';
-      first ||= root.querySelector('[data-self]');
+    for (const section of root.querySelectorAll('[data-form-step]')) {
+      const invalid = errorsIn(section, s);
+      if (!first && invalid) first = invalid;
     }
     updateSubmitNote(root);
-    if (!first) return true;
-    const collapsed = first.closest('details:not([open])');
-    if (collapsed) collapsed.open = true;
-    first.focus();
-    return false;
+    if (first) revealField(first);
+    return !first;
   }
 
   function updateField(s, el) {
@@ -807,6 +898,19 @@
     const draw = () => {
       root.innerHTML = s.status === 'draft' ? draft(s) : review(s);
       const host = root.firstElementChild;
+      const groups = host.querySelectorAll('[data-form-step]');
+      for (const group of groups) {
+        group.addEventListener('toggle', () => {
+          if (!group.open || !host.isConnected) return;
+          for (const other of groups) if (other !== group && other.open) other.open = false;
+          const key = group.dataset.formStep;
+          if (s.formSection !== key) {
+            s.formSection = key;
+            ctx.save();
+          }
+          if (key === 'check') group.querySelector('[data-preview]').innerHTML = preview(s);
+        });
+      }
       host.addEventListener('input', (event) => {
         const el = event.target;
         if (el.id === 'acc-return-reason' && el.value.trim()) {
@@ -817,6 +921,7 @@
         updateField(s, el);
         if (el.hasAttribute('aria-invalid')) {
           mark(el);
+          updateSectionErrors(el.closest('[data-form-step]'));
           updateSubmitNote(host);
         }
         const paper = host.querySelector('[data-preview]');
@@ -841,23 +946,30 @@
           if (!el.checked && !s.employees.length) s.employees.push(blankEmployee(s.applicant.co));
           ctx.save();
           draw();
-          root.querySelector('[data-self]').focus({ preventScroll: true });
+          revealField(root.querySelector('[data-self]'));
         }
       });
       host.addEventListener('click', async (event) => {
         const button = event.target.closest('button');
         if (!button) return;
-        if (button.hasAttribute('data-add')) {
+        if (button.hasAttribute('data-next-group')) {
+          const section = button.closest('[data-form-step]');
+          if (!validateSection(section, s)) return;
+          const next = host.querySelector('[data-form-step="' + button.dataset.nextGroup + '"]');
+          next.open = true;
+          section.open = false;
+          next.querySelector('summary').focus();
+        } else if (button.hasAttribute('data-add')) {
           const person = blankEmployee(s.applicant.co);
           s.employees.push(person);
           ctx.save();
           draw();
-          root.querySelector('[data-group="' + person.id + '"]').focus();
+          revealField(root.querySelector('[data-group="' + person.id + '"]'));
         } else if (button.hasAttribute('data-remove')) {
           s.employees = s.employees.filter((p) => p.id !== button.dataset.remove);
           ctx.save();
           draw();
-          root.querySelector('[data-add]').focus({ preventScroll: true });
+          revealField(root.querySelector('[data-add]'));
         } else if (button.hasAttribute('data-approve')) {
           const id = button.dataset.approve;
           if (!reviewers.some((reviewer) => reviewer.id === id)) return;

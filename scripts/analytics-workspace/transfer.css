@@ -443,3 +443,17 @@
   .tr-starter-cols {grid-column:2;grid-row:2;gap:10px;border:0;padding:0}
   .tr-starter-cols small {margin:0}
 }
+
+.tr-extra-fields {
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+}
+.tr-extra-fields > summary {
+  padding: 10px 2px;
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 550;
+}
+.tr-heading > [data-action='to-request'] {
+  flex: 0 0 auto;
+}

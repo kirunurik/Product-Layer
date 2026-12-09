@@ -33,7 +33,7 @@
       <h1 id="page-title">Подключение аналитики</h1>
       <p id="hero-instruction"></p>
       <div class="hero-progress">
-        <div class="progress-caption"><span>Общий прогресс</span><strong id="progress-percent">0%</strong></div>
+        <div class="progress-caption"><span>Прогресс подключения</span><strong id="progress-percent">0%</strong></div>
         <div id="progress-track" role="progressbar" aria-label="Прогресс подключения" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i></i></div>
         <div class="hero-actions"><button class="progress-count" id="progress-details" type="button" aria-haspopup="dialog"><span id="progress-count"></span><span data-icon="chevron"></span></button>
           <a class="hero-next" id="hero-next" hidden></a></div>
@@ -42,7 +42,11 @@
   </section>
   <nav id="stepper" class="stepper" aria-label="Этапы подключения"></nav>
   <div class="work-grid" id="work-grid">
-    <div id="module-root" tabindex="-1"></div>
+    <div id="module-column">
+      <div id="study-toolbar"></div>
+      <div id="course-root" tabindex="-1"></div>
+      <div id="module-root" tabindex="-1" hidden></div>
+    </div>
     <aside id="work-side" aria-label="Состояние подключения">
       <details class="service-panel" id="service-panel" open>
         <summary><span class="panel-label-icon" data-icon="connections"></span><span>Статус сервисов</span><small id="service-mobile-count"></small><span class="summary-chevron" data-icon="down"></span></summary>
@@ -52,6 +56,10 @@
     </aside>
   </div>
 </main>
+<dialog id="lesson-viewer" class="workspace-dialog lesson-viewer" aria-labelledby="lesson-view-title">
+  <div class="dialog-head"><h2 id="lesson-view-title"></h2><button type="button" class="icon-button" data-dismiss aria-label="Закрыть просмотр"><span data-icon="close"></span></button></div>
+  <div id="lesson-view-content"></div>
+</dialog>
 <dialog id="progress-dialog" class="workspace-dialog" aria-labelledby="progress-title">
   <div class="dialog-head"><div><h2 id="progress-title">Прогресс подключения</h2><p id="progress-summary"></p></div><button type="button" class="icon-button" data-dismiss aria-label="Закрыть прогресс"><span data-icon="close"></span></button></div>
   <div id="progress-list"></div>

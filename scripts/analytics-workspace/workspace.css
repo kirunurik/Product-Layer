@@ -1071,7 +1071,7 @@ code {
     width: 69%;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 840px) {
   .mast-inner {
     height: 60px;
     gap: 15px;
@@ -1104,6 +1104,8 @@ code {
   .search-button kbd {
     display: none;
   }
+}
+@media (max-width: 700px) {
   .hero-content {
     padding: 20px 23px;
   }
@@ -1141,10 +1143,7 @@ code {
     padding: 4px;
   }
 }
-@media (max-width: 500px) {
-  :root {
-    --edge: 13px;
-  }
+@media (max-width: 600px) {
   .mast-inner {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -1200,6 +1199,11 @@ code {
     border: 0;
     border-bottom: 2px solid var(--brand);
     box-shadow: none;
+  }
+}
+@media (max-width: 500px) {
+  :root {
+    --edge: 13px;
   }
   .content {
     padding-block: 12px 30px;

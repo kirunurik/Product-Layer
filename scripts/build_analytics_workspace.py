@@ -42,14 +42,23 @@ def main():
     if not all(key in assets.assets for key in ('tpl', 'tpl-tun')):
         raise ValueError('The original bank templates are missing.')
     vendor = SRC / 'vendor'
-    css = '\n'.join((SRC / (name + '.css')).read_text() for name in ['workspace', *MODULES])
+    css = '\n'.join((SRC / (name + '.css')).read_text() for name in ['workspace', *MODULES, 'learning'])
     for key, name in [('LATIN', 'latin'), ('CYR', 'cyrillic')]:
         font = base64.b64encode((vendor / f'inter-{name}.woff2').read_bytes()).decode('ascii')
         css = css.replace(f'/*@FONT_{key}@*/', font)
     hero = base64.b64encode((SRC / 'assets/layers.webp').read_bytes()).decode('ascii')
     css = css.replace('/*@HERO_IMAGE@*/', hero)
+    figures = {'tunnel': 'tunnel.png', 'appsflyer': 'appsflyer.png', 'dwh': 'dwh.png',
+               'amplitude': 'amplitude.png', 'profile': 'freedom-profile.jpeg'}
+    references = DOCS / 'assets/analytics'
+    for key, filename in figures.items():
+        mime = 'image/jpeg' if filename.endswith('.jpeg') else 'image/png'
+        data = base64.b64encode((references / filename).read_bytes()).decode('ascii')
+        assets.assets['lesson-' + key] = f'data:{mime};base64,{data}'
+    assets.assets['lesson-esim'] = base64.b64encode((references / 'esim-dashboard.html').read_bytes()).decode('ascii')
     source = (SRC / 'shell.html').read_text()
-    js = '\n'.join((SRC / (name + '.js')).read_text() for name in [*MODULES, 'onboarding', 'workspace'])
+    scripts = [*MODULES, *('lessons/' + name for name in MODULES), 'onboarding', 'learning', 'workspace']
+    js = '\n'.join((SRC / (name + '.js')).read_text() for name in scripts)
     def escape_script(script):
         return re.sub(r'</script', lambda _: r'<\/script', script, flags=re.I)
     for name, value in {

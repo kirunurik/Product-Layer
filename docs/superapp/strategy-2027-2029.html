@@ -99,18 +99,22 @@ footer .folio { color: #52645b; font-size: 15px; font-weight: 630; }
 .audience .arrow { color: #638273; font-size: 23px; }
 .takeaway { margin-top: 11px; padding: 12px 18px; background: #e0e9e8; border-radius: 6px; font-size: 17px; line-height: 1.38; }
 
-.ambition { padding: 10px 16px; margin-bottom: 10px; border-left: 5px solid var(--green); font-size: 17.5px; line-height: 1.34; }
-.ambition strong { color: var(--green); }
-.road { overflow: hidden; padding: 5px 12px 7px; }
-.road table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
-.road col:first-child { width: 15%; }
-.road thead th { padding: 6px 9px 7px; font-size: 16px; color: var(--muted); vertical-align: bottom; }
-.road thead th span { display: block; font-size: 24px; letter-spacing: -.7px; color: var(--green); }
-.road thead th small { display: block; font-size: 14px; font-weight: 560; line-height: 1.18; }
-.road tbody th, .road tbody td { border-top: 1px solid var(--line); padding: 8px 9px; vertical-align: middle; }
-.road tbody th { font-size: 18px; font-weight: 655; line-height: 1.27; color: #184e36; }
-.road tbody td { font-size: 16px; line-height: 1.31; }
-.road tbody tr:nth-child(odd) { background: #eff4f1; }
+.outlook { display: grid; grid-template-columns: 1fr 246px; padding: 16px 21px; gap: 25px; align-items: center; }
+.outlook h2, .domains h2, .strategy-note h2 { color: var(--green); }
+.outlook p { margin-top: 8px; font-size: 17.5px; line-height: 1.36; }
+.outlook aside { padding: 8px 0 8px 24px; border-left: 1px solid var(--line); }
+.outlook aside strong { display: block; color: var(--green); font-size: 38px; line-height: 1.12; letter-spacing: -1.3px; }
+.outlook aside span { display: block; color: var(--body); margin-top: 6px; font-size: 16px; line-height: 1.34; }
+.priorities { margin-top: 10px; display: grid; grid-template-columns: 1.24fr 1fr; gap: 12px; }
+.domains { padding: 15px 17px; }
+.domains h2 { margin-bottom: 8px; }
+.domain { padding: 7px 13px; }
+.domain + .domain { margin-top: 7px; }
+.domain h3 { font-size: 18px; }
+.domain p, .strategy-note p { margin-top: 5px; font-size: 16.6px; line-height: 1.34; }
+.strategy-notes { display: grid; grid-template-rows: auto auto; gap: 12px; }
+.strategy-note { padding: 14px 20px; }
+.strategy-note p { margin-top: 9px; }
 @media print { html,body { background: white; } .slide { margin: 0; } }
 </style>
 </head>
@@ -198,18 +202,23 @@ footer .folio { color: #52645b; font-size: 15px; font-weight: 630; }
 
 <section class="slide">
   <header><div class="chapter">9. Стратегия развития цифровых и дистанционных каналов</div><h1>SuperApp. Стратегия на 2027–2029 годы</h1><img class="logo" src="strategy-assets/freedom-bank.png" alt="Freedom Bank"></header>
-  <p class="ambition white">Ориентир на 2027 год — <strong>10 млн пользователей SuperApp</strong>. Мини-экосистемы будут развиваться на общей цифровой платформе Банка.</p>
-  <div class="road white"><table>
-    <colgroup><col><col><col><col></colgroup>
-    <thead><tr><th scope="col">Направление</th><th scope="col"><span>2027</span><small>Развитие продуктов и пилоты</small></th><th scope="col"><span>2028</span><small>Объединение услуг</small></th><th scope="col"><span>2029</span><small>Расширение охвата</small></th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Моё авто</th><td>Объединить профиль автомобиля, обязательные платежи и услуги для владельца в одном разделе.</td><td>Связать обслуживание и страхование автомобиля с финансовыми продуктами Банка.</td><td>Расширить сеть партнёров и сопровождать клиента на всём цикле владения, включая замену автомобиля.</td></tr>
-      <tr><th scope="row">Моё здоровье</th><td>Развивать действующий раздел. Расширить выбор клиник и медицинских услуг в SuperApp.</td><td>Связать услуги клиник, лабораторий и страховщиков в едином маршруте пациента.</td><td>Расширить предложения для семьи и сеть медицинских партнёров с учётом согласий каждого клиента.</td></tr>
-      <tr><th scope="row">Мой дом</th><td>Определить состав услуг и первых партнёров мини-экосистемы для покупки и содержания жилья.</td><td>При одобрении запустить направление с жилищными продуктами и услугами для собственника.</td><td>По итогам запуска расширять предложения по страхованию, обустройству и обслуживанию жилья.</td></tr>
-      <tr><th scope="row">Freedom AI</th><td>После аудита и согласования ИБ провести ограниченный пилот поиска услуг и консультаций в диалоге.</td><td>После пилота добавить подбор услуг и подготовку операций, которые подтверждает клиент.</td><td>Расширить проверенные функции AI на мини-экосистемы. Сложные запросы передавать специалисту.</td></tr>
-      <tr><th scope="row">Партнёрская платформа</th><td>Закрепить единые правила интеграции через Boxo и Product Layer, идентификации и обслуживания клиентов.</td><td>Связать предложения через Freedom ID, Profile, Campaign и общую программу лояльности.</td><td>Тиражировать удачные партнёрские модели в смежных категориях и расширять источники комиссионного дохода.</td></tr>
-    </tbody>
-  </table></div>
-  <footer><span>Предлагаемые этапы развития. Ориентир по аудитории — «Freedom — платформа национального масштаба», ноябрь 2026, с. 2.</span><span class="folio">51</span></footer>
+  <div class="outlook white">
+    <div><h2>Роль SuperApp в повседневной жизни клиентов</h2>
+      <p>Банк планирует развивать SuperApp вокруг долгосрочных потребностей человека и семьи. Объединив финансовые продукты и услуги партнёров в мини-экосистемы, Банк сможет сопровождать клиента и при крупных покупках, и в повседневной жизни.</p>
+    </div>
+    <aside><strong>10 млн</strong><span>пользователей SuperApp<br>Ориентир на 2027 год</span></aside>
+  </div>
+  <div class="priorities">
+    <article class="domains white"><h2>Развитие мини-экосистем</h2>
+      <div class="domain soft"><h3>Моё авто</h3><p>Сопровождать владельца от выбора автомобиля до его замены. Вопросы финансирования, страхования и обслуживания он сможет решать в одном месте.</p></div>
+      <div class="domain soft"><h3>Моё здоровье</h3><p>Развивать действующий раздел как сервис для всей семьи. Собрать предложения клиник, лабораторий и страховых партнёров так, чтобы человеку было проще выбрать, куда обратиться за помощью.</p></div>
+      <div class="domain soft"><h3>Мой дом</h3><p>Банк рассматривает возможность объединить жилищное финансирование и услуги для собственника. Так Банк сможет помогать клиенту и после покупки — в обустройстве и содержании жилья.</p></div>
+    </article>
+    <div class="strategy-notes">
+      <article class="strategy-note white"><h2>Роль Freedom AI в экосистеме</h2><p>Клиент сможет описать задачу своими словами. Ассистент объяснит условия, поможет сравнить предложения и выбрать следующий шаг. По итогам пилота Банк сможет перейти от консультаций к подготовке операций. Решение о выполнении операции останется за клиентом.</p></article>
+      <article class="strategy-note white"><h2>Партнёрская модель роста</h2><p>Отраслевые партнёры расширяют выбор услуг. Банк отвечает за общие правила обслуживания, защиту данных и программу лояльности. Востребованные услуги дают клиентам повод чаще возвращаться в SuperApp, а Банку — возможность увеличивать комиссионный доход от совместных продаж.</p></article>
+    </div>
+  </div>
+  <footer><span>Приоритеты развития на 2027–2029 годы. Ориентир по аудитории — «Freedom — платформа национального масштаба», ноябрь 2026, с. 2.</span><span class="folio">51</span></footer>
 </section>
 </body></html>

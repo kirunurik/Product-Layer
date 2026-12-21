@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="dark">
+<title>Freedom SuperApp · Доклад Совету директоров · 2026–2027</title>
+<style>
+@font-face{font-family:Onest;src:url(data:font/woff2;base64,@REGULAR@);font-weight:400 550}
+@font-face{font-family:Onest;src:url(data:font/woff2;base64,@BOLD@);font-weight:600 900}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--mint:#79f6d2;--fg:#f0f6f7;--dim:#9cadaf;--line:#263438;--panel:#111c21;--offset:166px}
+html,body{margin:0;min-height:100%;background:#070c11;color:var(--fg);font:500 14px/1.36 Onest,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 78% 5%,#0b242482,transparent 59%),radial-gradient(ellipse at 4% 100%,#12293969,transparent 52%),#070c11}
+button,a{color:inherit;font:inherit;border:none;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;border-radius:10px;letter-spacing:-.015em;padding:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#c2d0d4;transition:background-color .18s,color .18s;white-space:nowrap}
+button:hover{background:#ffffff0f;color:white}button:active{filter:brightness(.84)}button:disabled{opacity:.32;pointer-events:none}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+svg{display:block;width:20px;height:20px;flex:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7;fill:none}
+#app{min-height:100vh;min-height:100dvh;display:flex;gap:22px;align-items:center;justify-content:center;padding:0 20px}
+#deck{width:min(calc(100vw - 42px),calc((100vh - var(--offset)) * 16 / 9),1920px);width:min(calc(100vw - 42px),calc((100dvh - var(--offset)) * 16 / 9),1920px);max-width:100%;min-width:0;container-type:inline-size}
+#top,#controls,#progress,#bar,.tools,#tocHead,.row,.sideTop{display:flex;align-items:center}
+#top{justify-content:space-between;gap:8px;height:62px}
+#top button{height:37px;padding:0 12px}
+#chaptersButton{font-weight:600;border:1px solid #324343;color:#e4eeef}
+#chaptersButton svg{width:17px}
+#tabs{display:flex;gap:4px;align-items:center}
+#tabs button{font-size:14px;color:var(--dim);border-radius:24px}
+#tabs button[aria-current=true]{color:var(--mint);background:#78f3ce12}
+#tabs button:hover{color:white}
+#switch{color:#b7c8c9}
+#switch b{height:17px;width:29px;border-radius:12px;background:#34464b;position:relative}
+#switch b:after{content:'';display:block;width:11px;height:11px;background:#d8e7e8;border-radius:50%;position:absolute;top:3px;left:3px;transition:.22s}
+#switch[aria-pressed=true] b{background:var(--mint)}
+#switch[aria-pressed=true] b:after{background:#071f1a;left:15px}
+#stage{position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:#091418;box-shadow:0 22px 55px #0004;cursor:pointer;outline:1px solid #b0f5ec22;touch-action:manipulation}
+#stage video,#cover{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;display:block;pointer-events:none}
+#cover{opacity:1;transition:opacity .45s}
+#cover.off{opacity:0}
+#progress{gap:4px;height:28px}
+#progress button{flex:1;position:relative;min-width:0;height:25px;border-radius:0;background:transparent;transform:translateZ(0)}
+#progress button:before,#progress button:after{content:'';height:4px;border-radius:12px;background:#354549;width:100%;position:absolute;left:0;top:calc(50% - 2px);transition:height .17s,top .17s}
+#progress button:after{width:var(--pct,0%);background:var(--mint)}
+#progress button.seen:after{width:100%;background:#419d88}
+#progress button:hover:before,#progress button:hover:after{top:calc(50% - 3px);height:6px}
+#progress button[aria-current=true]:before{background:#376459}
+#progress button:hover:before{background:#8fb7ae}
+#bar{gap:12px;justify-content:space-between;padding-bottom:14px;height:62px}
+#controls,.tools{gap:4px}
+#bar button,.sideTop button,#tocHead button{height:40px;width:40px}
+#bar #main{padding:0 15px;min-width:127px;width:auto;font-weight:650;color:#06271f;background:var(--mint);border-radius:99px}
+#bar #main:hover{background:#acffe6}
+#main svg{width:17px}
+#bar #speed{font-variant-numeric:tabular-nums;min-width:46px}
+#bar #notesToggle{width:auto;padding:0 10px}
+#bar [aria-pressed=true]{background:#79f6d215;color:var(--mint)}
+#mobileNow{display:none}
+#now{min-width:0;display:flex;align-items:center;gap:12px;flex:auto;color:#d6e1e4;letter-spacing:-.012em}
+#count,#clock,#total,.code{font-size:13px;font-variant-numeric:tabular-nums}
+#count{color:var(--mint);padding-left:12px;border-left:1px solid var(--line);white-space:nowrap}
+#current{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#clock{color:#cfdcdf;white-space:nowrap}
+#total{color:#85969e}
+#nextCue{font-size:12px;font-weight:550;color:var(--dim);margin-right:5px}
+#bar #notesToggle svg{width:18px}
+#notes{width:340px;flex:none;padding:24px;background:#0f1a1e;border-radius:18px;border:1px solid var(--line);max-height:85vh;overflow:auto}
+.sideTop{justify-content:space-between;gap:12px}.eyebrow{font-weight:600;color:var(--mint);font-size:13px}
+#notes h2{font-size:24px;line-height:1.12;letter-spacing:-.045em;margin:26px 0 13px}
+#notes p{font-size:17px;color:#e4edec;line-height:1.52;margin:0}
+#notes .after{display:block;color:#99abae;padding-top:20px;margin-top:24px;border-top:1px solid #243436}
+#notes .after button{display:block;font-size:15px;white-space:normal;text-align:left;color:var(--mint);margin-top:5px}
+#peek{position:absolute;width:224px;z-index:4;border-radius:13px;overflow:hidden;background:#14272a;border:1px solid #416361;box-shadow:0 7px 27px #02090988;pointer-events:none;padding:5px}
+#peek img{width:100%;display:block;aspect-ratio:16/9;border-radius:9px}#peek div{font-size:13px;padding:7px 6px 4px}
+#toc{width:min(1140px,94vw);max-height:89vh;max-height:89dvh;border-radius:22px;background:#0b151a;color:var(--fg);padding:0;border:1px solid #314044;box-shadow:0 34px 100px #0009;scrollbar-color:#356354 transparent;overscroll-behavior:contain}
+#toc::backdrop{background:#01060ad4;backdrop-filter:blur(12px)}
+#tocHead{position:sticky;top:0;z-index:2;padding:18px 26px;background:#0c171cf9;border-bottom:1px solid #324344;justify-content:space-between}
+h1{margin:0;font-size:25px;letter-spacing:-.04em}h1 small{font-size:14px;letter-spacing:0;color:#95a9ab;margin-left:14px;font-weight:450}
+#tocBody{padding:8px 24px 27px}
+#toc h2{font-size:18px;margin:24px 0 12px;font-weight:600;color:var(--mint);letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.tiles button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:8px 8px 13px;border-radius:14px;border:1px solid var(--line);background:#101d22;white-space:normal;text-align:left;gap:8px}
+.tiles button:hover,.tiles button[aria-current=true]{border-color:#5bdbb8;background:#172e30;color:white}
+.row{gap:9px;padding:0 3px;align-items:baseline;line-height:1.22}
+.row .code{color:var(--mint)}
+.pic{position:relative;display:block}
+.pic img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:8px}
+.pic .code{position:absolute;right:5px;bottom:5px;font-size:11px;background:#010b10da;border-radius:5px;padding:2px 6px;color:#f4f9fa}
+#status{position:absolute;left:50%;top:12px;background:#0c1b22e8;color:white;font-size:14px;border:1px solid #46574f;max-width:93%;border-radius:15px;padding:9px 17px;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center}
+#error{z-index:6;position:absolute;inset:0;background:#0e1c21ef;display:grid;place-content:center;text-align:center;padding:30px}
+#error a{color:var(--mint);padding:10px}
+#app.screen{position:fixed;inset:0;z-index:30;padding:0;background:#000}
+#app.screen>#deck{width:100%;max-width:none}
+.screen #top,.screen #bottom{position:absolute;left:0;right:0;z-index:3;transition:opacity .25s}
+.screen #top{top:0;padding:8px 24px 22px;height:85px;background:linear-gradient(#04080df5,#04080db3,transparent)}
+.screen #bottom{bottom:0;padding:20px 24px 0;background:linear-gradient(transparent,#05090eea 34%,#05090e)}
+.screen #stage{height:100dvh;width:100%;border-radius:0;outline:none;box-shadow:none}
+.screen.idle #top,.screen.idle #bottom{opacity:0;pointer-events:none}
+.screen.idle #stage{cursor:none}
+.screen #notes{display:none}
+@container (max-width:1000px){#top button{padding:0 8px}#tabs button{font-size:13px}#bar #notesToggle span,#total{display:none}#bar #notesToggle{width:40px}#now{gap:9px}#top{height:54px}}
+@container (max-width:860px){#current,#tabs button:nth-child(2),#tabs button:nth-child(5){display:none}#switch{font-size:13px}#bar{gap:4px}#progress{gap:3px}#bar #main{min-width:103px;font-size:13px}#count{border:none;padding:0}#now{justify-content:center}}
+@container (max-width:670px){#bar #main{min-width:0;width:42px;padding:0}#main span,#tabs button:not(:nth-child(3)),#now,#clock{display:none}#top button{font-size:12px;padding:0 7px}#bar button,#bar #notesToggle{width:33px;padding:0}#bar #speed{min-width:38px;font-size:13px}#controls,.tools{gap:1px}#progress{gap:2px}}
+@container (max-width:355px){#tabs,#bar #replay{display:none}#top button{padding:0 4px}}
+@media(max-width:900px){#app{padding:0 12px;flex-direction:column;gap:14px}#deck{width:min(calc(100vw - 24px),calc((100dvh - 124px) * 16 / 9))}#notes{width:min(98%,550px);margin-bottom:12px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){#tocHead{padding:13px 16px}#tocBody{padding:0 12px 20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}h1 small{display:none}.row{font-size:13px;gap:3px}.row .code{display:none}#stage{border-radius:10px}.screen #top,.screen #bottom{padding-left:8px;padding-right:8px}}
+@media(max-height:510px) and (orientation:landscape){#app:not(.screen){min-height:100dvh;justify-content:center;flex-direction:row}#deck{width:min(100%,calc((100dvh - 88px) * 16 / 9))}#top{height:40px}#top button{height:30px}#progress{height:12px}#bar{height:36px;padding:0}#bar button{height:33px}#notes{width:40vw;padding:12px}#notes p{font-size:14px}#notes h2{font-size:17px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:670px) and (orientation:portrait){
+#app:not(.screen) #mobileNow{display:flex;justify-content:space-between;gap:12px;color:#def9f1;font-size:14px;align-items:baseline;margin-bottom:14px}
+#mobileNow small{flex:none;font-size:12px;color:var(--mint);font-variant-numeric:tabular-nums}
+#bar #main{width:auto;padding:0 13px}
+#main span{display:inline;font-size:12px}
+#bar #replay{display:none}
+#bar{height:53px}
+}
+@media(max-width:367px) and (orientation:portrait){#main span{display:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<div id="deck">
+<header id="top">
+<button id="chaptersButton" data-icon="grid" title="Открыть оглавление (C)" aria-haspopup="dialog">Эпизоды</button>
+<nav id="tabs" aria-label="Разделы"></nav>
+<button id="switch" title="Останавливаться после каждого эпизода" aria-pressed="true"><b></b><span>По клику</span></button>
+</header>
+<div id="stage" aria-label="Показать или приостановить эпизод" role="button" tabindex="0">
+<video id="movie" preload="auto" playsinline disablepictureinpicture></video>
+<img id="cover" alt="Freedom SuperApp. Итоги 2026 года и планы на 2027 год" src="@COVER@">
+<div id="status" role="status" hidden></div>
+<div id="error" hidden><strong>Браузер не смог воспроизвести видео.</strong><p>Откройте скачанный HTML в Chrome, Edge или Safari.</p><a id="save" download="Freedom-SuperApp.mp4">Сохранить видео отдельно</a></div>
+</div>
+<footer id="bottom">
+<nav id="progress" aria-label="Перейти к эпизоду"></nav>
+<div id="mobileNow"></div><div id="bar">
+<div id="controls">
+<button id="prev" data-icon="prev" title="Предыдущий эпизод (←)"></button>
+<button id="main"><span>Начать показ</span></button>
+<button id="next" data-icon="next" title="Следующий эпизод (→)"></button>
+<button id="replay" data-icon="restart" title="Повторить эпизод (R)"></button>
+</div>
+<div id="now" aria-live="polite"><span id="count"></span><span id="current"></span></div>
+<span id="clock"><span id="time">00:00</span><span id="total"> / 07:30</span></span>
+<div class="tools">
+<button id="speed" title="Темп воспроизведения">1×</button>
+<button id="sound" title="Музыка (M)"></button>
+<button id="notesToggle" data-icon="notes" title="Текст выступления (N)" aria-pressed="false"><span>Текст</span></button>
+<button id="full" title="На весь экран (F)"></button>
+</div>
+</div>
+</footer>
+</div>
+<aside id="notes" hidden>
+<div class="sideTop"><span class="eyebrow" id="cueNumber"></span><button id="closeNotes" data-icon="close" title="Закрыть текст"></button></div>
+<h2 id="cueTitle"></h2><p id="cueText"></p>
+<div class="after" id="cueAfter">Следующий эпизод<button id="cueNext"></button></div>
+</aside>
+<dialog id="toc" aria-labelledby="tocLabel">
+<div id="tocHead"><h1 id="tocLabel">Эпизоды<small>Выберите, с чего начать показ</small></h1><button data-icon="close" id="dismiss" title="Закрыть"></button></div>
+<div id="tocBody"></div>
+</dialog>
+<div id="peek" hidden><img alt=""><div></div></div>
+</main>
+<noscript>Для просмотра включите JavaScript и откройте скачанный файл в браузере.</noscript>
+<script id="chapters" type="application/json">@CHAPTERS@</script>
+<script id="source" type="application/octet-stream">@MEDIA@</script>
+<script>
+@PLAYER@
+</script>
+</body></html>

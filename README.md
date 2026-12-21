@@ -4,6 +4,8 @@
 
 [База знаний Freedom SuperApp](docs/superapp/README.md) — каталог презентаций, справок и исходных данных по продуктам и командам супераппа.
 
+[Доклад Совету директоров, HTML](docs/superapp/board-report-2026.html) · [Версия для чтения, PDF](docs/superapp/board-report-2026.pdf). Итоги 2026 года, нагрузка на команды и планы запуска Product Layer в 2027 году. В HTML есть план выступления, заметки и видео Freedom Profile.
+
 [Общий отчёт Freedom SuperApp от 3 декабря 2026 года](docs/shareholder-report.html) открывается одним HTML-файлом. Разделы идут в следующем порядке:
 
 1. [Лайфстайл](docs/shareholder-report.html#lifestyle) — 25 запусков сервисов за 2025–2026 годы, включая перепродажу билетов в «Афише».

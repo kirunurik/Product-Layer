@@ -4,7 +4,9 @@
 
 [База знаний Freedom SuperApp](docs/superapp/README.md) — каталог презентаций, справок и исходных данных по продуктам и командам супераппа.
 
-[Доклад Совету директоров, HTML](docs/superapp/board-report-2026.html) · [Версия для чтения, PDF](docs/superapp/board-report-2026.pdf). Итоги 2026 года, нагрузка на команды и планы запуска Product Layer в 2027 году. В HTML есть план выступления, заметки и видео Freedom Profile.
+**Выступление на Совете директоров.** [Видеопрезентация SuperApp, 2 мин 30 с](docs/video/superapp-board-2026.mp4) · [Реплики спикера с таймкодами, PDF](docs/video/superapp-board-2026-speaker.pdf) · [Русские субтитры, SRT](docs/video/superapp-board-2026.ru.srt). С 01:05 показан [обновлённый кабинет партнёра](docs/sources/partner-cabinet-2026-12-21.html). С 01:40 идёт запись сборки аудитории в Freedom Profile.
+
+Предыдущая версия для обсуждения структуры доклада доступна в [HTML](docs/superapp/board-report-2026.html) и [PDF](docs/superapp/board-report-2026.pdf). В HTML есть план выступления, заметки и видео Freedom Profile.
 
 [Общий отчёт Freedom SuperApp от 3 декабря 2026 года](docs/shareholder-report.html) открывается одним HTML-файлом. Разделы идут в следующем порядке:
 

@@ -1,5 +1,9 @@
 # История изменений Product Layer
 
+## 21 декабря 2026 — видео для выступления на Совете директоров
+
+Подготовили [фильм о SuperApp](docs/video/superapp-board-2026.mp4), [реплики спикера](docs/video/superapp-board-2026-speaker.pdf) и [субтитры](docs/video/superapp-board-2026.ru.srt). На основе [отчёта для акционера](docs/shareholder-report.html) и [плана из Notion](docs/sources/superapp/2026-12-21/Freedom_SuperApp_2026_Notion.pdf) связали результаты, нагрузку на команды и демонстрацию Product Layer. Сохранили [полученный HTML кабинета](docs/sources/partner-cabinet-2026-12-21.html) без изменений, добавили [исходники монтажа](scripts/board-film/README.md) и обновили оба оглавления. Предыдущая [презентация](docs/superapp/board-report-2026.html) осталась доступна.
+
 ## 21 декабря 2026 — выступление перед Советом директоров
 
 По [плану из Notion](docs/sources/superapp/2026-12-21/Freedom_SuperApp_2026_Notion.pdf) подготовили [отдельную HTML-презентацию](docs/superapp/board-report-2026.html) и [PDF](docs/superapp/board-report-2026.pdf) для согласования структуры. Итоги объединили в четыре слайда, чтобы связать нагрузку на команды с переходом к Product Layer. Для спикера добавили переходы, источники и список недостающих показателей. Обновили оглавление и [каталог SuperApp](docs/superapp/README.md). Приложенный HTML побайтно совпадает с [ранее сохранённым отчётом](docs/sources/superapp/2026-12-09/shareholder-report.html).

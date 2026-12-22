@@ -4,7 +4,9 @@
 
 [База знаний Freedom SuperApp](docs/superapp/README.md) — каталог презентаций, справок и исходных данных по продуктам и командам супераппа.
 
-**Выступление на Совете директоров.** [Интерактивный показ по клику, HTML](docs/video/superapp-board-2026-interactive.html) · [Непрерывное видео, 07:30](docs/video/superapp-board-2026-extended.mp4) · [Текст спикера, PDF](docs/video/superapp-board-2026-guide.pdf). В оглавлении 29 эпизодов. С 02:04 партнёр проходит подключение в Product Layer, с 04:52 видно, за счёт чего планируется сократить сроки.
+**Доклад Совету директоров по справке от 22 декабря.** [Показ по клику, HTML](docs/video/superapp-sd-2026.html) · [Фильм, 11:00](docs/video/superapp-sd-2026.mp4) · [Текст спикера, PDF](docs/video/superapp-sd-2026-speaker.pdf) · [Справка СД](docs/sources/superapp/2026-12-22/Freedom_SuperApp__СД_2026.pdf). В оглавлении 41 эпизод. После итогов SuperApp показано, как изменится работа с партнёрами. Кнопка «Демо» открывает кабинет с 07:15.
+
+**Предыдущий показ от 21 декабря.** [Интерактивный показ по клику, HTML](docs/video/superapp-board-2026-interactive.html) · [Непрерывное видео, 07:30](docs/video/superapp-board-2026-extended.mp4) · [Текст спикера, PDF](docs/video/superapp-board-2026-guide.pdf). В оглавлении 29 эпизодов. С 02:04 партнёр проходит подключение в Product Layer, с 04:52 видно, за счёт чего планируется сократить сроки.
 
 Короткая версия выступления · [Видеопрезентация SuperApp, 02:30](docs/video/superapp-board-2026.mp4) · [Реплики спикера с таймкодами, PDF](docs/video/superapp-board-2026-speaker.pdf) · [Русские субтитры, SRT](docs/video/superapp-board-2026.ru.srt). С 01:05 показан [обновлённый кабинет партнёра](docs/sources/partner-cabinet-2026-12-21.html). С 01:40 идёт запись сборки аудитории в Freedom Profile.
 

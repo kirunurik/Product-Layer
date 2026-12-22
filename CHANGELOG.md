@@ -1,5 +1,9 @@
 # История изменений Product Layer
 
+## 22 декабря 2026 — доклад для СД по обновлённой справке Freedom SuperApp
+
+Сохранили [справку СД](docs/sources/superapp/2026-12-22/Freedom_SuperApp__СД_2026.pdf). По разделу ACTUAL подготовили [автономный HTML с 41 эпизодом](docs/video/superapp-sd-2026.html), [фильм на 11 минут](docs/video/superapp-sd-2026.mp4), [текст выступления](docs/video/superapp-sd-2026-speaker.pdf) и [исходники](scripts/board-dec22/README.md). Обновили показатели на 1 декабря и целевой срок интеграции, добавили модель работы с партнёрами, планы по аналитике и CVM, Product Fest. Демонстрацию из [версии от 21 декабря](docs/video/superapp-board-2026-extended.mp4) перенесли в финал. Различия между справками отражены в [каталоге SuperApp](docs/superapp/README.md).
+
 ## 21 декабря 2026 — интерактивный показ для Совета директоров
 
 Увеличили продолжительность [фильма](docs/video/superapp-board-2026-extended.mp4) до 07:30. Добавили [автономный HTML с 29 эпизодами](docs/video/superapp-board-2026-interactive.html), [четыре страницы реплик](docs/video/superapp-board-2026-guide.pdf) и [исходники показа](scripts/board-show/README.md). Сняли работу с замечаниями, доступами, подключением Boxo и проверками в [кабинете партнёра](docs/sources/partner-cabinet-2026-12-21.html). Отделили план сокращения срока подключения от достигнутых показателей. Сохранили [короткую версию](docs/video/superapp-board-2026.mp4).

@@ -1,5 +1,9 @@
 # История изменений Product Layer
 
+## 22 декабря 2026 — остановки внутри глав доклада СД
+
+Разделили [фильм v3](docs/video/superapp-sd-2026-v3.mp4) на 30 фрагментов, чтобы выступающий мог отдельно показать кейсы CVM и каждый шаг партнёра. Добавили [HTML с тремя режимами показа](docs/video/superapp-sd-2026-30.html), [PowerPoint со встроенными роликами](docs/video/superapp-sd-2026-30.pptx), [PDF с репликами](docs/video/superapp-sd-2026-30-speaker.pdf) и [исходники сборки](scripts/board-cues/README.md). Предыдущий [показ по главам](docs/video/superapp-sd-2026-v3.html) сохранён.
+
 ## 22 декабря 2026 — пять глав для СД по структуре Кирилла
 
 Сохранили [PDF v3](docs/sources/superapp/2026-12-22/Freedom_SuperApp_СД_2026_v3.pdf). По его порядку собрали [десятиминутный фильм](docs/video/superapp-sd-2026-v3.mp4), [интерактивный показ](docs/video/superapp-sd-2026-v3.html) и [текст спикера](docs/video/superapp-sd-2026-v3-speaker.pdf). Объединили темы в пять глав, добавили три кейса CVM, переход к заявке и навигацию по репликам. [Исходники монтажа](scripts/board-v3/README.md) и [предыдущая версия](docs/video/superapp-sd-2026.html) доступны отдельно.

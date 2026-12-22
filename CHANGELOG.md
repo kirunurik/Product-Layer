@@ -1,5 +1,9 @@
 # История изменений Product Layer
 
+## 22 декабря 2026 — презентация СД без видео
+
+Сохранили [новую редакцию справки](docs/sources/superapp/2026-12-22/Freedom_SuperApp__СД_2026-2.pdf). Добавили [PowerPoint](docs/superapp/board-2026-static.pptx), [PDF](docs/superapp/board-2026-static.pdf) и [материалы сборки](scripts/board-static/README.md). Сохранили структуру справки, перенесли незаполненные показатели в приложение и заменили демонстрацию кабинета статичными экранами. [Предыдущая версия с видео](docs/video/superapp-sd-2026-30.pptx) доступна отдельно.
+
 ## 22 декабря 2026 — остановки внутри глав доклада СД
 
 Разделили [фильм v3](docs/video/superapp-sd-2026-v3.mp4) на 30 фрагментов, чтобы выступающий мог отдельно показать кейсы CVM и каждый шаг партнёра. Добавили [HTML с тремя режимами показа](docs/video/superapp-sd-2026-30.html), [PowerPoint со встроенными роликами](docs/video/superapp-sd-2026-30.pptx), [PDF с репликами](docs/video/superapp-sd-2026-30-speaker.pdf) и [исходники сборки](scripts/board-cues/README.md). Предыдущий [показ по главам](docs/video/superapp-sd-2026-v3.html) сохранён.

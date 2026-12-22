@@ -4,6 +4,8 @@
 
 [База знаний Freedom SuperApp](docs/superapp/README.md) — каталог презентаций, справок и исходных данных по продуктам и командам супераппа.
 
+**Совет директоров · обычная презентация без видео.** [PowerPoint](docs/superapp/board-2026-static.pptx) · [PDF](docs/superapp/board-2026-static.pdf) · [Справка от 22 декабря](docs/sources/superapp/2026-12-22/Freedom_SuperApp__СД_2026-2.pdf). 35 слайдов для выступления и два рабочих листа с недостающими показателями.
+
 **Совет директоров · 30 коротких видеослайдов.** [Показ по клику, HTML](docs/video/superapp-sd-2026-30.html) · [Презентация PowerPoint](docs/video/superapp-sd-2026-30.pptx) · [Заметки спикера, PDF](docs/video/superapp-sd-2026-30-speaker.pdf). Пять разделов v3 с остановкой после каждого фрагмента. Демонстрация кабинета занимает слайды 20–29.
 
 **Совет директоров · версия по структуре Кирилла.** [Показ по клику, HTML](docs/video/superapp-sd-2026-v3.html) · [Фильм, 10:00](docs/video/superapp-sd-2026-v3.mp4) · [Текст выступления, PDF](docs/video/superapp-sd-2026-v3-speaker.pdf) · [Исходная структура v3](docs/sources/superapp/2026-12-22/Freedom_SuperApp_СД_2026_v3.pdf). Пять глав с четырьмя паузами. Кнопка «Демо» ведёт к заявке маркетплейса на 06:20.

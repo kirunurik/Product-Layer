@@ -1,5 +1,9 @@
 # История изменений Product Layer
 
+## 23 декабря 2026 — восемь глав СД с демонстрациями Product Layer
+
+Сохранили [структуру](docs/sources/superapp/2026-12-23/СД_преза.pdf), [прототип кабинета](docs/sources/superapp/2026-12-23/product-layer-cabinet.html) и [видео Freedom Grocery](docs/sources/superapp/2026-12-23/freedom-grocery-best-case-v2_oRACeOY6.mp4). Подготовили [HTML](docs/video/superapp-sd-story.html), [PowerPoint](docs/video/superapp-sd-story.pptx), [MP4](docs/video/superapp-sd-story.mp4) и [реплики спикера](docs/video/superapp-sd-story-speaker.pdf). Руководитель управляет сменой эпизодов и может открыть кабинет без перехода в другое окно. [Сборка](scripts/board-story/README.md) и [предыдущий статичный вариант](docs/superapp/board-2026-static.pptx) доступны отдельно.
+
 ## 22 декабря 2026 — презентация СД без видео
 
 Сохранили [новую редакцию справки](docs/sources/superapp/2026-12-22/Freedom_SuperApp__СД_2026-2.pdf). Добавили [PowerPoint](docs/superapp/board-2026-static.pptx), [PDF](docs/superapp/board-2026-static.pdf) и [материалы сборки](scripts/board-static/README.md). Сохранили структуру справки, перенесли незаполненные показатели в приложение и заменили демонстрацию кабинета статичными экранами. [Предыдущая версия с видео](docs/video/superapp-sd-2026-30.pptx) доступна отдельно.

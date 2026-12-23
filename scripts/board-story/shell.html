@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><title>Freedom SuperApp · Совет директоров 2026</title>
+<style id="localfont">
+@@fonts@@
+</style><style>
+*{box-sizing:border-box}body,html{margin:0;background:#030605;color:#f5fffb;font-family:Onest,Arial,sans-serif;height:100%;width:100%;overscroll-behavior:none;overflow:hidden}
+[hidden]{display:none!important}body{user-select:none;touch-action:manipulation}body.clean{cursor:none}
+#screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#box{position:relative;flex-shrink:0;width:1600px;height:900px;overflow:hidden;transform-origin:center;background:black;pointer-events:none}
+#movie,#mBank,#mGrocery,#studio{position:absolute;inset:0;width:1600px;height:900px;object-fit:contain;border:none}
+#studio{overflow:hidden} #veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 68%,#0009);pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;font-weight:550;white-space:nowrap;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:12px}
+button:hover{background:#ffffff16}button:focus-visible{outline:2px solid #6feeb5;outline-offset:-3px}button:disabled{opacity:.3;cursor:default}button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar{position:fixed;z-index:5;width:min(calc(100% - 40px),1160px);left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:12px 15px 9px;box-shadow:0 14px 80px #0007;background:#0a1313ef;border:1px solid #b9ffe52b;border-radius:21px;backdrop-filter:blur(20px);transition:opacity .23s,visibility .23s;display:flex;flex-direction:column;gap:5px}
+body.clean #bar,body.clean #veil{opacity:0;visibility:hidden}
+#row,#timeline{display:flex;align-items:center;gap:3px}#row{font-size:14px}#timeline{gap:4px}
+#timeline button{border-radius:2px;flex:1;position:relative;padding:0;height:12px;min-width:0}
+#timeline button:before{content:'';background:linear-gradient(90deg,#76ffc0 var(--p,0%),#ffffff35 var(--p,0%));border-radius:3px;width:100%;height:4px}
+#timeline button.now:before{height:6px}#timeline button:hover:before{background:#fff}
+#row #play,#go{color:#081711;background:#77f5b8;border-radius:100px;font-weight:700;padding:11px 20px}
+#row #play:hover,#go:hover{background:#acfcd5}#index{margin-left:13px;color:#8da9a1;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}#name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 auto 0 10px}
+#clock{color:#b7c9c3;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0 10px}
+#agenda{position:fixed;z-index:9;inset:0;background:#06100ffa;overflow:auto;padding:clamp(24px,5vw,78px) max(calc((100% - 1150px)/2),5vw);touch-action:pan-y}
+#agenda>header{display:flex;align-items:center;margin-bottom:24px;gap:15px;flex-wrap:wrap}#agenda h1{font-size:clamp(20px,3vw,39px);margin:0 auto 0 0;letter-spacing:-.04em}#list{display:grid;grid-template-columns:1fr 1fr;gap:20px 52px}
+#agenda h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px;color:#86f7bd}
+#list article{padding:17px 0 5px;border-top:1px solid #264038}
+#list button{justify-content:start;text-align:left;width:100%;padding:10px 8px;white-space:normal}
+#list small{color:#86a097;font-variant-numeric:tabular-nums;margin-left:auto;font-size:13px}#list i{color:#74978b;font-style:normal;font-size:14px;margin-right:8px}
+#list .here{background:#68fbb61c;color:#92ffd3}
+#hint{color:#9eb9af;line-height:1.7;margin-top:33px;font-size:14px}
+#live{position:fixed;inset:0;background:#080b0c;z-index:14}#live iframe{width:100%;height:100%;display:block;border:0}
+#back{position:absolute;right:12px;bottom:12px;color:#effff9;background:#13201eea;box-shadow:0 3px 18px #0007;border:1px solid #beffdf44;font-size:13px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:30;color:#86efc2;font-size:21px;background:#050b08}
+#agenda .thin{border:1px solid #264038}
+@media(max-width:870px){#bar{width:calc(100% - 16px);bottom:6px;border-radius:14px;padding:5px 7px}#name,#clock,.remove{display:none}#liveOpen{margin-left:auto}#index{margin-right:auto;margin-left:4px}#row button{padding:9px}#row #play{padding:9px 12px}#row,#index{font-size:12px}#row button svg{width:18px;height:18px}#list{grid-template-columns:1fr;gap:10px}#timeline{gap:2px}#agenda>header{gap:7px}#agenda{font-size:14px}}
+@media(max-width:530px){#row #liveOpen,#row #sound,#row #repeat,#row #mode{display:none}#row #play{width:auto}#index{margin:auto}#label{max-width:82px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}}
+</style></head>
+<body>
+<div id="screen"><div id="box">
+<canvas width="1920" height="1080" id="movie"></canvas>
+<video muted playsinline preload="auto" id="mBank" hidden></video>
+<video muted playsinline preload="auto" id="mGrocery" hidden></video>
+<div id="studio" hidden></div></div></div><div id="veil"></div>
+<div id="bar"><div id="timeline"></div><div id="row">
+<button id="chapters" title="Содержание (C)" aria-label="Содержание"></button><button id="prev" title="Назад (←)" aria-label="Назад"></button>
+<button id="play"></button><button id="next" title="Дальше (→)" aria-label="Дальше"></button><button id="repeat" title="Повторить (R)" aria-label="Повторить"></button><span id="index"></span><div id="name"></div><div id="clock"></div>
+<button id="liveOpen" aria-label="Открыть кабинет" title="Открыть интерактивный прототип (D)"></button><button id="mode"></button><button id="sound" title="Звук в кейсе Freedom Grocery (M)"></button><button id="full" title="Полный экран (F)" aria-label="Полный экран"></button></div></div>
+<section id="agenda" hidden><header><h1>Freedom SuperApp</h1><button class="thin" id="demoLink">Открыть кабинет</button><button class="thin" id="autoLink">Автопоказ</button><button class="thin" id="caseGo">Кейс Arbuz</button><button id="dismiss" aria-label="Закрыть">✕</button></header><div id="list"></div>
+<div id="hint">Клик или пробел — пуск и пауза. Стрелки — переход. F — полный экран. C — содержание. D — кабинет партнёра. R — повтор. M — звук кейса. H — спрятать управление.<br>Демонстрации кабинета и рассылки работают с условными данными. Реальные сообщения не отправляются.</div></section>
+<div id="live" hidden><button id="back">← К выступлению</button></div>
+<div id="loading">Freedom SuperApp</div>
+<script type="application/octet-stream" id="srcBank">@@bank@@</script>
+<script type="application/octet-stream" id="srcGrocery">@@arbuz@@</script>
+<script type="application/octet-stream" id="cabinet">@@prototype@@</script>
+<script>const A=@@assets@@,routes=@@routes@@;</script>
+<script>@@studio@@</script><script>@@film@@</script><script>@@player@@</script>
+</body></html>

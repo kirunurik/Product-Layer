@@ -1,5 +1,9 @@
 # История изменений Product Layer
 
+## 23 декабря 2026 — новая редакция фильма Freedom SuperApp для выступления
+
+По [заданию пользователя](docs/sources/superapp/2026-12-23/Codex_Video_Upgrade_RU.txt) собрали [MP4](docs/video/cinema/Freedom-SuperApp.mp4) и [автономный показ](docs/video/cinema/Freedom-SuperApp-Show.zip) в отдельном [проекте](scripts/board-cinema/README.md). Добавили графику Product Layer, пошаговые демонстрации кабинета, шесть эпизодов Grocery, [пять сравнений](docs/video/cinema/before-after.pdf) и [отчёт](docs/video/cinema/report.pdf). Тесты вступления и источники перечислены в [каталоге](docs/superapp/README.md). [Прежняя версия](docs/video/superapp-sd-story.mp4) сохранена.
+
 ## 23 декабря 2026 — восемь глав СД с демонстрациями Product Layer
 
 Сохранили [структуру](docs/sources/superapp/2026-12-23/СД_преза.pdf), [прототип кабинета](docs/sources/superapp/2026-12-23/product-layer-cabinet.html) и [видео Freedom Grocery](docs/sources/superapp/2026-12-23/freedom-grocery-best-case-v2_oRACeOY6.mp4). Подготовили [HTML](docs/video/superapp-sd-story.html), [PowerPoint](docs/video/superapp-sd-story.pptx), [MP4](docs/video/superapp-sd-story.mp4) и [реплики спикера](docs/video/superapp-sd-story-speaker.pdf). Руководитель управляет сменой эпизодов и может открыть кабинет без перехода в другое окно. [Сборка](scripts/board-story/README.md) и [предыдущий статичный вариант](docs/superapp/board-2026-static.pptx) доступны отдельно.

@@ -1,0 +1,7 @@
+build/
+__pycache__/
+*.pyc
+.ruff_cache/
+.agents/
+node_modules/
+/node_modules

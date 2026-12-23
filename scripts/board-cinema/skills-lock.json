@@ -1,0 +1,65 @@
+{
+  "skills": {
+    "analyze-video-editing": {
+      "computedHash": "028ecc3d4547410a95ae43a2f0318874e2b00d3a7b0707a3591b9178d7299bf5",
+      "installMode": "copy",
+      "source": "./build/upstream/video-editing",
+      "sourceType": "local"
+    },
+    "animated-infographic": {
+      "computedHash": "d35cfaa30b1d81e4c9683e8c7eb8985b7f366c84e39f60f1d3e58f52494382c8",
+      "installMode": "copy",
+      "source": "./build/upstream/data-animation-skills",
+      "sourceType": "local"
+    },
+    "chart-animation": {
+      "computedHash": "696ec26db369f36093519342f1b40c38f4f2d1980385c73c22be8ba918ec8992",
+      "installMode": "copy",
+      "source": "./build/upstream/data-animation-skills",
+      "sourceType": "local"
+    },
+    "color-motion": {
+      "computedHash": "4d914d8c796bec95c0963c22861694659ed1c585558fe8ed4344bdbc03cfde21",
+      "installMode": "copy",
+      "source": "./build/upstream/motion-design-skills",
+      "sourceType": "local"
+    },
+    "find-broll": {
+      "computedHash": "0fc730e994784a8b82e8da2010cb906302f094b6d2b476d66493812df2a2305f",
+      "installMode": "copy",
+      "source": "./build/upstream/video-editing",
+      "sourceType": "local"
+    },
+    "kinetic-typography": {
+      "computedHash": "700a13702481f1345e29c2c4a918f52826032774aa2036711d4c0ee0fa9a5f2e",
+      "installMode": "copy",
+      "source": "./build/upstream/kinetic-typography-skills",
+      "sourceType": "local"
+    },
+    "motion-art-direction": {
+      "computedHash": "37edb81f8a7384ce2462d2a45578ff582a01bce0c2e171beb841477002d79d57",
+      "installMode": "copy",
+      "source": "./build/upstream/motion-design-skills",
+      "sourceType": "local"
+    },
+    "presentation-video": {
+      "computedHash": "81193eb6496330d14a884fbfa28e46ee0f03cb79a4c29f1b384a05330f627837",
+      "installMode": "copy",
+      "source": "./build/upstream/data-animation-skills",
+      "sourceType": "local"
+    },
+    "shot-composition": {
+      "computedHash": "8e0b44bfeabe90c03ed46279a30c9498fde6bbaa9d0c3d4d1346ed7697029534",
+      "installMode": "copy",
+      "source": "./build/upstream/motion-design-skills",
+      "sourceType": "local"
+    },
+    "video-editing": {
+      "computedHash": "f52561a5bfe6c5e7dfb4dd5aca48dd49985d3234fa6233045a9cd091753a624e",
+      "installMode": "copy",
+      "source": "./build/upstream/video-editing",
+      "sourceType": "local"
+    }
+  },
+  "version": 2
+}

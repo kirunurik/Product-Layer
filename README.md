@@ -4,6 +4,8 @@
 
 [База знаний Freedom SuperApp](docs/superapp/README.md) — каталог презентаций, справок и исходных данных по продуктам и командам супераппа.
 
+**Совет директоров · новая редакция фильма Freedom SuperApp.** [Фильм](docs/video/cinema/Freedom-SuperApp.mp4) · [Показ по клику, ZIP с HTML](docs/video/cinema/Freedom-SuperApp-Show.zip) · [Сравнение пяти сцен](docs/video/cinema/before-after.pdf) · [Исходники и сборка](scripts/board-cinema/README.md). За 24 эпизода докладчик показывает, как партнёр запускает сервис, выпускает следующую функцию и работает с повторными покупками. Подробности в [каталоге SuperApp](docs/superapp/README.md).
+
 **Совет директоров · история партнёра от запуска к повторной покупке.** [Полноэкранный показ по клику](docs/video/superapp-sd-story.html) · [PowerPoint](docs/video/superapp-sd-story.pptx) · [Фильм](docs/video/superapp-sd-story.mp4) · [Текст выступления](docs/video/superapp-sd-story-speaker.pdf). Восемь глав по новой структуре, 24 эпизода. В HTML нажмите D для работы с кабинетом и C для перехода к кейсу Arbuz.
 
 **Совет директоров · обычная презентация без видео.** [PowerPoint](docs/superapp/board-2026-static.pptx) · [PDF](docs/superapp/board-2026-static.pdf) · [Справка от 22 декабря](docs/sources/superapp/2026-12-22/Freedom_SuperApp__СД_2026-2.pdf). 35 слайдов для выступления и два рабочих листа с недостающими показателями.

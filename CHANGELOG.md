@@ -1,5 +1,9 @@
 # История изменений Product Layer
 
+## 24 декабря 2026 — выступление по восьми главам «СД_преза»
+
+Сохранили [HTML от коллеги](docs/sources/superapp/2026-12-24/Freedom_SuperApp_Product_Layer_interactive.html) как дополнительный источник. По просьбе пользователя подготовили [новый фильм](docs/video/live/Freedom-Premiere.mp4) и [автономный показ с остановками](docs/video/live/Freedom-Premiere-Show.zip). В фильме кабинет демонстрирует два процесса релиза, редактор Freedom Media собирает витрину, а исходный Arbuz сохранён полностью. Разграничили реальные результаты, демонстрационную кампанию и целевые сроки. Добавили [монтаж и код сборки](scripts/board-live/README.md), [памятку](docs/video/live/Speaker.pdf), [сравнение](docs/video/live/comparison.jpg) и [итоги проверки](docs/video/live/verify.json). [Предыдущий фильм](docs/video/cinema/Freedom-SuperApp.mp4) доступен по прежнему адресу.
+
 ## 23 декабря 2026 — новая редакция фильма Freedom SuperApp для выступления
 
 По [заданию пользователя](docs/sources/superapp/2026-12-23/Codex_Video_Upgrade_RU.txt) собрали [MP4](docs/video/cinema/Freedom-SuperApp.mp4) и [автономный показ](docs/video/cinema/Freedom-SuperApp-Show.zip) в отдельном [проекте](scripts/board-cinema/README.md). Добавили графику Product Layer, пошаговые демонстрации кабинета, шесть эпизодов Grocery, [пять сравнений](docs/video/cinema/before-after.pdf) и [отчёт](docs/video/cinema/report.pdf). Тесты вступления и источники перечислены в [каталоге](docs/superapp/README.md). [Прежняя версия](docs/video/superapp-sd-story.mp4) сохранена.

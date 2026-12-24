@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "file": "Freedom-Premiere.mp4",
+  "sha256": "42dbb8fa9a72ca575491a8a270a4eb3d3ddc7027074c917439439019b2e5e112",
+  "bytes": 81511064,
+  "video": {
+    "codec": "H.264",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "timescale": 15360,
+    "decoded_frames": 13368,
+    "seconds": 445.6,
+    "keyframe_entries": 18
+  },
+  "arbuz": {
+    "source_sha256": "8d5478da7ec95cfa9b0d75803ce2156171d151ad4d7903dd91c8e0ae6a920e17",
+    "first_frame": 6360,
+    "end_frame_exclusive": 9888,
+    "start_seconds": 212.0,
+    "end_seconds": 329.6,
+    "decoded_frames_md5_matched": 3528,
+    "differing_frames": 0,
+    "first_md5": "81e90a75f5f8c4a9e32de47971b275f1",
+    "last_md5": "0c37d2e405c17b77e1e5a2d94e4c8d54",
+    "audio": {
+      "codec": "AAC LC",
+      "sample_rate": 48000,
+      "channels": 2,
+      "packets_md5_matched": 5514,
+      "priming_samples": 1024,
+      "first_packet_pts": 10174976,
+      "content_start_sample": 10176000,
+      "content_end_sample_exclusive": 15820800
+    }
+  }
+}

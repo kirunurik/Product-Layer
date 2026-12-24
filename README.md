@@ -4,6 +4,8 @@
 
 [База знаний Freedom SuperApp](docs/superapp/README.md) — каталог презентаций, справок и исходных данных по продуктам и командам супераппа.
 
+**Совет директоров · выступление по Freedom SuperApp, 24 декабря.** [Показ по клику и памятка, ZIP](docs/video/live/Freedom-Premiere-Show.zip) · [Непрерывный фильм](docs/video/live/Freedom-Premiere.mp4) · [Памятка спикеру](docs/video/live/Speaker.pdf) · [Исходники](scripts/board-live/README.md). Восемь глав и 18 эпизодов. Две модели выпуска продукта, демонстрация кампании и сборка Freedom Media. Исходный кейс Arbuz показан целиком со звуком.
+
 **Совет директоров · новая редакция фильма Freedom SuperApp.** [Фильм](docs/video/cinema/Freedom-SuperApp.mp4) · [Показ по клику, ZIP с HTML](docs/video/cinema/Freedom-SuperApp-Show.zip) · [Сравнение пяти сцен](docs/video/cinema/before-after.pdf) · [Исходники и сборка](scripts/board-cinema/README.md). За 24 эпизода докладчик показывает, как партнёр запускает сервис, выпускает следующую функцию и работает с повторными покупками. Подробности в [каталоге SuperApp](docs/superapp/README.md).
 
 **Совет директоров · история партнёра от запуска к повторной покупке.** [Полноэкранный показ по клику](docs/video/superapp-sd-story.html) · [PowerPoint](docs/video/superapp-sd-story.pptx) · [Фильм](docs/video/superapp-sd-story.mp4) · [Текст выступления](docs/video/superapp-sd-story-speaker.pdf). Восемь глав по новой структуре, 24 эпизода. В HTML нажмите D для работы с кабинетом и C для перехода к кейсу Arbuz.
